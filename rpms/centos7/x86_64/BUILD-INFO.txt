@@ -1,0 +1,16 @@
+=========== el7 / x86_64 构建结果 ===========
+libpcap 1.10.5 FAILED build
+fping 5.6 OK  (fping-5.6.tar.gz)
+mtr 0.96 FAILED build
+net-snmp-clients 5.7.2 FAILED build
+traceroute 2.1.6 FAILED build
+tcpdump 4.99.6 FAILED build
+iperf3 3.22.2 OK  (iperf-3.22.2.tar.gz)
+hping3 3.0.0 FAILED build
+nmap 7.98 OK  (nmap-7.98.tar.bz2)
+--- 产物 ---
+-rw-r--r-- 1 root root   31100 Dec 21 09:29 /w/dist/fping-5.6-1.nt.el7.x86_64.rpm
+-rw-r--r-- 1 root root   79704 Dec 21 09:29 /w/dist/iperf3-3.22.2-1.nt.el7.x86_64.rpm
+-rw-r--r-- 1 root root 5969292 Dec 21 09:29 /w/dist/nmap-7.98-1.nt.el7.x86_64.rpm
+-rw-r--r-- 1 root root  294084 Dec 21 09:29 /w/dist/nmap-ncat-7.98-1.nt.el7.x86_64.rpm
+-rw-r--r-- 1 root root  303376 Dec 21 09:29 /w/dist/nmap-nping-7.98-1.nt.el7.x86_64.rpm

@@ -44,7 +44,7 @@ srcdir_of() {
 
 rpm_build() {
   # $1 name  $2 spec  $3 version  $4 源码文件名  [$5 srcdate]
-  local name="$1" spec="$2" ver="$3" file="$4" extra="${5:-}" srcdir
+  local name="$1" spec="$2" ver="$3" file="$4" extra="${5:-}" srcdir plog
   srcdir="$(srcdir_of "$file")"
   if [ -z "$srcdir" ]; then
     log "FAIL $name: 无法识别源码目录（$file 解包失败）"
@@ -53,6 +53,8 @@ rpm_build() {
   fi
   log "==> $name $ver   (srcdir=$srcdir)"
   log "    源码: $SRC_URL"
+  mkdir -p "$OUT/logs"
+  plog="$OUT/logs/$name.log"
   local defs=(--define "srcver $ver" --define "srcfile $file" --define "srcdir $srcdir")
   [ -n "$extra" ] && defs+=(--define "srcdate $extra")
   if rpmbuild -bb "/w/specs/$spec" "${defs[@]}" \
@@ -60,13 +62,20 @@ rpm_build() {
       --define "_builddir $TOP/BUILD" --define "_rpmdir $TOP/RPMS" \
       --define "_specdir /w/specs" --define "_srcrpmdir $TOP/SRPMS" \
       --define "_unpackaged_files_terminate_build 0" \
-      --nodeps >>"$LOG" 2>&1; then
+      --define "debug_package %{nil}" \
+      --nodeps >"$plog" 2>&1; then
     log "    OK  $name $ver"
     note "$name $ver OK  ($file)"
+    cat "$plog" >> "$LOG"
     return 0
   fi
-  log "    FAIL $name $ver  —— 见 build.log 尾部"
-  tail -n 25 "$LOG" | sed 's/^/    | /' | tee -a "$LOG" >/dev/null
+  log "    FAIL $name $ver"
+  {
+    echo "----- $name 失败：关键错误行 -----"
+    grep -n -i -E 'error|错误|No such file|cannot find|not found|command not found|No package|undefined reference|configure:' "$plog" | head -25
+    echo "----- $name 失败：输出尾部 40 行 -----"
+    tail -n 40 "$plog"
+  } | sed 's/^/    | /' | tee -a "$LOG"
   note "$name $ver FAILED build"
   return 1
 }
@@ -74,7 +83,8 @@ rpm_build() {
 # ---------------------------------------------------------------- 内置 libpcap
 # 只做静态库，供 tcpdump / hping3 / nmap 静态链接，不进仓库、不产生依赖
 build_libpcap() {
-  local v ok=0
+  local v ok=0 d plog="$OUT/logs/libpcap.log"
+  mkdir -p "$OUT/logs"
   for v in 1.10.5 1.10.4 1.10.3; do
     if resolve_src "libpcap-$v.tar.gz" \
         "https://www.tcpdump.org/release/libpcap-$v.tar.gz" \
@@ -84,15 +94,31 @@ build_libpcap() {
   done
   [ "$ok" = 1 ] || { log "FAIL libpcap: 下载失败"; note "libpcap - FAILED download"; return 1; }
   rm -rf "$STAGE/libpcap"; mkdir -p "$STAGE/libpcap"
-  tar -xf "$SOURCES/$SRC_FILE" -C "$STAGE/libpcap" >>"$LOG" 2>&1
-  local d; d="$(ls -d "$STAGE"/libpcap/*/ | head -1)"
-  ( cd "$d" && ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static --without-libnl \
-      || ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static ) >>"$LOG" 2>&1
-  if ( cd "$d" && make -j"$(nproc)" >/dev/null 2>&1 && make install >/dev/null 2>&1 ); then
+  tar -xf "$SOURCES/$SRC_FILE" -C "$STAGE/libpcap" >"$plog" 2>&1
+  d="$(ls -d "$STAGE"/libpcap/*/ | head -1)"
+  {
+    echo "### configure"
+    ( cd "$d" && ( ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static --without-libnl \
+        || ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static ) ) 2>&1
+    echo "### make"
+    ( cd "$d" && make -j"$(nproc)" ) 2>&1
+    echo "### make install"
+    ( cd "$d" && make install ) 2>&1
+  } >"$plog" 2>&1
+  if [ -f /opt/nettools/libpcap/lib/libpcap.a ]; then
     log "    内置 libpcap $v 已安装到 /opt/nettools/libpcap"
     note "libpcap $v (build-only, static) OK"
+    cat "$plog" >> "$LOG"
   else
-    log "FAIL 内置 libpcap 构建失败"; note "libpcap $v FAILED build"; return 1
+    log "FAIL 内置 libpcap 构建失败"
+    {
+      echo "----- libpcap 失败：关键错误行 -----"
+      grep -n -i -E 'error|错误|No such file|cannot find|not found|command not found|configure:' "$plog" | head -25
+      echo "----- libpcap 失败：输出尾部 40 行 -----"
+      tail -n 40 "$plog"
+    } | sed 's/^/    | /' | tee -a "$LOG"
+    note "libpcap $v FAILED build"
+    return 1
   fi
 }
 

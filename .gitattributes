@@ -1,0 +1,6 @@
+# 保证脚本/spec/工作流在仓库内与 Checkout 时都是 LF（构建在 Linux 容器里执行）
+*.sh    text eol=lf
+*.spec  text eol=lf
+*.yml   text eol=lf
+*.md    text eol=lf
+*       text=auto

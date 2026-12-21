@@ -1,0 +1,226 @@
+name: build-rpms
+
+# 通用构建：全部使用 GitHub 托管 runner（原生 x86_64 / arm64）+ 公开镜像与镜像站，
+# 不依赖任何内网机器。产物自动提交到 rpms/<平台>/<架构>/。
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: '只构建指定目标（逗号分隔的矩阵 label，all=全部）'
+        required: false
+        default: 'all'
+  push:
+    branches: [ main ]
+    paths:
+      - 'specs/**'
+      - 'scripts/**'
+      - '.github/workflows/build-rpms.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-rpms
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    if: >-
+      github.event_name != 'workflow_dispatch' ||
+      inputs.targets == 'all' ||
+      contains(inputs.targets, matrix.label)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # ---- CentOS 7 (el7, glibc 2.17) ----
+          - label: centos7-x86_64
+            platform: centos7
+            arch: x86_64
+            runner: ubuntu-24.04
+            family: el7
+            images: 'docker.io/library/centos:7,docker.io/centos:7,quay.io/centos/centos:7'
+          - label: centos7-aarch64
+            platform: centos7
+            arch: aarch64
+            runner: ubuntu-24.04-arm
+            family: el7
+            images: 'docker.io/arm64v8/centos:7,docker.io/arm64v8/centos:7.9.2009'
+
+          # ---- CTYunOS 2.0.1（基于 openEuler 20.03 LTS，glibc 2.28）----
+          - label: ctyunos201-x86_64
+            platform: ctyunos2.0.1
+            arch: x86_64
+            runner: ubuntu-24.04
+            family: oe20
+            images: 'docker.io/openeuler/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts'
+            oe_dl: true
+          - label: ctyunos201-aarch64
+            platform: ctyunos2.0.1
+            arch: aarch64
+            runner: ubuntu-24.04-arm
+            family: oe20
+            images: 'hub.oepkgs.net/oedeploy/openeuler/aarch64/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts-sp4'
+            oe_dl: true
+
+          # ---- 麒麟 V10（glibc 2.28 一代，用 el8 基线构建）----
+          - label: kylin-v10-x86_64
+            platform: kylin-v10
+            arch: x86_64
+            runner: ubuntu-24.04
+            family: el8
+            images: 'docker.io/library/almalinux:8,docker.io/library/rockylinux:8,quay.io/rockylinux/rockylinux:8'
+          - label: kylin-v10-aarch64
+            platform: kylin-v10
+            arch: aarch64
+            runner: ubuntu-24.04-arm
+            family: el8
+            images: 'docker.io/arm64v8/almalinux:8,docker.io/arm64v8/rockylinux:8'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 准备 docker
+        run: |
+          set -e
+          if ! command -v docker >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq docker.io
+          fi
+          docker version --format '{{.Server.Version}}' || (sudo systemctl start docker && docker version)
+
+      - name: 准备基础镜像
+        id: image
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -e
+          IMG=""
+
+          # 1) 先尝试直接拉取
+          IFS=',' read -ra CANDS <<< "${{ matrix.images }}"
+          for c in "${CANDS[@]}"; do
+            c="$(echo "$c" | xargs)"
+            [ -z "$c" ] && continue
+            if timeout 300 docker pull -q "$c"; then IMG="$c"; echo "已拉取: $c"; break; fi
+          done
+
+          # 2) openEuler 兜底：下载官方分架构 docker img tar 并 load
+          if [ -z "$IMG" ] && [ "${{ matrix.oe_dl }}" = "true" ]; then
+            for f in "openEuler-docker.${ARCH}.tar.xz" "openEuler-docker.${ARCH}.tar"; do
+              for v in 20.03-LTS-SP4 20.03-LTS-SP3; do
+                url="https://repo.openeuler.org/openEuler-${v}/docker_img/${ARCH}/${f}"
+                echo "尝试 $url"
+                if curl -fL --retry 3 --connect-timeout 20 -o /tmp/oe.img "$url"; then
+                  if docker load -i /tmp/oe.img; then
+                    IMG="$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | head -1)"
+                    [ -z "$IMG" ] && IMG="$(docker images -q | head -1)"
+                    echo "docker load 成功: $IMG"; break 2
+                  fi
+                fi
+              done
+            done
+          fi
+
+          [ -n "$IMG" ] || { echo "::error::无法准备基础镜像"; exit 1; }
+          echo "IMAGE=$IMG" >> "$GITHUB_ENV"
+          echo "image=$IMG" >> "$GITHUB_OUTPUT"
+
+      - name: 构建 RPM
+        env:
+          FAMILY: ${{ matrix.family }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          set -e
+          case "${ARCH}" in
+            aarch64) PLAT=linux/arm64 ;;
+            *)       PLAT=linux/amd64 ;;
+          esac
+          mkdir -p dist
+          chmod +x scripts/*.sh
+          # 构建失败不打断步骤，产物与日志照常上传
+          docker run --rm --platform "${PLAT}" \
+            -v "$PWD:/w" -w /w \
+            -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e OUT=/w/dist \
+            "${IMAGE}" \
+            bash /w/scripts/build.sh || echo "::warning::构建过程中有包失败，详见 dist/BUILD-INFO.txt"
+          echo '--- 产物 ---'
+          ls -l dist/ || true
+          echo '--- 结果摘要 ---'
+          cat dist/BUILD-INFO.txt 2>/dev/null || true
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: rpms-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            dist/*.rpm
+            dist/BUILD-INFO.txt
+            dist/DEPENDENCIES.txt
+            dist/build.log
+          if-no-files-found: warn
+          retention-days: 30
+
+  publish:
+    name: 归档到 rpms/
+    needs: build
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载全部产物
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: rpms-*
+
+      - name: 归档
+        run: |
+          set -e
+          shopt -s nullglob
+          for d in artifacts/rpms-*; do
+            name="$(basename "$d")"          # rpms-<platform>-<arch>
+            rest="${name#rpms-}"
+            arch="${rest##*-}"
+            platform="${rest%-*}"
+            mkdir -p "rpms/${platform}/${arch}"
+            cp -f "$d"/*.rpm "rpms/${platform}/${arch}/" 2>/dev/null || true
+            cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt" 2>/dev/null || true
+            cp -f "$d/DEPENDENCIES.txt" "rpms/${platform}/${arch}/DEPENDENCIES.txt" 2>/dev/null || true
+            echo "归档 $platform/$arch: $(ls "$d"/*.rpm 2>/dev/null | wc -l) 个 RPM"
+          done
+
+          # 生成总索引
+          {
+            echo "# RPM 产物索引"
+            echo
+            echo "> 由 GitHub Actions 自动生成（$(date -u '+%Y-%m-%d %H:%M UTC')）。"
+            echo
+            echo "| 平台 | 架构 | 包 | 大小 |"
+            echo "| --- | --- | --- | --- |"
+            for f in rpms/*/*/*.rpm; do
+              plat="$(echo "$f" | cut -d/ -f2)"
+              arch="$(echo "$f" | cut -d/ -f3)"
+              echo "| $plat | $arch | [$(basename "$f")]($f) | $(du -h "$f" | cut -f1) |"
+            done
+          } > rpms/INDEX.md
+          cat rpms/INDEX.md
+
+      - name: 提交
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A rpms
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(rpms): 更新构建产物 [skip ci]"
+          git push

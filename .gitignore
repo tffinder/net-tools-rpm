@@ -1,0 +1,5 @@
+dist/
+SOURCES/
+rpmbuild/
+artifacts/
+*.part

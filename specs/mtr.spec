@@ -22,6 +22,9 @@ if [ ! -x ./configure ]; then
 fi
 
 %build
+# gcc 4.8 (el7) 默认 gnu89，mtr 0.9x 需要 C99
+export CFLAGS="-O2 -g -std=gnu99"
+export CXXFLAGS="-O2 -g -std=gnu++11"
 ./configure --prefix=/usr/local --without-gtk --without-jansson || \
 ./configure --prefix=/usr/local --without-gtk || \
 ./configure --prefix=/usr/local

@@ -1,0 +1,64 @@
+name: diag
+
+# 快速诊断：在真实基础镜像里检查工具链、软件源与源码下载地址是否可用。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: el7-x86_64,  image: 'docker.io/library/centos:7',        family: el7,  arch: x86_64 }
+          - { name: el8-x86_64,  image: 'docker.io/library/almalinux:8',    family: el8,  arch: x86_64 }
+          - { name: oe20-x86_64, image: 'docker.io/openeuler/openeuler:20.03-lts-sp4', family: oe20, arch: x86_64 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉镜像
+        run: |
+          timeout 400 docker pull -q "${{ matrix.image }}" && echo PULL_OK || echo PULL_FAIL
+
+      - name: 容器内诊断
+        run: |
+          docker run --rm --platform linux/amd64 -v "$PWD:/w" -w /w \
+            -e FAMILY="${{ matrix.family }}" -e ARCH="${{ matrix.arch }}" \
+            "${{ matrix.image }}" bash -c '
+              echo "=== os ==="
+              (cat /etc/redhat-release 2>/dev/null || ( . /etc/os-release; echo "$PRETTY_NAME" )) ; uname -m
+              echo "=== tools ==="
+              for c in curl tar xz bzip2 gcc make perl rpmbuild; do printf "%-10s " "$c"; command -v "$c" || echo MISSING; done
+              echo "=== repo-setup ==="
+              bash /w/scripts/repo-setup.sh "$FAMILY" "$ARCH" 2>&1 | tail -40
+              echo "repo-setup exit=$?"
+              echo "=== tools after setup ==="
+              for c in gcc make perl rpmbuild; do printf "%-10s " "$c"; command -v "$c" || echo MISSING; done
+              echo "=== repos ==="
+              ls /etc/yum.repos.d/ 2>/dev/null
+              (yum -y repolist 2>&1 || dnf -y repolist 2>&1) | head -25
+              echo "=== 源码地址连通性 ==="
+              for u in \
+                https://github.com/schweikert/fping/releases/download/v5.6/fping-5.6.tar.gz \
+                https://www.tcpdump.org/release/libpcap-1.10.5.tar.gz \
+                https://downloads.sourceforge.net/project/net-snmp/net-snmp/5.9.4/net-snmp-5.9.4.tar.gz \
+                https://downloads.es.net/pub/iperf/iperf-3.22.2.tar.gz \
+                https://nmap.org/dist/nmap-7.95.tar.bz2 \
+                https://www.hping.org/hping3-20051105.tar.gz ; do
+                code=$(curl -sS -o /dev/null -w "%{http_code}" -L --max-time 25 -r 0-0 "$u" 2>&1 | tail -1)
+                echo "  $code  $u"
+              done
+              echo "=== 磁盘 ==="
+              df -h /w | tail -2
+            ' 2>&1 | tee /tmp/diag-${{ matrix.name }}.log
+
+      - name: 摘要
+        if: always()
+        run: |
+          echo "大概率问题定位见上方输出；下面再抽取关键行"
+          grep -E "MISSING|FAIL|error|Error|无法|不可用|curl:|\(6\)|\(7\)|\(35\)|\(60\)" /tmp/diag-${{ matrix.name }}.log | head -30 || true

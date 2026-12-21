@@ -62,3 +62,41 @@ jobs:
         run: |
           echo "大概率问题定位见上方输出；下面再抽取关键行"
           grep -E "MISSING|FAIL|error|Error|无法|不可用|curl:|\(6\)|\(7\)|\(35\)|\(60\)" /tmp/diag-${{ matrix.name }}.log | head -30 || true
+
+  trace-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 探查 traceroute 源码布局与构建产物
+        run: |
+          docker pull -q docker.io/library/centos:7
+          docker run --rm --platform linux/amd64 -v "$PWD:/w" -w /w docker.io/library/centos:7 bash -c '
+            set -u
+            yum -y install -q gcc make tar xz bzip2 >/dev/null 2>&1
+            cd /tmp
+            for v in 2.1.6 2.1.5; do
+              if curl -fsSL -o tr.tar.gz "https://sourceforge.net/projects/traceroute/files/traceroute/traceroute-$v/traceroute-$v.tar.gz/download"; then V=$v; break; fi
+            done
+            echo "版本: $V"
+            echo "=== 顶层目录 ==="
+            tar -tf tr.tar.gz | head -5
+            echo "=== 顶层内容 ==="
+            tar -tf tr.tar.gz | awk -F/ "{print \$2}" | sort -u | head -40
+            tar -xzf tr.tar.gz
+            cd traceroute-$V
+            echo "=== 解包后 maxdepth=2 的 traceroute* ==="
+            find . -maxdepth 2 -name "traceroute*" -printf "%y %p\n" | sort
+            echo "=== make ==="
+            make -j4 >/tmp/mk.log 2>&1; echo "make exit=$?"
+            tail -5 /tmp/mk.log
+            echo "=== make 后 maxdepth=2 的 traceroute* ==="
+            find . -maxdepth 2 -name "traceroute*" -printf "%y %p\n" | sort
+            echo "=== ls -ld traceroute ==="
+            ls -ld traceroute 2>&1
+            echo "=== file traceroute traceroute/traceroute ==="
+            file traceroute 2>&1 | head -2
+            file traceroute/traceroute 2>&1 | head -2
+            echo "=== Makefile 里 traceroute 相关规则 ==="
+            grep -n "^traceroute\|install:" Makefile | head -20
+          ' 2>&1 | tee /tmp/trace.log

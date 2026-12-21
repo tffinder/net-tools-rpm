@@ -22,6 +22,7 @@ make %{?_smp_mflags}
 
 %install
 mkdir -p %{buildroot}/usr/local/bin
+echo "### traceroute %install: 当前目录 $(pwd)"; ls -l traceroute* 2>&1 || true
 install -m 0755 traceroute %{buildroot}/usr/local/bin/traceroute
 if [ -x traceroute6 ]; then
   install -m 0755 traceroute6 %{buildroot}/usr/local/bin/traceroute6

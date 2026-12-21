@@ -48,6 +48,9 @@ for b in snmpwalk snmpget snmpgetnext snmpbulkwalk snmpbulkget snmpset \
     install -m 0755 "apps/.libs/$b" "%{buildroot}/usr/local/bin/$b"
   fi
 done
+# 有些版本里 snmpinform / snmpgetnext 是同一二进制的别名，未单独生成就补符号链接
+[ -e %{buildroot}/usr/local/bin/snmpinform ] || ln -sf snmptrap %{buildroot}/usr/local/bin/snmpinform
+[ -e %{buildroot}/usr/local/bin/snmpgetnext ] || ln -sf snmpget %{buildroot}/usr/local/bin/snmpgetnext
 
 %files
 /usr/local/bin/snmpwalk

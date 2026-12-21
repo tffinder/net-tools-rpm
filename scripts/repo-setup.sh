@@ -84,7 +84,7 @@ esac
 $PKG -y makecache >/dev/null 2>&1 || log "makecache 失败（继续）"
 
 ESSENTIAL="rpm-build gcc gcc-c++ make perl"
-EXTRA="ncurses-devel openssl-devel zlib-devel xz bzip2 tar patch which file autoconf automake libtool pkgconfig"
+EXTRA="ncurses-devel openssl-devel zlib-devel xz bzip2 tar patch which file autoconf automake libtool pkgconfig flex bison"
 
 log "安装必需工具链: $ESSENTIAL"
 $PKG -y install $ESSENTIAL >/dev/null 2>&1 || true

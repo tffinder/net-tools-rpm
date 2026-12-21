@@ -22,8 +22,14 @@ if [ ! -x ./configure ]; then
 fi
 
 %build
-./configure --prefix=/usr/local --with-libpcap=/opt/nettools/libpcap || \
-./configure --prefix=/usr/local
+# tcpdump 的 configure 没有 --with-libpcap 选项，靠头文件/库搜索路径找到内置的静态 libpcap
+export CPPFLAGS="-I/opt/nettools/libpcap/include ${CPPFLAGS:-}"
+export LDFLAGS="-L/opt/nettools/libpcap/lib ${LDFLAGS:-}"
+export PKG_CONFIG_PATH="/opt/nettools/libpcap/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+export PATH="/opt/nettools/libpcap/bin:$PATH"
+./configure --prefix=/usr/local || \
+./configure --prefix=/usr/local --with-system-libpcap || \
+./configure --prefix=/usr/local --enable-pcap-lib=/opt/nettools/libpcap/lib
 make %{?_smp_mflags}
 
 %install

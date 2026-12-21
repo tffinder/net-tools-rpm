@@ -1,11 +1,13 @@
 name: build-rpms
 
-# 閫氱敤鏋勫缓锛氬叏閮ㄤ娇鐢?GitHub 鎵樼 runner锛堝師鐢?x86_64 / arm64锛? 鍏紑闀滃儚涓庨暅鍍忕珯锛?# 涓嶄緷璧栦换浣曞唴缃戞満鍣ㄣ€備骇鐗╄嚜鍔ㄦ彁浜ゅ埌 rpms/<骞冲彴>/<鏋舵瀯>/銆?
+# 通用构建：全部使用 GitHub 托管 runner（原生 x86_64 / arm64）+ 公开镜像与镜像站，
+# 不依赖任何内网机器。产物自动提交到 rpms/<平台>/<架构>/。
+
 on:
   workflow_dispatch:
     inputs:
       targets:
-        description: '鍙瀯寤烘寚瀹氱洰鏍囷紙閫楀彿鍒嗛殧鐨勭煩闃?label锛宎ll=鍏ㄩ儴锛?
+        description: '只构建指定目标（逗号分隔的矩阵 label，all=全部）'
         required: false
         default: 'all'
   push:
@@ -24,7 +26,7 @@ concurrency:
 
 jobs:
   plan:
-    name: 瑙勫垝鏋勫缓鐭╅樀
+    name: 规划构建矩阵
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -56,7 +58,7 @@ jobs:
           print(json.dumps({'include': keep}))
           PY
           python3 -c "import json,sys; sys.exit(0 if json.load(open('/tmp/out.json'))['include'] else 1)" \
-            || { echo "::error::targets 鏈尮閰嶄换浣曠洰鏍囷紝璇锋鏌?label 鎷煎啓"; exit 1; }
+            || { echo "::error::targets 未匹配任何目标，请检查 label 拼写"; exit 1; }
           echo "matrix=$(cat /tmp/out.json)" >> "$GITHUB_OUTPUT"
           cat /tmp/out.json
 
@@ -71,7 +73,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 鍑嗗 docker
+      - name: 准备 docker
         run: |
           set -e
           if ! command -v docker >/dev/null 2>&1; then
@@ -80,41 +82,42 @@ jobs:
           fi
           docker version --format '{{.Server.Version}}' || (sudo systemctl start docker && docker version)
 
-      - name: 鍑嗗鍩虹闀滃儚
+      - name: 准备基础镜像
         env:
           ARCH: ${{ matrix.arch }}
         run: |
           set -e
           IMG=""
 
-          # 1) 鍏堝皾璇曠洿鎺ユ媺鍙?          IFS=',' read -ra CANDS <<< "${{ matrix.images }}"
+          # 1) 先尝试直接拉取
+          IFS=',' read -ra CANDS <<< "${{ matrix.images }}"
           for c in "${CANDS[@]}"; do
             c="$(echo "$c" | xargs)"
             [ -z "$c" ] && continue
-            if timeout 300 docker pull -q "$c"; then IMG="$c"; echo "宸叉媺鍙? $c"; break; fi
+            if timeout 300 docker pull -q "$c"; then IMG="$c"; echo "已拉取: $c"; break; fi
           done
 
-          # 2) openEuler 鍏滃簳锛氫笅杞藉畼鏂瑰垎鏋舵瀯 docker img tar 骞?load
+          # 2) openEuler 兜底：下载官方分架构 docker img tar 并 load（限时，避免长时间挂住）
           if [ -z "$IMG" ] && [ "${{ matrix.oe_dl }}" = "true" ]; then
             for f in "openEuler-docker.${ARCH}.tar.xz" "openEuler-docker.${ARCH}.tar"; do
               for v in 20.03-LTS-SP4 20.03-LTS-SP3; do
                 url="https://repo.openeuler.org/openEuler-${v}/docker_img/${ARCH}/${f}"
-                echo "灏濊瘯 $url"
-                if curl -fL --retry 3 --connect-timeout 20 -o /tmp/oe.img "$url"; then
+                echo "尝试 $url"
+                if curl -fL --retry 2 --connect-timeout 20 --max-time 900 -o /tmp/oe.img "$url"; then
                   if docker load -i /tmp/oe.img; then
                     IMG="$(docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '<none>' | head -1)"
                     [ -z "$IMG" ] && IMG="$(docker images -q | head -1)"
-                    echo "docker load 鎴愬姛: $IMG"; break 2
+                    echo "docker load 成功: $IMG"; break 2
                   fi
                 fi
               done
             done
           fi
 
-          [ -n "$IMG" ] || { echo "::error::鏃犳硶鍑嗗鍩虹闀滃儚"; exit 1; }
+          [ -n "$IMG" ] || { echo "::error::无法准备基础镜像"; exit 1; }
           echo "IMAGE=$IMG" >> "$GITHUB_ENV"
 
-      - name: 鏋勫缓 RPM
+      - name: 构建 RPM
         env:
           FAMILY: ${{ matrix.family }}
           ARCH: ${{ matrix.arch }}
@@ -126,18 +129,18 @@ jobs:
           esac
           mkdir -p dist
           chmod +x scripts/*.sh
-          # 鍗曚釜鍖呭け璐ヤ笉鎵撴柇姝ラ锛屼骇鐗╀笌鏃ュ織鐓у父涓婁紶
+          # 单个包失败不打断步骤，产物与日志照常上传
           docker run --rm --platform "${PLAT}" \
             -v "$PWD:/w" -w /w \
             -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e OUT=/w/dist \
             "${IMAGE}" \
-            bash /w/scripts/build.sh || echo "::warning::鏈夎蒋浠跺寘鏋勫缓澶辫触锛岃瑙?dist/BUILD-INFO.txt"
-          echo '--- 浜х墿 ---'
+            bash /w/scripts/build.sh || echo "::warning::有软件包构建失败，详见 dist/BUILD-INFO.txt"
+          echo '--- 产物 ---'
           ls -l dist/ || true
-          echo '--- 缁撴灉鎽樿 ---'
+          echo '--- 结果摘要 ---'
           cat dist/BUILD-INFO.txt 2>/dev/null || true
 
-      - name: 涓婁紶浜х墿
+      - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
           name: rpms-${{ matrix.platform }}-${{ matrix.arch }}
@@ -145,12 +148,13 @@ jobs:
             dist/*.rpm
             dist/BUILD-INFO.txt
             dist/DEPENDENCIES.txt
+            dist/logs/*.log
             dist/build.log
           if-no-files-found: warn
           retention-days: 30
 
   publish:
-    name: 褰掓。鍒?rpms/
+    name: 归档到 rpms/
     needs: build
     if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -159,13 +163,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 涓嬭浇鍏ㄩ儴浜х墿
+      - name: 下载全部产物
         uses: actions/download-artifact@v4
         with:
           path: artifacts
           pattern: rpms-*
 
-      - name: 褰掓。
+      - name: 归档
         run: |
           set -e
           shopt -s nullglob
@@ -178,15 +182,15 @@ jobs:
             cp -f "$d"/*.rpm "rpms/${platform}/${arch}/" 2>/dev/null || true
             cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt" 2>/dev/null || true
             cp -f "$d/DEPENDENCIES.txt" "rpms/${platform}/${arch}/DEPENDENCIES.txt" 2>/dev/null || true
-            echo "褰掓。 $platform/$arch: $(ls "$d"/*.rpm 2>/dev/null | wc -l) 涓?RPM"
+            echo "归档 $platform/$arch: $(ls "$d"/*.rpm 2>/dev/null | wc -l) 个 RPM"
           done
 
           {
-            echo "# RPM 浜х墿绱㈠紩"
+            echo "# RPM 产物索引"
             echo
-            echo "> 鐢?GitHub Actions 鑷姩鐢熸垚銆?
+            echo "> 由 GitHub Actions 自动生成。"
             echo
-            echo "| 骞冲彴 | 鏋舵瀯 | 鍖?| 澶у皬 |"
+            echo "| 平台 | 架构 | 包 | 大小 |"
             echo "| --- | --- | --- | --- |"
             for f in rpms/*/*/*.rpm; do
               plat="$(echo "$f" | cut -d/ -f2)"
@@ -196,14 +200,14 @@ jobs:
           } > rpms/INDEX.md
           cat rpms/INDEX.md
 
-      - name: 鎻愪氦
+      - name: 提交
         run: |
           set -e
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A rpms
           if git diff --cached --quiet; then
-            echo "娌℃湁鍙樺寲锛岃烦杩囨彁浜?; exit 0
+            echo "没有变化，跳过提交"; exit 0
           fi
-          git commit -m "chore(rpms): 鏇存柊鏋勫缓浜х墿 [skip ci]"
+          git commit -m "chore(rpms): 更新构建产物 [skip ci]"
           git push

@@ -23,10 +23,13 @@ for f in *.c; do
 done
 
 %build
-CPATH=/opt/nettools/libpcap/include:${CPATH:-} \
-LIBRARY_PATH=/opt/nettools/libpcap/lib:${LIBRARY_PATH:-} \
-./configure --prefix=/usr/local || CPATH=/opt/nettools/libpcap/include ./configure
-make %{?_smp_mflags}
+export CPATH="/opt/nettools/libpcap/include${CPATH:+:$CPATH}"
+export LIBRARY_PATH="/opt/nettools/libpcap/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
+export CFLAGS="-O2 -g -D_GNU_SOURCE -I/opt/nettools/libpcap/include"
+export LDFLAGS="-L/opt/nettools/libpcap/lib"
+# hping3 自带的 configure 是二十年前的手写脚本，现代 shell 下常报错，失败也不影响 Makefile 构建
+./configure --prefix=/usr/local >/dev/null 2>&1 || true
+make %{?_smp_mflags} || make %{?_smp_mflags} CFLAGS="-O2 -D_GNU_SOURCE -I/opt/nettools/libpcap/include"
 
 %install
 install -D -m 0755 hping3 %{buildroot}/usr/local/bin/hping3

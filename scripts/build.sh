@@ -71,10 +71,13 @@ rpm_build() {
   fi
   log "    FAIL $name $ver"
   {
+    echo "----- $name 失败：日志行数 $(wc -l < "$plog" | tr -d ' ') -----"
     echo "----- $name 失败：关键错误行 -----"
-    grep -n -i -E 'error|错误|No such file|cannot find|not found|command not found|No package|undefined reference|configure:' "$plog" | head -25
-    echo "----- $name 失败：输出尾部 40 行 -----"
-    tail -n 40 "$plog"
+    grep -n -i -E 'error|错误|cannot|No such|not found|not available|No package|undefined reference|unrecognized|Failed|failed' "$plog" | head -30
+    echo "----- $name 失败：日志开头 80 行（stderr 先于 stdout 落盘） -----"
+    head -n 80 "$plog"
+    echo "----- $name 失败：输出尾部 150 行 -----"
+    tail -n 150 "$plog"
   } | sed 's/^/    | /' | tee -a "$LOG"
   note "$name $ver FAILED build"
   return 1
@@ -112,10 +115,13 @@ build_libpcap() {
   else
     log "FAIL 内置 libpcap 构建失败"
     {
+      echo "----- libpcap 失败：日志行数 $(wc -l < "$plog" | tr -d ' ') -----"
       echo "----- libpcap 失败：关键错误行 -----"
-      grep -n -i -E 'error|错误|No such file|cannot find|not found|command not found|configure:' "$plog" | head -25
-      echo "----- libpcap 失败：输出尾部 40 行 -----"
-      tail -n 40 "$plog"
+      grep -n -i -E 'error|错误|cannot|No such|not found|not available|undefined reference|unrecognized|Failed|failed' "$plog" | head -30
+      echo "----- libpcap 失败：日志开头 80 行 -----"
+      head -n 80 "$plog"
+      echo "----- libpcap 失败：输出尾部 150 行 -----"
+      tail -n 150 "$plog"
     } | sed 's/^/    | /' | tee -a "$LOG"
     note "libpcap $v FAILED build"
     return 1

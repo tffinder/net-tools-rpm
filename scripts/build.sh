@@ -204,8 +204,11 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
   if [ "$DEPS" = "none" ]; then
     echo "SKIP deps=none：仅确认工具 RPM 下载；跳过依赖安装和命令运行检查。"
   elif ls "$OUT"/*.rpm >/dev/null 2>&1; then
-    if ! rpm -ivh --replacepkgs "$OUT"/*.rpm >/dev/null 2>&1; then
+    if ! rpm -ivh --replacepkgs "$OUT"/*.rpm >"$OUT/rpm-install.log" 2>&1; then
       echo "  MISS RPM 安装预检失败（依赖未满足或包冲突）"
+      tail -n 30 "$OUT/rpm-install.log"
+    else
+      echo "RPM transaction install passed."
     fi
     for cmd in "fping -v" "mtr --version" "traceroute --version" "tcpdump --version" \
                "iperf3 --version" "nmap --version" "ncat --version" "nping --version" \

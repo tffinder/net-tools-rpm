@@ -161,7 +161,7 @@ jobs:
         run: |
           set +e
           echo '### RPM build diagnostics' >> "$GITHUB_STEP_SUMMARY"
-          for f in dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt; do
+          for f in dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt dist/rpm-install.log; do
             if [ -s "$f" ]; then
               echo "--- $f ---"
               cat "$f"
@@ -172,7 +172,7 @@ jobs:
             echo '--- key build log lines ---'
             grep -E 'FAIL|MISSING|error:|No match|No package|not found' dist/build.log | tail -n 100 || true
           fi
-          details="$(grep -hE '^  MISS |^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 12 | tr '\n' ';')"
+          details="$( { grep -hE '^  MISS |^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null; tail -n 12 dist/rpm-install.log 2>/dev/null; } | head -n 16 | tr '\n' ';')"
           [ -n "$details" ] || details="Build failed; inspect BUILD-INFO.txt, MANIFEST.txt, SMOKE-TEST.txt and build.log in the uploaded artifact."
           details="${details//%/%25}"
           details="${details//$'\r'/%0D}"
@@ -190,6 +190,7 @@ jobs:
             dist/DEPENDENCIES.txt
             dist/SMOKE-TEST.txt
             dist/MANIFEST.txt
+            dist/rpm-install.log
             dist/logs/*.log
             dist/build.log
           if-no-files-found: warn

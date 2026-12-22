@@ -139,18 +139,20 @@ jobs:
           MODE: download
           DEPS: ${{ github.event_name == 'workflow_dispatch' && inputs.deps || 'direct' }}
         run: |
-          set -e
+          set -euo pipefail
           case "${ARCH}" in
             aarch64) PLAT=linux/arm64 ;;
             *)       PLAT=linux/amd64 ;;
           esac
           mkdir -p dist
           chmod +x scripts/*.sh
+          docker run --rm --platform "${PLAT}" -v "$PWD:/w" -w /w "${IMAGE}" bash -n /w/scripts/build.sh
+          docker run --rm --platform "${PLAT}" -v "$PWD:/w" -w /w "${IMAGE}" bash -n /w/scripts/repo-setup.sh
           # 任何必需工具缺失或安装/命令检查失败都让 job 失败；always() 上传日志供诊断。
           docker run --rm --platform "${PLAT}" \
             -v "$PWD:/w" -w /w \
             -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e MODE="${MODE}" -e DEPS="${DEPS}" -e OUT=/w/dist \
-            "${IMAGE}" bash /w/scripts/build.sh
+            "${IMAGE}" bash /w/scripts/build.sh 2>&1 | tee dist/container.log
           echo '--- 产物 ---'
           ls -l dist/ || true
           echo '--- 结果摘要 ---'
@@ -172,10 +174,15 @@ jobs:
             echo '--- key build log lines ---'
             grep -E 'FAIL|MISSING|error:|No match|No package|not found' dist/build.log | tail -n 100 || true
           fi
+          if [ -s dist/container.log ]; then
+            echo '--- container stderr/stdout tail ---'
+            tail -n 60 dist/container.log
+          fi
           install_details="$(tail -n 6 dist/rpm-install.log 2>/dev/null | tr '\n' ';')"
           package_details="$(grep -hE '^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 5 | tr '\n' ';')"
           smoke_details="$(grep -hE '^  MISS ' dist/BUILD-INFO.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 4 | tr '\n' ';')"
-          details="${install_details}${package_details}${smoke_details}"
+          container_details="$(tail -n 8 dist/container.log 2>/dev/null | tr '\n' ';')"
+          details="${container_details}${install_details}${package_details}${smoke_details}"
           [ -n "$details" ] || details="Build failed; inspect BUILD-INFO.txt, MANIFEST.txt, SMOKE-TEST.txt and build.log in the uploaded artifact."
           details="${details//%/%25}"
           details="${details//$'\r'/%0D}"
@@ -194,6 +201,7 @@ jobs:
             dist/SMOKE-TEST.txt
             dist/MANIFEST.txt
             dist/rpm-install.log
+            dist/container.log
             dist/logs/*.log
             dist/build.log
           if-no-files-found: warn

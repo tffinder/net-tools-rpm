@@ -1,24 +1,28 @@
 =========== el8 / aarch64 构建结果 ===========
 download net-snmp-utils MISSING
-download fping MISSING
+download fping OK
 download mtr MISSING
-download traceroute MISSING
+download traceroute OK
 download tcpdump MISSING
 download iperf3 MISSING
-download hping3 MISSING
+download hping3 OK
 download nmap MISSING
 download nmap-ncat MISSING
 download net-snmp-libs OK
 download libpcap OK
 download ncurses-libs OK
 --- 产物 ---
--rw-r--r-- 1 root root 117544 Dec 22 04:19 /w/dist/libpcap-1.9.1-9.ky10.aarch64.rpm
--rw-r--r-- 1 root root 277752 Dec 22 04:19 /w/dist/ncurses-libs-6.2-9.ky10.aarch64.rpm
--rw-r--r-- 1 root root 618088 Dec 22 04:19 /w/dist/net-snmp-libs-5.9-4.p07.ky10.aarch64.rpm
+-rw-r--r-- 1 root root   43464 Dec 22 04:32 /w/dist/fping-4.2-2.el8.aarch64.rpm
+-rw-r--r-- 1 root root  104368 Dec 22 04:32 /w/dist/hping3-0.0.20051105-33.el8.aarch64.rpm
+-rw-r--r-- 1 root root  117544 Dec 22 04:32 /w/dist/libpcap-1.9.1-9.ky10.aarch64.rpm
+-rw-r--r-- 1 root root  277752 Dec 22 04:32 /w/dist/ncurses-libs-6.2-9.ky10.aarch64.rpm
+-rw-r--r-- 1 root root  618088 Dec 22 04:32 /w/dist/net-snmp-libs-5.9-4.p07.ky10.aarch64.rpm
+-rw-r--r-- 1 root root 1130880 Dec 22 04:32 /w/dist/tcl-8.6.10-4.ky10.aarch64.rpm
+-rw-r--r-- 1 root root   43296 Dec 22 04:32 /w/dist/traceroute-2.1.2-2.ky10.aarch64.rpm
 --- 冒烟测试摘要 ---
-  MISS fping -v                     未安装
+  ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
   MISS mtr --version                未安装
-  MISS traceroute --version         未安装
+  ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
   MISS tcpdump --version            未安装
   MISS iperf3 --version             未安装
   MISS nmap --version               未安装
@@ -26,4 +30,4 @@ download ncurses-libs OK
   MISS nping --version              未安装
   MISS snmpwalk -V                  未安装
   MISS snmpget -V                   未安装
-  MISS hping3 --version             未安装
+  ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 

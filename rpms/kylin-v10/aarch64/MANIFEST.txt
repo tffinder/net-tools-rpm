@@ -1,15 +1,19 @@
 missing  net-snmp-utils  源内无此包
-missing  fping  源内无此包
+download fping  来自平台 yum 源
 missing  mtr  源内无此包
-missing  traceroute  源内无此包
+download traceroute  来自平台 yum 源
 missing  tcpdump  源内无此包
 missing  iperf3  源内无此包
-missing  hping3  源内无此包
+download hping3  来自平台 yum 源
 missing  nmap  源内无此包
 missing  nmap-ncat  源内无此包
 download net-snmp-libs  来自平台 yum 源
 download libpcap  来自平台 yum 源
 download ncurses-libs  来自平台 yum 源
+rpm      fping-4.2-2.el8.aarch64.rpm  fping 4.2-2.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      hping3-0.0.20051105-33.el8.aarch64.rpm  hping3 0.0.20051105-33.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      libpcap-1.9.1-9.ky10.aarch64.rpm  libpcap 1.9.1-9.ky10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      ncurses-libs-6.2-9.ky10.aarch64.rpm  ncurses-libs 6.2-9.ky10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      net-snmp-libs-5.9-4.p07.ky10.aarch64.rpm  net-snmp-libs 5.9-4.p07.ky10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      tcl-8.6.10-4.ky10.aarch64.rpm  tcl 8.6.10-4.ky10 aarch64 | 依赖: /bin/sh
+rpm      traceroute-2.1.2-2.ky10.aarch64.rpm  traceroute 2.1.2-2.ky10 aarch64 | 依赖: /bin/sh

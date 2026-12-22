@@ -29,6 +29,8 @@ rpm      libXpm-3.5.13-3.ctl2.aarch64.rpm  libXpm 3.5.13-3.ctl2 aarch64 | 依赖
 rpm      libXt-1.2.0-1.ctl2.aarch64.rpm  libXt 1.2.0-1.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      libpcap-1.9.1-9.ctl2.aarch64.rpm  libpcap 1.9.1-9.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      libpipeline-1.5.2-1.ctl2.aarch64.rpm  libpipeline 1.5.2-1.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libssh2-1.9.0-16.ctl2.aarch64.rpm  libssh2 1.9.0-16.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libssh2-help-1.9.0-16.ctl2.noarch.rpm  libssh2-help 1.9.0-16.ctl2 noarch | 依赖: info
 rpm      libxcb-1.14-1.ctl2.aarch64.rpm  libxcb 1.14-1.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      lksctp-tools-1.0.18-1.ctl2.aarch64.rpm  lksctp-tools 1.0.18-1.ctl2 aarch64 | 依赖: /bin/sh
 rpm      lm_sensors-3.6.0-4.ctl2.aarch64.rpm  lm_sensors 3.6.0-4.ctl2 aarch64 | 依赖: /bin/bash

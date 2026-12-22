@@ -1,8 +1,8 @@
 
 === 冒烟测试（el8/aarch64，安装后再执行） ===
-  MISS fping -v                     未安装
+  ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
   MISS mtr --version                未安装
-  MISS traceroute --version         未安装
+  ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
   MISS tcpdump --version            未安装
   MISS iperf3 --version             未安装
   MISS nmap --version               未安装
@@ -10,10 +10,42 @@
   MISS nping --version              未安装
   MISS snmpwalk -V                  未安装
   MISS snmpget -V                   未安装
-  MISS hping3 --version             未安装
+  ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 
 --- 安装到容器里的文件清单 ---
-package fping is not installed
-package hping3 is not installed
+/bin/traceroute
+/bin/traceroute6
+/usr/bin/tcptraceroute
+/usr/lib/.build-id
+/usr/lib/.build-id
+/usr/lib/.build-id/9a
+/usr/lib/.build-id/9a/a110605ced31a64874b98cdbe1a238a9b0aeec
+/usr/lib/.build-id/a2
+/usr/lib/.build-id/a2/3d06d3340e08ba16edc7b5d734d68b9044b50e
+/usr/sbin/fping
+/usr/sbin/hping
+/usr/sbin/hping2
+/usr/sbin/hping3
+/usr/share/doc/fping
+/usr/share/doc/fping/CHANGELOG.md
+/usr/share/doc/hping3
+/usr/share/doc/hping3/AS-BACKDOOR
+/usr/share/doc/hping3/BUGS
+/usr/share/doc/hping3/CHANGES
+/usr/share/doc/hping3/COPYING
+/usr/share/doc/hping3/HPING2-HOWTO.txt
+/usr/share/doc/hping3/HPING2-IS-OPEN
+/usr/share/doc/hping3/HPING3.txt
+/usr/share/doc/hping3/KNOWN-BUGS
+/usr/share/doc/hping3/MORE-FUN-WITH-IPID
+/usr/share/doc/hping3/README
+/usr/share/doc/hping3/SPOOFED_SCAN.txt
+/usr/share/doc/hping3/TODO
+/usr/share/licenses/fping
+/usr/share/licenses/fping/COPYING
+/usr/share/licenses/traceroute
+/usr/share/licenses/traceroute/COPYING
+/usr/share/man/man8/fping.8.gz
+/usr/share/man/man8/hping3.8.gz
 package iperf3 is not installed
 package mtr is not installed
 package net-snmp-clients is not installed
@@ -22,4 +54,3 @@ package nmap is not installed
 package nmap-ncat is not installed
 package nmap-nping is not installed
 package tcpdump is not installed
-package traceroute is not installed

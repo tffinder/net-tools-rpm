@@ -71,6 +71,8 @@ rpm      libpcap-1.9.1-9.ctl2.x86_64.rpm  libpcap 1.9.1-9.ctl2 x86_64 | 依赖: 
 rpm      libpipeline-1.5.2-1.ctl2.x86_64.rpm  libpipeline 1.5.2-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libproxy-0.4.15-18.ctl2.x86_64.rpm  libproxy 0.4.15-18.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libsoup-2.71.0-23.ctl2.x86_64.rpm  libsoup 2.71.0-23.ctl2 x86_64 | 依赖: glib-networking
+rpm      libssh2-1.9.0-16.ctl2.x86_64.rpm  libssh2 1.9.0-16.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      libssh2-help-1.9.0-16.ctl2.noarch.rpm  libssh2-help 1.9.0-16.ctl2 noarch | 依赖: info
 rpm      libthai-0.1.28-4.ctl2.x86_64.rpm  libthai 0.1.28-4.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libtiff-4.3.0-41.ctl2.x86_64.rpm  libtiff 4.3.0-41.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libusbx-1.0.23-1.ctl2.x86_64.rpm  libusbx 1.0.23-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)

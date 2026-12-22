@@ -99,7 +99,9 @@ skip_if_unavailable=1
 name=openEuler 20.03-LTS-SP4 everything
 baseurl=https://repo.openeuler.org/openEuler-20.03-LTS-SP4/everything/\$basearch/
 gpgcheck=0
-enabled=1
+# everything 仓库元数据极大（首次拉元数据要十几分钟），默认关闭；
+# 需要时改成 enabled=1，或用工作流输入 deps=full 时再打开
+enabled=0
 skip_if_unavailable=1
 
 [oe-update]
@@ -116,7 +118,7 @@ gpgcheck=0
 enabled=1
 skip_if_unavailable=1
 EOF
-    log "已写入 openEuler 20.03-LTS-SP4 官方源（OS/everything/update/EPOL）"
+    log "已写入 openEuler 20.03-LTS-SP4 官方源（OS/update/EPOL 启用；everything 默认关闭以省时间）"
     # CTYunOS 官方镜像站：探测并记录（可用则启用，得到更贴近 CTYunOS 的包）
     for cp in "CTYunOS/2.0.1/os" "ctyunos/2.0.1/os" "CTYunOS-2.0.1/os" "ctyunos2.0.1/os"; do
       if probe_repo nt-ctyun "https://mirrors.ctyun.cn/${cp}/${ARCH}"; then break; fi

@@ -21,15 +21,18 @@ libpcap 静态链接，与发行版自带包互不冲突。
 for f in *.c; do
   grep -q '#include <string.h>' "$f" 2>/dev/null || sed -i '1i #include <string.h>' "$f" 2>/dev/null || true
 done
+# hping3 直接 include <net/bpf.h>，而现代 libpcap 只提供 pcap/bpf.h，这里做个转发头
+mkdir -p _compat/net
+echo '#include <pcap/bpf.h>' > _compat/net/bpf.h
 
 %build
-export CPATH="/opt/nettools/libpcap/include${CPATH:+:$CPATH}"
+export CPATH="$(pwd)/_compat:/opt/nettools/libpcap/include${CPATH:+:$CPATH}"
 export LIBRARY_PATH="/opt/nettools/libpcap/lib${LIBRARY_PATH:+:$LIBRARY_PATH}"
-export CFLAGS="-O2 -g -D_GNU_SOURCE -I/opt/nettools/libpcap/include"
+export CFLAGS="-O2 -g -D_GNU_SOURCE -I$(pwd)/_compat -I/opt/nettools/libpcap/include"
 export LDFLAGS="-L/opt/nettools/libpcap/lib"
 # hping3 自带的 configure 是二十年前的手写脚本，现代 shell 下常报错，失败也不影响 Makefile 构建
 ./configure --prefix=/usr/local >/dev/null 2>&1 || true
-make %{?_smp_mflags} || make %{?_smp_mflags} CFLAGS="-O2 -D_GNU_SOURCE -I/opt/nettools/libpcap/include"
+make %{?_smp_mflags} || make %{?_smp_mflags} CFLAGS="-O2 -D_GNU_SOURCE -I$(pwd)/_compat -I/opt/nettools/libpcap/include"
 
 %install
 install -D -m 0755 hping3 %{buildroot}/usr/local/bin/hping3

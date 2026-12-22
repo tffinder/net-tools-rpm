@@ -42,8 +42,8 @@ rpms/
 | --- | --- | --- |
 | CentOS 7 x86_64 | `vault.centos.org/7.9.2009`（base/updates/extras）+ `archives.fedoraproject.org` EPEL 7 | EPEL7 提供 fping / mtr / iperf3 / hping3 / nmap-ncat |
 | CentOS 7 aarch64 | `vault.centos.org/altarch/7.9.2009` + EPEL 7 aarch64 | 同上 |
-| CTYunOS 2.0.1 | `repo.ctyun.cn/hostos/ctyunos-2.0.1`（everything / update） | 使用 CTYunOS 2.0.1 原生公开源，按 x86_64 / aarch64 下载；不以 openEuler 或 AlmaLinux RPM 代替 |
-| 银河麒麟 V10 | `updates.kylinos.cn/NS/V10/V10SP3`（官方 base / updates）+ EPEL 8 补充源 | 先从麒麟官方源下载；EPEL 8 只作公开补充源，实际来源写入 `MANIFEST.txt` |
+| CTYunOS 2.0.1 | `repo.ctyun.cn/hostos/ctyunos-2.0.1`（everything / update） | 原生公开源优先；某架构缺包时才用公开 EL8 兼容源补齐，实际来源写入 `MANIFEST.txt` |
+| 银河麒麟 V10 | `updates.kylinos.cn/NS/V10/V10SP3`（官方 base / updates）+ EPEL 8 | 麒麟官方源优先，EPEL 8 与公开 EL8 兼容源只补缺包；来源会在 `MANIFEST.txt` 中注明 |
 
 > 当前麒麟源按 V10SP3 配置。若目标机是 SP1/SP2，请先核对包依赖；需要时可将 Actions 源分支改成对应 SP。
 

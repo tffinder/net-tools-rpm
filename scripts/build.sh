@@ -82,7 +82,7 @@ collect_from_repo() {
   [ "$DEPS" = "direct" ] && list="$TOOL_PKGS $DIRECT_DEPS"
   log "== 阶段一：从源下载（DEPS=$DEPS）=="
 
-  local p
+  local p fallback="--enablerepo=nt-alma-baseos,nt-alma-appstream,nt-alma-powertools,nt-alma-extras,nt-epel8"
   for p in $list; do
     local extra=""
     case "$DEPS" in
@@ -94,12 +94,30 @@ collect_from_repo() {
       log "  源内命中: $p"
       note "download $p OK"
       mani "download $p  来自平台 yum 源"
+    elif { [ "$FAMILY" = "el8" ] || [ "$FAMILY" = "oe20" ]; } && dl_one "$p" "$extra $fallback"; then
+      log "  兼容源兜底命中: $p"
+      note "download $p OK fallback"
+      mani "download $p  来自公开 EL8 兼容兜底源（原生源缺包）"
     else
       log "  源内缺失: $p"
       note "download $p MISSING"
       mani "missing  $p  源内无此包"
     fi
   done
+
+  # 部分发行版把 ncat 放在 nmap 主 RPM 内，而不是单独的 nmap-ncat 子包。
+  if grep -q '^download nmap-ncat MISSING$' "$STATUS"; then
+    local f has_ncat=0
+    for f in "$DL"/nmap-*.rpm; do
+      [ -f "$f" ] || continue
+      rpm -qpl "$f" 2>/dev/null | grep -qE '/ncat$' && { has_ncat=1; break; }
+    done
+    if [ "$has_ncat" = 1 ]; then
+      sed -i 's/^download nmap-ncat MISSING$/download nmap-ncat PROVIDED_BY_NMAP/' "$STATUS"
+      sed -i 's/^missing  nmap-ncat  源内无此包$/provided nmap-ncat  由 nmap RPM 提供 ncat 命令/' "$MANIFEST"
+      log "  ncat 已由 nmap 主 RPM 提供"
+    fi
+  fi
 
   if [ "$DEPS" != "none" ]; then
     local f base cnt=0

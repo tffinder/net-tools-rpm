@@ -16,7 +16,7 @@ EXTRA_FILE=/etc/yum.repos.d/nettools-extra.repo
 
 # 探测某个额外源是否可用，可用就写入 repo 文件
 probe_repo() {
-  local id="$1" base="$2"
+  local id="$1" base="$2" enabled="${3:-1}"
   if curl -sfI --max-time 25 "$base/repodata/repomd.xml" >/dev/null 2>&1; then
     log "  额外源可用: $id -> $base"
     cat >> "$EXTRA_FILE" <<EOF
@@ -24,7 +24,7 @@ probe_repo() {
 name=$id
 baseurl=$base
 gpgcheck=0
-enabled=1
+enabled=$enabled
 skip_if_unavailable=1
 EOF
     return 0
@@ -75,13 +75,24 @@ EOF
     probe_repo nt-kylin-v10sp3-updates "https://updates.kylinos.cn/NS/V10/V10SP3/os/adv/lic/updates/${ARCH}"
     # Fedora archive 目前有反爬挑战；改用 USTC 的公开 EPEL8 镜像。
     probe_repo nt-epel8 "https://mirrors.ustc.edu.cn/epel/8/Everything/${ARCH}"
+    # 仅在麒麟官方源和 EPEL8 都缺包时，才由脚本显式启用 EL8 兼容兜底源。
+    probe_repo nt-alma-baseos "https://repo.almalinux.org/almalinux/8/BaseOS/${ARCH}/os" 0
+    probe_repo nt-alma-appstream "https://repo.almalinux.org/almalinux/8/AppStream/${ARCH}/os" 0
+    probe_repo nt-alma-powertools "https://repo.almalinux.org/almalinux/8/PowerTools/${ARCH}/os" 0
+    probe_repo nt-alma-extras "https://repo.almalinux.org/almalinux/8/extras/${ARCH}/os" 0
     ;;
   oe20)
     # 使用 CTYunOS 2.0.1 原生公开 yum 源，不以 openEuler/AlmaLinux 包冒充 CTYunOS 包。
     rm -f /etc/yum.repos.d/*.repo
     probe_repo nt-ctyun-everything "https://repo.ctyun.cn/hostos/ctyunos-2.0.1/everything/${ARCH}"
     probe_repo nt-ctyun-update "https://repo.ctyun.cn/hostos/ctyunos-2.0.1/update/${ARCH}"
-    log "已配置 CTYunOS 2.0.1 原生公开源（everything/update）；只下载现成 RPM"
+    # 仅作为缺包兜底；CTYunOS 原生源优先。
+    probe_repo nt-epel8 "https://mirrors.ustc.edu.cn/epel/8/Everything/${ARCH}" 0
+    probe_repo nt-alma-baseos "https://repo.almalinux.org/almalinux/8/BaseOS/${ARCH}/os" 0
+    probe_repo nt-alma-appstream "https://repo.almalinux.org/almalinux/8/AppStream/${ARCH}/os" 0
+    probe_repo nt-alma-powertools "https://repo.almalinux.org/almalinux/8/PowerTools/${ARCH}/os" 0
+    probe_repo nt-alma-extras "https://repo.almalinux.org/almalinux/8/extras/${ARCH}/os" 0
+    log "已配置 CTYunOS 2.0.1 原生公开源；只有原生源缺包时才启用兼容兜底源"
     ;;
   *)
     log "未知 family: $FAMILY"; exit 1 ;;

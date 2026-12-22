@@ -128,19 +128,11 @@ esac
 
 $PKG -y makecache >/dev/null 2>&1 || log "makecache 失败（继续）"
 
-ESSENTIAL="rpm-build gcc gcc-c++ make perl flex bison"
-EXTRA="ncurses-devel openssl-devel zlib-devel xz bzip2 tar patch which file autoconf automake libtool pkgconfig"
-
-log "安装必需工具链: $ESSENTIAL"
-$PKG -y install $ESSENTIAL >/dev/null 2>&1 || true
-for p in $ESSENTIAL $EXTRA; do
-  if ! rpm -q "$p" >/dev/null 2>&1; then
-    $PKG -y install "$p" >/dev/null 2>&1 || log "WARN 无法安装 $p"
-  fi
-done
-
-log "工具链检查:"
-for c in rpmbuild gcc make perl; do
-  if command -v "$c" >/dev/null 2>&1; then log "  ok   $c"; else log "  MISS $c"; fi
-done
+# 只装“下载 RPM 需要”的插件；编译工具链由 toolchain.sh 在真正需要编译时才安装
+if [ "$PKG" = "yum" ]; then
+  rpm -q yum-utils >/dev/null 2>&1 || $PKG -y install yum-utils >/dev/null 2>&1 || log "WARN 无法安装 yum-utils"
+else
+  rpm -q dnf-plugins-core >/dev/null 2>&1 || $PKG -y install dnf-plugins-core >/dev/null 2>&1 || log "WARN 无法安装 dnf-plugins-core"
+fi
+log "下载工具: $(command -v yumdownloader || echo 'dnf download')"
 log "os: $( . /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-unknown}" ) / $(uname -m)"

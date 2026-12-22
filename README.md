@@ -120,7 +120,7 @@ sudo dnf --assumeno install ./mtr-0.93-2.p01.ky10.aarch64.rpm
 3. 可用 `rpm -qpR ./具体文件.rpm` 查看完整要求，用 `rpm -q --whatprovides 'libpcap.so.1()(64bit)'` 等查询系统是否已有提供者。表中是主要运行库，不是固定的离线全量包清单。
 4. 若事务需要降级、删除、更换关键系统包或出现冲突，停止。不要使用 `--nodeps`、`--force`、`--replacefiles`、`--allowerasing` 强装；CI的注册方式不是目标机安装方式。
 
-**nc说明：**当前 `nmap-ncat` 的文件清单含 `nc` 和 `ncat`。如果 `nc` 已由另一种netcat实现提供，先用 `command -v nc ncat`、`rpm -ql nmap-ncat`核对，不要强行覆盖；可直接使用 `ncat`。不同nc实现的选项并不完全相同。
+**nc说明：**当前 `nmap-ncat` 的文件清单含 `nc` 和 `ncat`。检查已安装命令时用 `command -v nc ncat` 和 `rpm -qf "$(command -v nc)"`；检查尚未安装的本地RPM时用 `rpm -qpl ./nmap-ncat-具体版本.aarch64.rpm`。如果 `nc` 已由另一种netcat实现提供，不要强行覆盖；可直接使用 `ncat`。不同nc实现的选项并不完全相同。
 
 安装后只验证自己选择的命令：
 

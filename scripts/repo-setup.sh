@@ -73,8 +73,8 @@ EOF
     rm -f /etc/yum.repos.d/*.repo
     probe_repo nt-kylin-v10sp3-base "https://updates.kylinos.cn/NS/V10/V10SP3/os/adv/lic/base/${ARCH}"
     probe_repo nt-kylin-v10sp3-updates "https://updates.kylinos.cn/NS/V10/V10SP3/os/adv/lic/updates/${ARCH}"
-    # EPEL8 仅作公开补充源，具体命中源会写进 MANIFEST.txt。
-    probe_repo nt-epel8 "https://archives.fedoraproject.org/pub/archive/epel/8/Everything/${ARCH}"
+    # Fedora archive 目前有反爬挑战；改用 USTC 的公开 EPEL8 镜像。
+    probe_repo nt-epel8 "https://mirrors.ustc.edu.cn/epel/8/Everything/${ARCH}"
     ;;
   oe20)
     # 使用 CTYunOS 2.0.1 原生公开 yum 源，不以 openEuler/AlmaLinux 包冒充 CTYunOS 包。

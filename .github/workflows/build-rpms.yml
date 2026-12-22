@@ -190,6 +190,12 @@ jobs:
             rest="${name#rpms-}"
             arch="${rest##*-}"
             platform="${rest%-*}"
+            case "$platform/$arch" in
+              centos7/x86_64|centos7/aarch64|ctyunos2.0.1/x86_64|ctyunos2.0.1/aarch64|kylin-v10/x86_64|kylin-v10/aarch64) ;;
+              *) echo "未知产物目标: $platform/$arch"; exit 1 ;;
+            esac
+            # 每次发布都清掉旧包，防止之前的源码包或旧架构文件残留。
+            rm -rf "rpms/${platform}/${arch}"
             mkdir -p "rpms/${platform}/${arch}"
             cp -f "$d"/*.rpm "rpms/${platform}/${arch}/" 2>/dev/null || true
             cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt" 2>/dev/null || true

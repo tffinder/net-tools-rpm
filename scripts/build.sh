@@ -61,9 +61,9 @@ dl_one() {
   before="$(ls "$DL"/*.rpm 2>/dev/null | wc -l)"
   # shellcheck disable=SC2086
   if [ "$DLTOOL" = "yumdownloader" ]; then
-    yumdownloader --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
+    yumdownloader --archlist="${ARCH},noarch" --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
   else
-    dnf download --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
+    dnf download --archlist="${ARCH},noarch" --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
   fi
   after="$(ls "$DL"/*.rpm 2>/dev/null | wc -l)"
   # dnf/yumdownloader 对已存在或找不到的包可能返回 0，这里以文件数变化为准
@@ -75,7 +75,7 @@ dl_one() {
 }
 
 # DEPS=full 时下载完整依赖闭包，并剔除核心基础包（目标机本来就装着的）
-EXCLUDE_CORE='^(glibc|bash|systemd|kernel|rpm-|rpm-libs|rpm-build|rpm-sign|coreutils|grub|dracut|selinux|libselinux|libsemanage|libsepol|pam|shadow|setup|bzip2|xz|gzip|sed|grep|findutils|diffutils|util-linux|libmount|libblkid|libuuid|libcap-|libcap$|kmod|hwdata|ncurses-base|info|less|man-db|groff-base|which|hostname|iproute|iputils|procps|psmisc|gawk|m4|patch|file|make|perl|python|readline|ncurses$|tzdata|audit|popt|chkconfig|dbus|expat|libffi|sqlite|gdbm|mpfr|gmp|nettle|libidn|libcom_err|keyutils|krb5|libssh|openldap|libcurl|curl|wget|lua|pcre|openssl|zlib|libgcc|libstdc|libxml2|libyaml|json-c|elfutils|libacl|libattr|libnl|jansson|nss|nspr|lzo|brotli|libpsl|libnghttp|libmetalink|libdb|db4|gdbm|slang|newt)'
+EXCLUDE_CORE='^(glibc|bash|systemd|kernel|rpm-|rpm-libs|rpm-build|rpm-sign|coreutils|grub|dracut|selinux|libselinux|libsemanage|libsepol|pam|shadow|setup|bzip2|xz|gzip|sed|grep|findutils|diffutils|util-linux|libmount|libblkid|libuuid|libcap-|libcap$|kmod|hwdata|ncurses-base|info|less|man-db|groff-base|which|hostname|iproute|iputils|procps|psmisc|gawk|m4|patch|file|make|perl|python|readline|ncurses$|tzdata|audit|popt|chkconfig|dbus|expat|libffi|sqlite|gdbm|mpfr|gmp|nettle|libidn|libcom_err|keyutils|krb5|libssh(-|$)|openldap|libcurl|curl|wget|lua|pcre|openssl|zlib|libgcc|libstdc|libxml2|libyaml|json-c|elfutils|libacl|libattr|libnl|jansson|nss|nspr|lzo|brotli|libpsl|libnghttp|libmetalink|libdb|db4|gdbm|slang|newt)'
 
 collect_from_repo() {
   local list="$TOOL_PKGS"
@@ -394,7 +394,11 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
       bin="${cmd%% *}"
       if command -v "$bin" >/dev/null 2>&1; then
         out="$(timeout 15 $cmd 2>&1 | head -2 | tr '\n' ' ')"
-        printf '  ok   %-28s %s\n' "$cmd" "$out"
+        if echo "$out" | grep -qiE 'error while loading shared libraries|command not found'; then
+          printf '  MISS %-28s %s\n' "$cmd" "$out"
+        else
+          printf '  ok   %-28s %s\n' "$cmd" "$out"
+        fi
       else
         printf '  MISS %-28s 未安装\n' "$cmd"
       fi
@@ -417,4 +421,7 @@ log "==================== 结束 ===================="
   grep -E '^  (ok|MISS)' "$OUT/SMOKE-TEST.txt" 2>/dev/null || echo "(无)"
 } | tee "$OUT/BUILD-INFO.txt"
 
-grep -q FAILED "$STATUS" && exit 1 || exit 0
+if grep -q FAILED "$STATUS" || grep -q '^  MISS ' "$OUT/SMOKE-TEST.txt"; then
+  exit 1
+fi
+exit 0

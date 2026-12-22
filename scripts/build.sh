@@ -351,6 +351,12 @@ else
   note "repo-setup WARN"
 fi
 
+# deps=full 时把 openEuler 的 everything 源打开（默认关闭是为了省元数据时间）
+if [ "$DEPS" = "full" ] && [ -f /etc/yum.repos.d/nettools-oe.repo ]; then
+  sed -i '/^\[oe-everything\]/,/^enabled=/ s/^enabled=0/enabled=1/' /etc/yum.repos.d/nettools-oe.repo
+  log "deps=full：已临时启用 openEuler everything 源"
+fi
+
 [ "$MODE" = "build" ] || { setup_dl_tools; collect_from_repo; }
 [ "$MODE" = "download" ] || build_missing
 

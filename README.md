@@ -2,7 +2,7 @@
 
 网络测试 / 排障命令的 RPM 包，覆盖 **CentOS 7**、**CTYunOS 2.0.1**、**银河麒麟 V10**，每种系统都给 **x86_64** 与 **aarch64** 两套。
 
-做法：**GitHub Actions 只从对应发行版的公开 yum/dnf 源下载现成 RPM，并解析下载依赖；不会从源码编译。** 全部在 GitHub 托管 runner 上完成，不依赖任何内网机器。
+做法：**GitHub Actions 只从公开 yum/dnf 源下载现成 RPM，并解析下载依赖；不会从源码编译。** 原生源优先，缺包时使用的 EL8 兼容兜底会在清单中标记。全部在 GitHub 托管 runner 上完成，不依赖任何内网机器。
 
 ```
 rpms/
@@ -101,9 +101,9 @@ gh workflow run build-rpms.yml -f targets=ctyunos201-x86_64 -f deps=direct
 | 输入 | 取值 | 含义 |
 | --- | --- | --- |
 | `targets` | `all` / 逗号分隔的 label | 只构建指定目标 |
-| `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 下载依赖闭包（剔除核心包）/ 完整闭包 |
+| `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 下载未安装依赖 / 下载完整闭包（含构建容器中已安装的依赖；再剔除基础系统核心包） |
 
-流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download --resolve` 下载现成 RPM 与依赖 → 导出依赖、来源清单和冒烟测试 → workflow 把结果提交进 `rpms/`。源内不存在的包会标记为缺失，不会源码编译。
+流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download` 下载现成 RPM 与依赖 → 导出依赖、来源清单和冒烟测试 → workflow 仅在全部目标必需包与检查通过后提交进 `rpms/`。构建容器的冒烟测试不是目标机实机兼容性证明；对 EL8 兜底包，部署前应在对应 CTYunOS/麒麟版本上做安装验证。源内不存在的必需包会让构建失败，不会源码编译，也不会以空结果覆盖已发布目录。
 
 要加新工具：把包名加进 `scripts/build.sh` 的 `TOOL_PKGS`，并确认目标发行版公开源中存在对应架构 RPM。
 

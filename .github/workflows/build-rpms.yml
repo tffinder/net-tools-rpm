@@ -139,18 +139,18 @@ jobs:
           esac
           mkdir -p dist
           chmod +x scripts/*.sh
-          # 单个包失败不打断步骤，产物与日志照常上传
+          # 任何必需工具缺失或安装/命令检查失败都让 job 失败；always() 上传日志供诊断。
           docker run --rm --platform "${PLAT}" \
             -v "$PWD:/w" -w /w \
             -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e MODE="${MODE}" -e DEPS="${DEPS}" -e OUT=/w/dist \
-            "${IMAGE}" \
-            bash /w/scripts/build.sh || echo "::warning::有软件包构建失败，详见 dist/BUILD-INFO.txt"
+            "${IMAGE}" bash /w/scripts/build.sh
           echo '--- 产物 ---'
           ls -l dist/ || true
           echo '--- 结果摘要 ---'
           cat dist/BUILD-INFO.txt 2>/dev/null || true
 
       - name: 上传产物
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rpms-${{ matrix.platform }}-${{ matrix.arch }}
@@ -168,7 +168,8 @@ jobs:
   publish:
     name: 归档到 rpms/
     needs: build
-    if: always() && github.ref == 'refs/heads/main'
+    # 只有六个矩阵目标都通过必需包与冒烟检查后才替换已发布目录。
+    if: always() && github.ref == 'refs/heads/main' && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

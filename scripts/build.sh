@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# 在构建容器内运行：只从该平台公开 yum 源下载现成 RPM（含依赖），不会源码编译。
+# 在构建容器内运行：只从公开 yum/dnf 源下载现成 RPM，不会源码编译。
 # 环境变量:
 #   FAMILY(el7|el8|oe20)  ARCH(x86_64|aarch64)  OUT(默认 /w/dist)
 #   MODE(download，默认 download；工作流只下载现成包)
-#   DEPS(none|direct|full，默认 direct)   full 会用 --resolve 拉完整依赖闭包
+#   DEPS(none|direct|full，默认 direct)   full 会连已安装依赖一起下载
 set -u
 
 FAMILY="${FAMILY:-el8}"
@@ -30,8 +30,6 @@ log()  { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" | tee -a "$LOG"; }
 note() { echo "$*" >> "$STATUS"; }
 mani() { echo "$*" >> "$MANIFEST"; }
 
-SRC_FILE=""; SRC_URL=""
-
 # ============================================================ 一、源里下载
 # 工具包名（各发行版基本一致）
 TOOL_PKGS="net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap nmap-ncat"
@@ -54,24 +52,28 @@ setup_dl_tools() {
   log "下载工具: ${DLTOOL:-无}"
 }
 
-# 单个包名尝试下载到 $DL；成功返回 0
+# 判断目标 RPM 是否已下载；依赖包数量变化不等于目标包成功。
+has_package() {
+  local wanted="$1" f name
+  for f in "$DL"/*.rpm; do
+    [ -f "$f" ] || continue
+    name="$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" || continue
+    [ "$name" = "$wanted" ] && return 0
+  done
+  return 1
+}
+
+# 单个包名尝试下载到 $DL；成功必须找到同名 RPM。
 dl_one() {
-  local p="$1" extra="${2:-}" before after
+  local p="$1" extra="${2:-}"
   [ -n "${DLTOOL:-}" ] || return 1
-  before="$(ls "$DL"/*.rpm 2>/dev/null | wc -l)"
   # shellcheck disable=SC2086
   if [ "$DLTOOL" = "yumdownloader" ]; then
     yumdownloader --archlist="${ARCH},noarch" --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
   else
-    dnf download --archlist="${ARCH},noarch" --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
+    dnf download --arch="${ARCH},noarch" --destdir="$DL" $extra "$p" >>"$LOG" 2>&1
   fi
-  after="$(ls "$DL"/*.rpm 2>/dev/null | wc -l)"
-  # dnf/yumdownloader 对已存在或找不到的包可能返回 0，这里以文件数变化为准
-  if [ "$after" -gt "$before" ]; then
-    return 0
-  fi
-  ls "$DL"/"${p}"*.rpm >/dev/null 2>&1 && return 0
-  return 1
+  has_package "$p"
 }
 
 # DEPS=full 时下载完整依赖闭包，并剔除核心基础包（目标机本来就装着的）
@@ -87,13 +89,14 @@ collect_from_repo() {
     local extra=""
     case "$DEPS" in
       # 工具包做依赖闭包解析，保证把 libtcl / libpcap / net-snmp-libs 这类依赖一起带上
-      full|direct) case " $TOOL_PKGS " in *" $p "*) extra="--resolve";; *) extra="";; esac ;;
+      full) case " $TOOL_PKGS " in *" $p "*) extra="--resolve --alldeps";; *) extra="";; esac ;;
+      direct) case " $TOOL_PKGS " in *" $p "*) extra="--resolve";; *) extra="";; esac ;;
       *) extra="" ;;
     esac
     if dl_one "$p" "$extra"; then
       log "  源内命中: $p"
       note "download $p OK"
-      mani "download $p  来自平台 yum 源"
+      mani "download $p  来自已启用的目标公开源/EPEL 仓库集合"
     elif { [ "$FAMILY" = "el8" ] || [ "$FAMILY" = "oe20" ]; } && dl_one "$p" "$extra $fallback"; then
       log "  兼容源兜底命中: $p"
       note "download $p OK fallback"
@@ -144,7 +147,7 @@ collect_from_repo() {
   log "  从源下载得到 $n 个 RPM"
 }
 
-# ============================================================ 二、源里没有则源码编译
+# ============================================================ 二、下载产物整理与安装冒烟测试
 srcdir_of() { tar -tf "$SOURCES/$1" 2>/dev/null | head -1 | cut -d/ -f1; }
 
 rpm_build() {
@@ -379,11 +382,8 @@ if [ "$DEPS" = "full" ] && [ -f /etc/yum.repos.d/nettools-oe.repo ]; then
   log "deps=full：已临时启用 openEuler everything 源"
 fi
 
-[ "$MODE" = "build" ] || { setup_dl_tools; collect_from_repo; }
-[ "$MODE" = "download" ] || build_missing
-
-log "收集源码编译产物 ..."
-find "$TOP/RPMS" -type f -name '*.rpm' -exec cp -f {} "$OUT/" \;
+setup_dl_tools
+collect_from_repo
 
 log "产物列表:"
 ls -lh "$OUT"/*.rpm 2>/dev/null | tee -a "$LOG" || log "（没有任何 RPM 产出）"
@@ -405,14 +405,18 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
   echo ""
   echo "=== 冒烟测试（$FAMILY/$ARCH，安装后再执行） ==="
   if ls "$OUT"/*.rpm >/dev/null 2>&1; then
-    rpm -ivh --nodeps --force "$OUT"/*.rpm >/dev/null 2>&1 || echo "(rpm -ivh 有告警，继续)"
+    if ! rpm -ivh --replacepkgs "$OUT"/*.rpm >/dev/null 2>&1; then
+      echo "  MISS RPM 安装预检失败（依赖未满足或包冲突）"
+    fi
     for cmd in "fping -v" "mtr --version" "traceroute --version" "tcpdump --version" \
                "iperf3 --version" "nmap --version" "ncat --version" "nping --version" \
                "snmpwalk -V" "snmpget -V" "hping3 --version"; do
       bin="${cmd%% *}"
       if command -v "$bin" >/dev/null 2>&1; then
-        out="$(timeout 15 $cmd 2>&1 | head -2 | tr '\n' ' ')"
-        if echo "$out" | grep -qiE 'error while loading shared libraries|command not found'; then
+        out="$(timeout 15 $cmd 2>&1)"
+        rc=$?
+        out="$(printf '%s\n' "$out" | head -2 | tr '\n' ' ')"
+        if [ "$rc" -ne 0 ] || echo "$out" | grep -qiE 'error while loading shared libraries|command not found'; then
           printf '  MISS %-28s %s\n' "$cmd" "$out"
         else
           printf '  ok   %-28s %s\n' "$cmd" "$out"
@@ -439,7 +443,19 @@ log "==================== 结束 ===================="
   grep -E '^  (ok|MISS)' "$OUT/SMOKE-TEST.txt" 2>/dev/null || echo "(无)"
 } | tee "$OUT/BUILD-INFO.txt"
 
-if grep -q FAILED "$STATUS" || grep -q '^  MISS ' "$OUT/SMOKE-TEST.txt"; then
+missing=0
+for p in net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap; do
+  if ! grep -q "^download $p OK" "$STATUS"; then
+    log "FAIL 必需工具包未下载: $p"
+    missing=1
+  fi
+done
+if ! grep -q '^download nmap-ncat OK' "$STATUS" && ! grep -q '^download nmap-ncat PROVIDED_BY_NMAP$' "$STATUS"; then
+  log "FAIL ncat 未下载且未确认由 nmap 提供"
+  missing=1
+fi
+
+if [ "$missing" -ne 0 ] || grep -q FAILED "$STATUS" || grep -q MISSING "$STATUS" || grep -q '^  MISS ' "$OUT/SMOKE-TEST.txt"; then
   exit 1
 fi
 exit 0

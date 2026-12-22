@@ -172,7 +172,10 @@ jobs:
             echo '--- key build log lines ---'
             grep -E 'FAIL|MISSING|error:|No match|No package|not found' dist/build.log | tail -n 100 || true
           fi
-          details="$( { grep -hE '^  MISS |^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null; tail -n 12 dist/rpm-install.log 2>/dev/null; } | head -n 16 | tr '\n' ';')"
+          install_details="$(tail -n 6 dist/rpm-install.log 2>/dev/null | tr '\n' ';')"
+          package_details="$(grep -hE '^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 5 | tr '\n' ';')"
+          smoke_details="$(grep -hE '^  MISS ' dist/BUILD-INFO.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 4 | tr '\n' ';')"
+          details="${install_details}${package_details}${smoke_details}"
           [ -n "$details" ] || details="Build failed; inspect BUILD-INFO.txt, MANIFEST.txt, SMOKE-TEST.txt and build.log in the uploaded artifact."
           details="${details//%/%25}"
           details="${details//$'\r'/%0D}"

@@ -172,6 +172,12 @@ jobs:
             echo '--- key build log lines ---'
             grep -E 'FAIL|MISSING|error:|No match|No package|not found' dist/build.log | tail -n 100 || true
           fi
+          details="$(grep -hE '^  MISS |^download .* (MISSING|FAILED)|^copy .* FAILED|^collect FAILED' dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt 2>/dev/null | head -n 12 | tr '\n' ';')"
+          [ -n "$details" ] || details="Build failed; inspect BUILD-INFO.txt, MANIFEST.txt, SMOKE-TEST.txt and build.log in the uploaded artifact."
+          details="${details//%/%25}"
+          details="${details//$'\r'/%0D}"
+          details="${details//$'\n'/%0A}"
+          echo "::error title=RPM failure details::${details:0:1800}"
 
       - name: 上传产物
         if: always()

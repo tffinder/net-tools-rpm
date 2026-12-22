@@ -9,7 +9,7 @@ rpms/
 ├── centos7/          x86_64/  aarch64/
 ├── ctyunos2.0.1/     x86_64/  aarch64/
 └── kylin-v10/        x86_64/  aarch64/
-        ├── *.rpm             # 可直接安装的包（含依赖）
+        ├── *.rpm             # 工具及候选依赖，按需选择，不要整目录安装
         ├── MANIFEST.txt      # 每个包的下载来源或源内缺失记录
         ├── BUILD-INFO.txt    # 该平台的构建结果
         ├── DEPENDENCIES.txt  # rpm -qpR 导出的依赖清单
@@ -32,6 +32,17 @@ rpms/
 | `hping3` | `hping3` |
 | `nmap` / `nmap-ncat` | `nmap` / `ncat`（有的源里 ncat 属于 nmap 单独的包） |
 
+### 按命令选择安装包（不用整目录全装）
+
+| 要用的命令 | 需要选择的顶层RPM包 | 麒麟V10 ARM当前RPM文件 | 额外依赖说明 |
+| --- | --- | --- | --- |
+| `fping` | `fping` | `fping-4.2-2.el8.aarch64.rpm`（EL8兼容兜底） | 通常只依赖系统基础运行库（glibc）；不需要安装 `mtr`、`nmap` 等其他工具包。 |
+| `snmpwalk` | `net-snmp-utils` | `net-snmp-utils-5.8-33.el8_10.aarch64.rpm`（EL8兼容兜底） | 还需要匹配版本的 `net-snmp-libs` 和 `openssl-libs`。用目标机的 `dnf` / `yum` 安装时让包管理器解析依赖；不要把不同来源、不同版本的 `net-snmp-libs` 混装。 |
+| `nc` / `ncat` | `nmap-ncat` | `nmap-ncat-7.92-2.el8_10.aarch64.rpm`（EL8兼容兜底） | 只要 `nc` 时不需要安装完整 `nmap`。该RPM含 `/usr/bin/nc` 和 `/usr/bin/ncat`，运行依赖包括 `libpcap`、`openssl-libs`；其他平台若清单写明由 `nmap` 提供，再按清单选 `nmap`。 |
+| `mtr` | `mtr` | `mtr-0.93-2.p01.ky10.aarch64.rpm`（麒麟源） | 主要运行库包有 `ncurses-libs`、`gtk2`、`glib2`、`gdk-pixbuf2`、`atk`、`pango`、`cairo`、`fontconfig`、`freetype`及其递归依赖。即使只用命令行，这个RPM的GTK依赖也不能忽略；不需要另装fping或traceroute。 |
+
+麒麟V10 ARM当前产物的来源需特别注意：`mtr` 是麒麟源包；`fping`、`nmap-ncat` 和 `net-snmp-utils` 是EL8兼容兜底包，详情见该目录的 `MANIFEST.txt`。其中兜底的 `net-snmp-utils-5.8-33.el8_10.aarch64.rpm` 要求配套的 `net-snmp-libs-5.8-33.el8_10.aarch64.rpm`（同为EL8兼容包）；目录内另有麒麟原生5.9版库，**不要对整个目录执行通配安装，也不要随意混配这两个版本**。兜底SNMP包尚未在麒麟V10实机验证，部署前先核对目标机已安装库及依赖事务。
+
 默认会解析工具包的完整依赖闭包，包含构建容器中已经安装的运行库；只剔除目标系统必备的基础包（如glibc、systemd、bash、rpm）。RPM包的实际依赖见每个平台目录的 `DEPENDENCIES.txt`。CI会在构建容器中逐个注册缺失的依赖RPM和工具RPM（`rpm --nodeps`），再运行命令版本冒烟测试，以确认程序及其动态库可加载；这**不是**目标机上的RPM依赖事务解析或实机兼容性证明。部署时仍应在目标机使用自己的公开源执行 `yum localinstall` / `dnf localinstall` 验证。
 
 ---
@@ -51,22 +62,73 @@ rpms/
 
 ## 三、安装
 
-把对应平台的整个目录拷到目标机，进入目录后，按系统选择包管理器安装（需已配置该系统自己的公开yum/dnf源）：
+如果目标机能访问对应发行版的公开源，按需安装命令对应的**顶层包名**；`dnf` / `yum` 会自动拉取它们的依赖。CentOS 7使用 `yum`，CTYunOS / 麒麟使用 `dnf`：
 
 ```bash
-yum localinstall ./*.rpm            # CentOS 7
-dnf localinstall ./*.rpm            # CTYunOS / 麒麟
+yum install fping                   # 只要 fping
+yum install net-snmp-utils          # 要 snmpwalk（随 net-snmp-utils 一起安装）
+yum install nmap-ncat               # 要 nc / ncat，不必装 nmap
+yum install mtr                     # 只要 mtr
+
+# CTYunOS / 麒麟将 yum 换成 dnf，例如：
+dnf install fping
+dnf install net-snmp-utils  # 若目标源有此包；麒麟V10 ARM当前需看下方兜底说明
+dnf install nmap-ncat
+dnf install mtr
 ```
 
-* 确认装了什么、版本是什么：见同目录的 `MANIFEST.txt` 与 `SMOKE-TEST.txt`（后者是本仓库 CI 里真实执行 `--version` 的输出）。
+如果必须离线安装，才从对应平台目录挑选上表的RPM及其依赖；不要直接运行 `yum localinstall ./*.rpm` 或 `dnf localinstall ./*.rpm`，目录内是所有工具的合集，可能同时包含多个来源、多个版本的同名依赖。按 `MANIFEST.txt` 看来源、按 `DEPENDENCIES.txt` 看RPM声明依赖；兼容兜底包尤其要先检查版本匹配。确认包来源和容器冒烟结果可看 `MANIFEST.txt` 与 `SMOKE-TEST.txt`，后者不是目标机实测证明。
 
-验证：
+### 麒麟V10 ARM：本地RPM具体怎么选
+
+以下按V10SP3的aarch64产物说明。**已安装且满足要求的系统库不用重装**；新增RPM的数量取决于目标机现状，不等于归档里的文件数量。先检查：
 
 ```bash
-which snmpwalk fping mtr traceroute tcpdump iperf3 hping3 nmap ncat
+uname -m
+rpm -q glibc openssl-libs libpcap ncurses-libs net-snmp-libs
+```
+
+架构应为 `aarch64`。在下载的RPM目录中，下面四组是**各自独立的选择**，只选需要的命令。先预演（`--assumeno`不会安装）；确认来源、依赖和事务内容正确后，再移除 `--assumeno` 执行安装：
+
+```bash
+# 只要fping：通常只需新增这个RPM，沿用系统glibc
+sudo dnf --assumeno install ./fping-4.2-2.el8.aarch64.rpm
+
+# 只要snmpwalk：客户端与库必须精确匹配；先阅读下方的版本警告
+sudo dnf --assumeno install \
+  ./net-snmp-utils-5.8-33.el8_10.aarch64.rpm \
+  ./net-snmp-libs-5.8-33.el8_10.aarch64.rpm
+
+# 只要nc/ncat：不用完整nmap；缺libpcap或OpenSSL库时让DNF补齐
+sudo dnf --assumeno install ./nmap-ncat-7.92-2.el8_10.aarch64.rpm
+
+# 只要mtr：这个麒麟原生包确实需要GTK等库，最小化系统可能缺较多依赖
+sudo dnf --assumeno install ./mtr-0.93-2.p01.ky10.aarch64.rpm
+```
+
+**snmpwalk版本警告：**
+
+- 当前客户端要求 `net-snmp-libs(aarch-64) = 1:5.8-33.el8_10`。若该精确版本已安装，只需选择客户端RPM，不用重复安装库。
+- 若已安装麒麟原生5.9版或其他不匹配版本的SNMP库，不要用5.8兜底库强行覆盖/降级；应优先取得与目标麒麟库精确匹配的原生客户端。本仓库当前这份5.8客户端不能与5.9库随意搭配。
+- 这对5.8RPM还要求OpenSSL 1.1运行库（`libssl.so.1.1`、`libcrypto.so.1.1`），配套的 `net-snmp-libs` 要求glibc提供 `GLIBC_2.28`。不满足时停止，不要为此强行替换麒麟基础库。
+- 仅使用snmpwalk不需要SNMP服务端、`net-snmp-devel`，也不用启动本机snmpd服务。
+
+**缺依赖时怎么补：**
+
+1. 联网时优先用目标系统对应版本的原生源，让DNF解析缺少的库；已有且满足要求的库不重新安装。
+2. 离线时，用 `dnf --disablerepo='*' --assumeno install ./具体文件.rpm ...` 预演，只传入上述选中的文件。根据缺失项从相同系统/SP/架构的公开源补入兼容依赖RPM，再将明确选定的文件加入命令。
+3. 可用 `rpm -qpR ./具体文件.rpm` 查看完整要求，用 `rpm -q --whatprovides 'libpcap.so.1()(64bit)'` 等查询系统是否已有提供者。表中是主要运行库，不是固定的离线全量包清单。
+4. 若事务需要降级、删除、更换关键系统包或出现冲突，停止。不要使用 `--nodeps`、`--force`、`--replacefiles`、`--allowerasing` 强装；CI的注册方式不是目标机安装方式。
+
+**nc说明：**当前 `nmap-ncat` 的文件清单含 `nc` 和 `ncat`。如果 `nc` 已由另一种netcat实现提供，先用 `command -v nc ncat`、`rpm -ql nmap-ncat`核对，不要强行覆盖；可直接使用 `ncat`。不同nc实现的选项并不完全相同。
+
+安装后只验证自己选择的命令：
+
+```bash
+fping -v
 snmpwalk -V
-fping -c 3 223.5.5.5
-mtr -rwc 10 223.5.5.5
+ncat --version
+mtr --version
 ```
 
 ---

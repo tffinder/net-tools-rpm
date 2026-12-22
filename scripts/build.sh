@@ -4,7 +4,7 @@
 #   FAMILY(el7|el8|oe20)  ARCH(x86_64|aarch64)  OUT(默认 /w/dist)
 #   MODE(download，默认 download；工作流只下载现成包)
 #   DEPS(none|direct|full，默认 direct)   full 会连已安装依赖一起下载
-set -u
+set -o pipefail
 
 FAMILY="${FAMILY:-el8}"
 ARCH="${ARCH:-x86_64}"

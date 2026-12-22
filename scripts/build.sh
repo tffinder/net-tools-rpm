@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# 在构建容器内运行：优先从该平台官方 yum 源下载现成 RPM（含依赖）；只有源里没有的才从源码编译。
+# 在构建容器内运行：只从该平台公开 yum 源下载现成 RPM（含依赖），不会源码编译。
 # 环境变量:
 #   FAMILY(el7|el8|oe20)  ARCH(x86_64|aarch64)  OUT(默认 /w/dist)
-#   MODE(hybrid|download|build，默认 hybrid)
+#   MODE(download，默认 download；工作流只下载现成包)
 #   DEPS(none|direct|full，默认 direct)   full 会用 --resolve 拉完整依赖闭包
 set -u
 
 FAMILY="${FAMILY:-el8}"
 ARCH="${ARCH:-x86_64}"
 OUT="${OUT:-/w/dist}"
-MODE="${MODE:-hybrid}"
+MODE="${MODE:-download}"
 DEPS="${DEPS:-direct}"
+if [ "$MODE" != "download" ]; then
+  echo "本仓库当前只支持 MODE=download；不会执行源码编译。" >&2
+  exit 2
+fi
 SOURCES=/w/SOURCES
 TOP=/w/rpmbuild
 STAGE=/w/build

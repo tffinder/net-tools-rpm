@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在构建容器内配置软件源（同时作为“下载现成 RPM”的来源）并安装工具链。
+# 在构建容器内配置公开软件源，供 yumdownloader/dnf download 下载现成 RPM。
 # 用法: repo-setup.sh <family> <arch>       family: el7 | el8 | oe20
 set -u
 
@@ -68,69 +68,26 @@ EOF
     probe_repo nt-epel7b "https://dl.fedoraproject.org/pub/archive/epel/7/${ARCH}"
     ;;
   el8)
-    # AlmaLinux / Rocky 自带可用源；打开 CRB/PowerTools 以取到 -devel
+    # 先用容器自带源准备 dnf 插件，然后只保留麒麟官方源与 EPEL8 补充源。
     $PKG -y install 'dnf-command(config-manager)' >/dev/null 2>&1 || true
-    dnf config-manager --set-enabled powertools >/dev/null 2>&1 || \
-      dnf config-manager --set-enabled crb >/dev/null 2>&1 || true
-    # EPEL8（fping / mtr / iperf3 / hping3 等在这里）
+    rm -f /etc/yum.repos.d/*.repo
+    probe_repo nt-kylin-v10sp3-base "https://updates.kylinos.cn/NS/V10/V10SP3/os/adv/lic/base/${ARCH}"
+    probe_repo nt-kylin-v10sp3-updates "https://updates.kylinos.cn/NS/V10/V10SP3/os/adv/lic/updates/${ARCH}"
+    # EPEL8 仅作公开补充源，具体命中源会写进 MANIFEST.txt。
     probe_repo nt-epel8 "https://archives.fedoraproject.org/pub/archive/epel/8/Everything/${ARCH}"
-    # 麒麟官方公开源：探测并打印结果（默认不启用，避免与 el8 源混用）
-    for kv in V10SP3 V10SP2 V10SP1; do
-      for kp in "os/adv/lic/base" "os/adv/lic/updates" "update/adv/lic/base"; do
-        curl -sfI --max-time 15 "https://update.cs2c.com.cn/NS/V10/${kv}/${kp}/${ARCH}/repodata/repomd.xml" >/dev/null 2>&1 \
-          && log "  麒麟源探测可用: https://update.cs2c.com.cn/NS/V10/${kv}/${kp}/${ARCH}/（未启用，仅记录）" \
-          && break 2
-      done
-    done
     ;;
   oe20)
-    # 无论容器是 openEuler 还是 el8（aarch64 兜底），都把源指向 openEuler 20.03-LTS-SP4 官方仓库，
-    # 这样下载到的就是 CTYunOS 2.0.1 同代（openEuler 20.03 LTS）的包。
+    # 使用 CTYunOS 2.0.1 原生公开 yum 源，不以 openEuler/AlmaLinux 包冒充 CTYunOS 包。
     rm -f /etc/yum.repos.d/*.repo
-    cat > /etc/yum.repos.d/nettools-oe.repo <<EOF
-[oe-os]
-name=openEuler 20.03-LTS-SP4 OS
-baseurl=https://repo.openeuler.org/openEuler-20.03-LTS-SP4/OS/\$basearch/
-gpgcheck=0
-enabled=1
-skip_if_unavailable=1
-
-[oe-everything]
-name=openEuler 20.03-LTS-SP4 everything
-baseurl=https://repo.openeuler.org/openEuler-20.03-LTS-SP4/everything/\$basearch/
-gpgcheck=0
-# everything 仓库元数据极大（首次拉元数据要十几分钟），默认关闭；
-# 需要时改成 enabled=1，或用工作流输入 deps=full 时再打开
-enabled=0
-skip_if_unavailable=1
-
-[oe-update]
-name=openEuler 20.03-LTS-SP4 update
-baseurl=https://repo.openeuler.org/openEuler-20.03-LTS-SP4/update/\$basearch/
-gpgcheck=0
-enabled=1
-skip_if_unavailable=1
-
-[oe-epol]
-name=openEuler 20.03-LTS-SP4 EPOL
-baseurl=https://repo.openeuler.org/openEuler-20.03-LTS-SP4/EPOL/main/\$basearch/
-gpgcheck=0
-enabled=1
-skip_if_unavailable=1
-EOF
-    log "已写入 openEuler 20.03-LTS-SP4 官方源（OS/update/EPOL 启用；everything 默认关闭以省时间）"
-    # CTYunOS 官方镜像站：探测并记录（可用则启用，得到更贴近 CTYunOS 的包）
-    for cp in "CTYunOS/2.0.1/os" "ctyunos/2.0.1/os" "CTYunOS-2.0.1/os" "ctyunos2.0.1/os"; do
-      if probe_repo nt-ctyun "https://mirrors.ctyun.cn/${cp}/${ARCH}"; then break; fi
-    done
+    probe_repo nt-ctyun-everything "https://repo.ctyun.cn/hostos/ctyunos-2.0.1/everything/${ARCH}"
+    probe_repo nt-ctyun-update "https://repo.ctyun.cn/hostos/ctyunos-2.0.1/update/${ARCH}"
+    log "已配置 CTYunOS 2.0.1 原生公开源（everything/update）；只下载现成 RPM"
     ;;
   *)
     log "未知 family: $FAMILY"; exit 1 ;;
 esac
 
-$PKG -y makecache >/dev/null 2>&1 || log "makecache 失败（继续）"
-
-# 只装“下载 RPM 需要”的插件；编译工具链由 toolchain.sh 在真正需要编译时才安装
+# 只装“下载 RPM 需要”的插件；工作流不安装编译工具链
 if [ "$PKG" = "yum" ]; then
   rpm -q yum-utils >/dev/null 2>&1 || $PKG -y install yum-utils >/dev/null 2>&1 || log "WARN 无法安装 yum-utils"
 else

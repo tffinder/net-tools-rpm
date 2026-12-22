@@ -1,7 +1,7 @@
 name: build-rpms
 
-# 通用构建：全部使用 GitHub 托管 runner（原生 x86_64 / arm64）+ 公开镜像与镜像站，
-# 不依赖任何内网机器。产物自动提交到 rpms/<平台>/<架构>/。
+# 只从目标发行版公开 yum/dnf 源下载现成 RPM（含依赖），不做源码编译。
+# 全部使用 GitHub 托管 runner，不依赖任何内网机器；产物自动提交到 rpms/<平台>/<架构>/。
 
 on:
   workflow_dispatch:
@@ -10,10 +10,6 @@ on:
         description: '只构建指定目标（逗号分隔的矩阵 label，all=全部）'
         required: false
         default: 'all'
-      mode:
-        description: 'hybrid=先下载源内现成包、缺的才编译；download=只下载；build=只编译'
-        required: false
-        default: 'hybrid'
       deps:
         description: 'none=只抓工具包；direct=附带直接依赖(推荐)；full=完整依赖闭包'
         required: false
@@ -133,7 +129,7 @@ jobs:
         env:
           FAMILY: ${{ matrix.family }}
           ARCH: ${{ matrix.arch }}
-          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'hybrid' }}
+          MODE: download
           DEPS: ${{ github.event_name == 'workflow_dispatch' && inputs.deps || 'direct' }}
         run: |
           set -e

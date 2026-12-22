@@ -2,142 +2,116 @@
 
 网络测试 / 排障命令的 RPM 包，覆盖 **CentOS 7**、**CTYunOS 2.0.1**、**银河麒麟 V10**，每种系统都给 **x86_64** 与 **aarch64** 两套。
 
-全部由 GitHub Actions 用公开基础镜像构建（原生 x86_64 / arm64 runner），不依赖任何内网机器，任何人 fork 后都能复现。
+做法：**优先从各系统官方 yum 源直接下载现成 RPM（连同依赖一起解析下来）；只有官方源里确实没有的包，才从上游源码编译。** 全部在 GitHub Actions 的公开 runner + 公开镜像里完成，不依赖任何内网机器。
 
 ```
 rpms/
 ├── centos7/          x86_64/  aarch64/
 ├── ctyunos2.0.1/     x86_64/  aarch64/
 └── kylin-v10/        x86_64/  aarch64/
-        ├── *.rpm                # 可直接安装的二进制包
-        ├── BUILD-INFO.txt       # 该平台的构建结果摘要
-        └── DEPENDENCIES.txt     # 每个包的运行时依赖（rpm -qpR）
+        ├── *.rpm             # 可直接安装的包（含依赖）
+        ├── MANIFEST.txt      # 每个包的来源：来自哪个源，还是源码编译
+        ├── BUILD-INFO.txt    # 该平台的构建结果
+        ├── DEPENDENCIES.txt  # rpm -qpR 导出的依赖清单
+        ├── SMOKE-TEST.txt    # 装进容器后逐条命令实测的版本输出
+        └── INDEX.md          # 汇总索引（在 rpms/INDEX.md）
 ```
 
-> 按需求只提供 **RPM 文件 + 安装说明**，不生成 repodata / 离线依赖包。
+---
+
+## 一、包与命令
+
+| 包名 | 提供的命令 |
+| --- | --- |
+| `net-snmp-utils` | `snmpwalk` `snmpget` `snmpgetnext` `snmpbulkwalk` `snmpset` `snmptrap` `snmpstatus` `snmpdf` `snmptranslate` `snmptable` … |
+| `fping` | `fping` `fping6` |
+| `mtr` | `mtr` |
+| `traceroute` | `traceroute` `traceroute6` |
+| `tcpdump` | `tcpdump` |
+| `iperf3` | `iperf3` |
+| `hping3` | `hping3` |
+| `nmap` / `nmap-ncat` | `nmap` / `ncat`（有的源里 ncat 属于 nmap 单独的包） |
+
+依赖（`net-snmp-libs`、`libpcap`、`ncurses-libs`、`libtcl` 等）会按 `-f deps=direct` 的依赖闭包一并取回，并自动剔除目标机本来就自带的基础包（glibc、systemd、bash、rpm 等）。
 
 ---
 
-## 一、包内的命令
+## 二、包从哪来
 
-| 包名 | 提供的命令 | 说明 |
+| 目标系统 | 使用的源 | 说明 |
 | --- | --- | --- |
-| `net-snmp-clients` | `snmpwalk` `snmpget` `snmpgetnext` `snmpbulkwalk` `snmpbulkget` `snmpset` `snmptrap` `snmpinform` `snmpstatus` `snmpdf` `snmptranslate` `snmptable` `snmpdelta` `snmpusm` `snmpvacm` | 只打**客户端**，libnetsnmp 静态链接进二进制；不会替换系统 `net-snmp-libs`，也不碰 `snmpd` |
-| `fping` | `fping` `fping6` | 批量 ICMP 探测，丢包/延迟测试 |
-| `mtr` | `mtr` `mtr-packet` | traceroute + ping 合体；`mtr-packet` 带 setuid 位 |
-| `traceroute` | `traceroute` `traceroute6` | 路由跟踪 |
-| `tcpdump` | `tcpdump` | 抓包；libpcap 已静态链接 |
-| `iperf3` | `iperf3` | 带宽 / 抖动 / 丢包测试 |
-| `hping3` | `hping3` | 自定义 TCP/UDP/ICMP 报文，防火墙与端口探测 |
-| `nmap` | `nmap` | 端口扫描；P.S. 源码树内置 liblua/libpcre/libssh2 等 |
-| `nmap-ncat` | `ncat` | 现代 netcat（`nc` 的替代） |
-| `nmap-nping` | `nping` | 报文构造与响应分析 |
+| CentOS 7 x86_64 | `vault.centos.org/7.9.2009`（base/updates/extras）+ `archives.fedoraproject.org` EPEL 7 | EPEL7 提供 fping / mtr / iperf3 / hping3 / nmap-ncat |
+| CentOS 7 aarch64 | `vault.centos.org/altarch/7.9.2009` + EPEL 7 aarch64 | 同上 |
+| CTYunOS 2.0.1 | `repo.openeuler.org/openEuler-20.03-LTS-SP4`（OS / everything / update / EPOL） | CTYunOS 基于 openEuler 20.03 LTS，取同代官方包；同时探测 `mirrors.ctyun.cn` 的 CTYunOS 源 |
+| 银河麒麟 V10 | AlmaLinux 8（baseos/appstream/extras/powertools）+ EPEL 8 | 麒麟 V10 服务器版是 glibc 2.28（el8 一代）用户态；同时探测 `update.cs2c.com.cn` 麒麟公开源 |
 
-**所有命令都安装在 `/usr/local/bin`**（默认 PATH 里 `/usr/local/bin` 优先于 `/usr/bin`），因此：
-
-* 与发行版自带的同名包**不冲突**，随时 `rpm -e` 干净卸载；
-* 系统里已有的 `traceroute` / `tcpdump` / `nmap` 不会被覆盖删除。
-
----
-
-## 二、三个平台为什么这样构建
-
-| 目标系统 | glibc | 构建基线（容器） | 说明 |
-| --- | --- | --- | --- |
-| CentOS 7 | 2.17 | `centos:7` + `vault.centos.org` | el7 线，最低 glibc，兼容性最好 |
-| CTYunOS 2.0.1 | 2.28 | `openEuler 20.03 LTS SP4` | CTYunOS 基于 openEuler 20.03 LTS，用同一 LTS 官方 docker img 构建，依赖名/版本与 CTYunOS 一致 |
-| 银河麒麟 V10 | 2.28 | `AlmaLinux 8` | 麒麟 V10 服务器版是 glibc 2.28（el8 一代）用户态，用 el8 基线构建 |
-
-> 麒麟 V10 SP1 / SP2 / SP3 均为 glibc 2.28，同一套包通用。
+> 麒麟 V10 SP1 / SP2 / SP3 均为 glibc 2.28，可通用。
 
 ---
 
 ## 三、安装
 
-### 1. 把对应目录的 RPM 传到目标机
+把对应平台的整个目录拷到目标机，然后：
 
 ```bash
-# 以麒麟 V10 aarch64 为例，在能上网的机器上：
-gh release download -R tffinder/net-tools-rpm ...   # 或直接 git clone 后 scp
-scp rpms/kylin-v10/aarch64/*.rpm root@<目标机>:/tmp/nettools/
+cd /path/to/rpms/kylin-v10/aarch64
+rpm -ivh *.rpm                      # 一次性装齐（含依赖）
+# 或者只装需要的：
+rpm -ivh net-snmp-utils-*.rpm net-snmp-libs-*.rpm fping-*.rpm mtr-*.rpm
 ```
 
-### 2. 目标机安装
+* 如果目标机已配好该系统自己的 yum/dnf 源，用 `yum install` / `dnf install` 装本目录里的包更省事：
 
 ```bash
-cd /tmp/nettools
-rpm -ivh *.rpm          # 首次安装
-# 或只装需要的：
-rpm -ivh fping-*.rpm mtr-*.rpm net-snmp-clients-*.rpm
+yum localinstall ./*.rpm            # CentOS 7
+dnf localinstall ./*.rpm            # CTYunOS / 麒麟
 ```
 
-已经装过旧版本时升级：
+* 确认装了什么、版本是什么：见同目录的 `MANIFEST.txt` 与 `SMOKE-TEST.txt`（后者是本仓库 CI 里真实执行 `--version` 的输出）。
+
+验证：
 
 ```bash
-rpm -Uvh --replacepkgs *.rpm
-```
-
-### 3. 验证
-
-```bash
-which snmpwalk fping mtr traceroute tcpdump iperf3 hping3 nmap ncat nping
-snmpwalk -V 2c -c public 127.0.0.1 system
-fping -c 3 -e 223.5.5.5
+which snmpwalk fping mtr traceroute tcpdump iperf3 hping3 nmap ncat
+snmpwalk -V
+fping -c 3 223.5.5.5
 mtr -rwc 10 223.5.5.5
 ```
 
 ---
 
-## 四、依赖情况
+## 四、使用注意
 
-这些包都是"自包含"设计，**不需要装 EPEL，也不需要额外的第三方库**。运行时只用到目标系统自带的基础库：
-
-| 包 | 运行时依赖 |
-| --- | --- |
-| fping / traceroute / iperf3 | 仅 glibc |
-| tcpdump / hping3 | 仅 glibc（libpcap 已静态链接进去） |
-| mtr | glibc + `ncurses-libs`（所有目标系统默认自带） |
-| net-snmp-clients | glibc + `openssl-libs`（libcrypto，系统自带） |
-| nmap / nmap-ncat / nmap-nping | glibc + `openssl-libs`（必要时 zlib） |
-
-每个平台目录下的 `DEPENDENCIES.txt` 是构建时用 `rpm -qpR` 导出的真实依赖清单，可直接查。
-
-若目标是最小化安装且确实缺库：
-
-```bash
-yum install -y ncurses-libs openssl-libs     # CentOS 7
-dnf install -y ncurses-libs openssl-libs     # CTYunOS / 麒麟
-```
+* `tcpdump`、`hping3`、`nmap` 的原始套接字操作需要 root（或 `setcap cap_net_raw,cap_net_admin+eip $(which tcpdump)`）。
+* `mtr` 需要 root，或给 `mtr` 加 setcap。
+* 这些包是**各发行版官方仓库的原版包**，没有改动、没有重打包，升级/校验行为与官方一致。
 
 ---
 
-## 五、使用注意
-
-* `tcpdump`、`hping3`、`nmap` 的原始套接字操作需要 root（或用 `setcap cap_net_raw,cap_net_admin+eip /usr/local/bin/tcpdump`）。
-* `mtr` 依赖 `mtr-packet` 的 setuid 位（包内已设 4755）；若被安全策略清除，用 root 运行 `mtr` 或重新 `chmod u+s /usr/local/bin/mtr-packet`。
-* `net-snmp-clients` 不带 MIB 文件：`snmpwalk` 默认输出数字 OID。需要符号名时，装系统的 `net-snmp-libs`（提供 `/usr/share/snmp/mibs`）后执行 `MIBS=ALL snmpwalk ...`，或用 `-m +XXX-MIB` 指定 MIB。
-* 麒麟 / CTYunOS 若开启了强制签名校验，安装时加 `--nogpgcheck` 或先 `rpm --import` 自己的密钥（本仓库的包未签名）。
-
----
-
-## 六、自己构建（可复现）
+## 五、自己构建 / 调整范围（可复现）
 
 ```bash
 git clone https://github.com/tffinder/net-tools-rpm.git
 cd net-tools-rpm
-gh workflow run build-rpms.yml            # 全平台
-gh workflow run build-rpms.yml -f targets=kylin-v10-x86_64   # 只跑一个目标
+gh workflow run build-rpms.yml                                   # 全平台，下载优先
+gh workflow run build-rpms.yml -f targets=kylin-v10-x86_64       # 只跑一个目标
+gh workflow run build-rpms.yml -f mode=download -f deps=full     # 只下载 + 完整依赖闭包
+gh workflow run build-rpms.yml -f mode=build                     # 全部从源码编译
 ```
 
-流程：`scripts/build.sh` 在基线容器里跑 → `scripts/repo-setup.sh` 配源装工具链 → 下载各上游源码 → `rpmbuild -bb specs/*.spec` → 收集 RPM 与依赖清单 → workflow 把产物提交进 `rpms/`。
+| 输入 | 取值 | 含义 |
+| --- | --- | --- |
+| `targets` | `all` / 逗号分隔的 label | 只构建指定目标 |
+| `mode` | `hybrid`（默认）/ `download` / `build` | 下载优先 / 只下载 / 只编译 |
+| `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 依赖闭包（剔除核心包）/ 完整闭包 |
 
-新增工具：往 `specs/` 放一个 spec，在 `scripts/build.sh` 里加个 `pkg_xxx` 函数和候选下载地址即可。
+流程：`scripts/repo-setup.sh` 配源 → `scripts/build.sh` 阶段一用 `yumdownloader`/`dnf download --resolve` 下载 → 阶段二对源内缺失的包调用 `scripts/toolchain.sh` 装编译链并用 `specs/*.spec` 编译 → 收集 RPM、导出依赖与冒烟测试 → workflow 把结果提交进 `rpms/`。
 
-各组件版本在 `scripts/build.sh` 里按候选列表顺序探测（新版取不到会自动回退到旧版），实际使用版本见 `BUILD-INFO.txt`。
+要加新工具：把包名加进 `scripts/build.sh` 的 `TOOL_PKGS`；若该包在官方源里没有，再加一个 `specs/xxx.spec` 和对应的 `pkg_xxx()` 即可。
 
 ---
 
-## 七、许可
+## 六、许可
 
-本仓库的 spec 与脚本：MIT。
-各 RPM 内的软件遵循其上游许可（fping: BSD-2-Clause；mtr/traceroute/hping3: GPL；net-snmp: BSD-3-Clause；tcpdump: BSD-3-Clause；iperf3: BSD-3-Clause；nmap: NPSL/GPL）。
+仓库里的脚本与 spec：MIT。
+`rpms/` 下的 RPM 是各上游项目/发行版的原版二进制包，遵循其各自许可（GPL / BSD / NPSL 等），来源见 `MANIFEST.txt`。

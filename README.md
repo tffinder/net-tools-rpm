@@ -32,7 +32,7 @@ rpms/
 | `hping3` | `hping3` |
 | `nmap` / `nmap-ncat` | `nmap` / `ncat`（有的源里 ncat 属于 nmap 单独的包） |
 
-默认会解析工具包的完整依赖闭包，包含构建容器中已经安装的运行库；只剔除目标系统必备的基础包（如glibc、systemd、bash、rpm）。RPM包的实际依赖见每个平台目录的 `DEPENDENCIES.txt`。构建容器与CTYunOS/麒麟目标机不完全相同，CI用 `--nodeps` 做包文件和命令冒烟测试；部署时优先用目标系统自己的 `yum localinstall` / `dnf install` 解析依赖。
+默认会解析工具包的完整依赖闭包，包含构建容器中已经安装的运行库；只剔除目标系统必备的基础包（如glibc、systemd、bash、rpm）。RPM包的实际依赖见每个平台目录的 `DEPENDENCIES.txt`。构建容器与CTYunOS/麒麟目标机不完全相同，CI只对工具RPM使用 `--nodeps` 做文件注册与命令冒烟测试；依赖闭包在目标系统上用自己的 `yum localinstall` / `dnf localinstall` 解析。
 
 ---
 

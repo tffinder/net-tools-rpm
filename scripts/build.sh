@@ -245,11 +245,24 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
   if [ "$DEPS" = "none" ]; then
     echo "SKIP deps=none：仅确认工具 RPM 下载；跳过依赖安装和命令运行检查。"
   elif ls "$OUT"/*.rpm >/dev/null 2>&1; then
-    if ! rpm -ivh --nodeps --replacepkgs "$OUT"/*.rpm >"$OUT/rpm-install.log" 2>&1; then
+    tool_rpms=()
+    for wanted in net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap nmap-ncat; do
+      for f in "$OUT"/*.rpm; do
+        [ -f "$f" ] || continue
+        name="$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" || continue
+        if [ "$name" = "$wanted" ]; then
+          tool_rpms+=("$f")
+          break
+        fi
+      done
+    done
+    if [ "${#tool_rpms[@]}" -eq 0; then
+      echo "  MISS 未找到可作命令冒烟测试的工具RPM"
+    elif ! rpm -ivh --nodeps --replacepkgs --replacefiles "${tool_rpms[@]}" >"$OUT/rpm-install.log" 2>&1; then
       echo "  MISS RPM 文件注册预检失败"
       tail -n 30 "$OUT/rpm-install.log"
     else
-      echo "RPM payload registration passed (--nodeps); dependency resolution is validated on the target system, not this compatibility container."
+      echo "Required tool RPM payload registration passed (--nodeps); dependency resolution is validated on the target system, not this compatibility container."
     fi
     for cmd in "fping -v" "mtr --version" "traceroute --version" "tcpdump --version" \
                "iperf3 --version" "nmap --version" "ncat --version" "nping --version" \

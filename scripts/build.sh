@@ -81,11 +81,11 @@ collect_from_repo() {
   local p
   for p in $list; do
     local extra=""
-    [ "$DEPS" = "full" ] && extra="--resolve"
-    if [ "$DEPS" = "full" ]; then
-      # full 模式只对工具包做闭包解析，依赖包不单独再抓
-      case " $TOOL_PKGS " in *" $p "*) extra="--resolve";; *) extra="";; esac
-    fi
+    case "$DEPS" in
+      # 工具包做依赖闭包解析，保证把 libtcl / libpcap / net-snmp-libs 这类依赖一起带上
+      full|direct) case " $TOOL_PKGS " in *" $p "*) extra="--resolve";; *) extra="";; esac ;;
+      *) extra="" ;;
+    esac
     if dl_one "$p" "$extra"; then
       log "  源内命中: $p"
       note "download $p OK"
@@ -97,7 +97,7 @@ collect_from_repo() {
     fi
   done
 
-  if [ "$DEPS" = "full" ]; then
+  if [ "$DEPS" != "none" ]; then
     local f base cnt=0
     for f in "$DL"/*.rpm; do
       [ -f "$f" ] || continue
@@ -109,7 +109,7 @@ collect_from_repo() {
         cnt=$((cnt+1))
       fi
     done
-    log "  依赖闭包保留 $cnt 个非核心包"
+    log "  依赖闭包保留 $cnt 个非核心包（已剔除目标机自带的基础包）"
   fi
 
   # 落盘到 OUT
@@ -320,6 +320,8 @@ build_missing() {
     return 0
   fi
   log "== 阶段二：以下工具源内没有，改从源码编译: ${need_tools[*]} =="
+  log "  安装编译工具链（只在需要编译时安装）"
+  bash /w/scripts/toolchain.sh >>"$LOG" 2>&1 || log "  WARN 工具链安装不完整"
   case " ${need_tools[*]-} " in
     *" tcpdump "*|*" hping3 "*|*" nmap "*) build_libpcap || true ;;
   esac

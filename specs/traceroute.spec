@@ -22,14 +22,22 @@ make %{?_smp_mflags}
 
 %install
 mkdir -p %{buildroot}/usr/local/bin
-echo "traceroute: 构建目录=$(pwd)"; ls -l traceroute traceroute6 2>&1 || true
-install -v -m 0755 traceroute %{buildroot}/usr/local/bin/traceroute
-if [ -x traceroute6 ]; then
-  install -v -m 0755 traceroute6 %{buildroot}/usr/local/bin/traceroute6
-else
-  ln -sf traceroute %{buildroot}/usr/local/bin/traceroute6
+# 2.1.x 解包后有个同名子目录 traceroute/，二进制在 traceroute/traceroute；
+# 不同版本布局不一，这里逐个候选探测，避免把目录当成二进制安装
+BIN=""
+for c in traceroute/traceroute ./traceroute traceroute6/traceroute6 ; do
+  if [ -f "$c" ] && [ ! -d "$c" ]; then BIN="$c"; break; fi
+done
+if [ -z "$BIN" ]; then
+  echo "未找到 traceroute 二进制，候选如下："
+  find . -maxdepth 2 -type f -name 'traceroute*' | head -20
+  exit 1
 fi
-echo "traceroute: 安装结果"; ls -l %{buildroot}/usr/local/bin
+echo "选中二进制: $BIN"
+cp -f "$BIN" %{buildroot}/usr/local/bin/traceroute
+chmod 0755 %{buildroot}/usr/local/bin/traceroute
+ln -sf traceroute %{buildroot}/usr/local/bin/traceroute6
+ls -l %{buildroot}/usr/local/bin
 
 %files
 /usr/local/bin/traceroute

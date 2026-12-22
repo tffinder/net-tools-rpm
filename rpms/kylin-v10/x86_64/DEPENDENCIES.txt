@@ -139,3 +139,10 @@
     libcrypto.so.1.1()(64bit)
     libcrypto.so.1.1(OPENSSL_1_1_0)(64bit)
     rtld(GNU_HASH)
+### traceroute-2.1.6-1.nt.el8.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libm.so.6()(64bit)
+    rtld(GNU_HASH)

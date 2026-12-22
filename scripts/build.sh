@@ -109,7 +109,7 @@ dl_one() {
 }
 
 # 仅剔除目标系统必备的基础包；运行时库、Perl、ncurses、OpenSSL 等都保留。
-EXCLUDE_CORE='^(glibc|bash|systemd|kernel(-.*)?|rpm(-.*)?|coreutils|filesystem|basesystem|setup|shadow-utils|chkconfig|util-linux|procps-ng|iproute|iputils|tzdata|initscripts|dracut|grub2(-.*)?|kmod|selinux-policy(-.*)?|libselinux|libsemanage|libsepol)$'
+EXCLUDE_CORE='^(glibc(-common)?|bash|systemd|kernel(-.*)?|rpm(-.*)?|coreutils|filesystem|basesystem|setup|shadow-utils|chkconfig|util-linux|procps-ng|iproute|iputils|tzdata|initscripts|dracut|grub2(-.*)?|kmod|selinux-policy(-.*)?|libselinux|libsemanage|libsepol)$'
 
 collect_from_repo() {
   local list="$TOOL_PKGS"
@@ -245,8 +245,21 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
   if [ "$DEPS" = "none" ]; then
     echo "SKIP deps=none：仅确认工具 RPM 下载；跳过依赖安装和命令运行检查。"
   elif ls "$OUT"/*.rpm >/dev/null 2>&1; then
+    tool_names=(net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap nmap-ncat)
     tool_rpms=()
-    for wanted in net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap nmap-ncat; do
+    : > "$OUT/rpm-install.log"
+    for f in "$OUT"/*.rpm; do
+      [ -f "$f" ] || continue
+      name="$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" || continue
+      case " ${tool_names[*]} " in *" $name "*) continue;; esac
+      if rpm -q "$name" >/dev/null 2>&1; then continue; fi
+      if rpm -ivh --nodeps --replacepkgs --replacefiles "$f" >>"$OUT/rpm-install.log" 2>&1; then
+        echo "Installed one missing dependency payload: $name" >>"$OUT/rpm-install.log"
+      else
+        echo "WARN: could not register dependency payload: $name" >>"$OUT/rpm-install.log"
+      fi
+    done
+    for wanted in "${tool_names[@]}"; do
       for f in "$OUT"/*.rpm; do
         [ -f "$f" ] || continue
         name="$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" || continue
@@ -258,7 +271,7 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
     done
     if [ "${#tool_rpms[@]}" -eq 0; then
       echo "  MISS 未找到可作命令冒烟测试的工具RPM"
-    elif ! rpm -ivh --nodeps --replacepkgs --replacefiles "${tool_rpms[@]}" >"$OUT/rpm-install.log" 2>&1; then
+    elif ! rpm -ivh --nodeps --replacepkgs --replacefiles "${tool_rpms[@]}" >>"$OUT/rpm-install.log" 2>&1; then
       echo "  MISS RPM 文件注册预检失败"
       tail -n 30 "$OUT/rpm-install.log"
     else

@@ -10,6 +10,14 @@ on:
         description: '只构建指定目标（逗号分隔的矩阵 label，all=全部）'
         required: false
         default: 'all'
+      mode:
+        description: 'hybrid=先下载源内现成包、缺的才编译；download=只下载；build=只编译'
+        required: false
+        default: 'hybrid'
+      deps:
+        description: 'none=只抓工具包；direct=附带直接依赖(推荐)；full=完整依赖闭包'
+        required: false
+        default: 'direct'
   push:
     branches: [ main ]
     paths:
@@ -40,8 +48,8 @@ jobs:
           {"include":[
             {"label":"centos7-x86_64","platform":"centos7","arch":"x86_64","runner":"ubuntu-24.04","family":"el7","images":"docker.io/library/centos:7,docker.io/centos:7,quay.io/centos/centos:7","oe_dl":false},
             {"label":"centos7-aarch64","platform":"centos7","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el7","images":"docker.io/arm64v8/centos:7,docker.io/library/centos:7,docker.io/arm64v8/centos:7.9.2009","oe_dl":false},
-            {"label":"ctyunos201-x86_64","platform":"ctyunos2.0.1","arch":"x86_64","runner":"ubuntu-24.04","family":"oe20","images":"docker.io/openeuler/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts","oe_dl":true},
-            {"label":"ctyunos201-aarch64","platform":"ctyunos2.0.1","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"oe20","images":"hub.oepkgs.net/oedeploy/openeuler/aarch64/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts-sp4","oe_dl":true},
+            {"label":"ctyunos201-x86_64","platform":"ctyunos2.0.1","arch":"x86_64","runner":"ubuntu-24.04","family":"oe20","images":"docker.io/openeuler/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts,docker.io/library/almalinux:8","oe_dl":false},
+            {"label":"ctyunos201-aarch64","platform":"ctyunos2.0.1","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"oe20","images":"docker.io/arm64v8/almalinux:8,docker.io/library/almalinux:8,docker.io/arm64v8/rockylinux:8","oe_dl":false},
             {"label":"kylin-v10-x86_64","platform":"kylin-v10","arch":"x86_64","runner":"ubuntu-24.04","family":"el8","images":"docker.io/library/almalinux:8,docker.io/library/rockylinux:8,quay.io/rockylinux/rockylinux:8","oe_dl":false},
             {"label":"kylin-v10-aarch64","platform":"kylin-v10","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el8","images":"docker.io/arm64v8/almalinux:8,docker.io/library/almalinux:8,docker.io/arm64v8/rockylinux:8","oe_dl":false}
           ]}
@@ -125,6 +133,8 @@ jobs:
         env:
           FAMILY: ${{ matrix.family }}
           ARCH: ${{ matrix.arch }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'hybrid' }}
+          DEPS: ${{ github.event_name == 'workflow_dispatch' && inputs.deps || 'direct' }}
         run: |
           set -e
           case "${ARCH}" in
@@ -136,7 +146,7 @@ jobs:
           # 单个包失败不打断步骤，产物与日志照常上传
           docker run --rm --platform "${PLAT}" \
             -v "$PWD:/w" -w /w \
-            -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e OUT=/w/dist \
+            -e FAMILY="${FAMILY}" -e ARCH="${ARCH}" -e MODE="${MODE}" -e DEPS="${DEPS}" -e OUT=/w/dist \
             "${IMAGE}" \
             bash /w/scripts/build.sh || echo "::warning::有软件包构建失败，详见 dist/BUILD-INFO.txt"
           echo '--- 产物 ---'
@@ -152,6 +162,8 @@ jobs:
             dist/*.rpm
             dist/BUILD-INFO.txt
             dist/DEPENDENCIES.txt
+            dist/SMOKE-TEST.txt
+            dist/MANIFEST.txt
             dist/logs/*.log
             dist/build.log
           if-no-files-found: warn
@@ -186,6 +198,8 @@ jobs:
             cp -f "$d"/*.rpm "rpms/${platform}/${arch}/" 2>/dev/null || true
             cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt" 2>/dev/null || true
             cp -f "$d/DEPENDENCIES.txt" "rpms/${platform}/${arch}/DEPENDENCIES.txt" 2>/dev/null || true
+            cp -f "$d/SMOKE-TEST.txt" "rpms/${platform}/${arch}/SMOKE-TEST.txt" 2>/dev/null || true
+            cp -f "$d/MANIFEST.txt" "rpms/${platform}/${arch}/MANIFEST.txt" 2>/dev/null || true
             echo "归档 $platform/$arch: $(ls "$d"/*.rpm 2>/dev/null | wc -l) 个 RPM"
           done
 

@@ -1,48 +1,27 @@
 =========== el8 / x86_64 构建结果 ===========
-download net-snmp-utils OK
+download net-snmp-utils MISSING
 download fping MISSING
-download mtr OK
-download traceroute OK
-download tcpdump OK
-download iperf3 OK
+download mtr MISSING
+download traceroute MISSING
+download tcpdump MISSING
+download iperf3 MISSING
 download hping3 MISSING
-download nmap OK
-download nmap-ncat OK
-download net-snmp-libs OK
+download nmap MISSING
+download nmap-ncat MISSING
+download net-snmp-libs MISSING
 download libpcap OK
-download ncurses-libs OK
-libpcap 1.10.5 (build-only, static) OK
-build fping 5.6 OK  (fping-5.6.tar.gz)
-build hping3 3.0.0 OK  (hping3-20051105.tar.gz)
+download ncurses-libs MISSING
 --- 产物 ---
--rw-r--r-- 1 root root   36544 Dec 22 02:27 /w/dist/fping-5.6-1.nt.el8.x86_64.rpm
--rw-r--r-- 1 root root  172984 Dec 22 02:27 /w/dist/hping3-3.0.0-0.1.20051105.nt.el8.x86_64.rpm
--rw-r--r-- 1 root root  111276 Dec 22 02:26 /w/dist/iperf3-3.5-13.el8_10.i686.rpm
--rw-r--r-- 1 root root  104272 Dec 22 02:26 /w/dist/iperf3-3.5-13.el8_10.x86_64.rpm
--rw-r--r-- 1 root root  412248 Dec 22 02:26 /w/dist/libibverbs-48.0-1.el8.x86_64.rpm
--rw-r--r-- 1 root root  179696 Dec 22 02:26 /w/dist/libpcap-1.9.1-7.el8_10.i686.rpm
--rw-r--r-- 1 root root  172036 Dec 22 02:26 /w/dist/libpcap-1.9.1-7.el8_10.x86_64.rpm
--rw-r--r-- 1 root root  104044 Dec 22 02:26 /w/dist/lksctp-tools-1.0.18-3.el8.i686.rpm
--rw-r--r-- 1 root root  101660 Dec 22 02:26 /w/dist/lksctp-tools-1.0.18-3.el8.x86_64.rpm
--rw-r--r-- 1 root root   97912 Dec 22 02:26 /w/dist/mtr-0.92-3.el8.x86_64.rpm
--rw-r--r-- 1 root root  359172 Dec 22 02:26 /w/dist/ncurses-libs-6.1-10.20180224.el8.i686.rpm
--rw-r--r-- 1 root root  340600 Dec 22 02:26 /w/dist/ncurses-libs-6.1-10.20180224.el8.x86_64.rpm
--rw-r--r-- 1 root root  864988 Dec 22 02:26 /w/dist/net-snmp-libs-5.8-33.el8_10.i686.rpm
--rw-r--r-- 1 root root  846936 Dec 22 02:26 /w/dist/net-snmp-libs-5.8-33.el8_10.x86_64.rpm
--rw-r--r-- 1 root root  244984 Dec 22 02:26 /w/dist/net-snmp-utils-5.8-33.el8_10.x86_64.rpm
--rw-r--r-- 1 root root 6220132 Dec 22 02:26 /w/dist/nmap-7.92-2.el8_10.x86_64.rpm
--rw-r--r-- 1 root root  247404 Dec 22 02:26 /w/dist/nmap-ncat-7.92-2.el8_10.x86_64.rpm
--rw-r--r-- 1 root root  462792 Dec 22 02:26 /w/dist/tcpdump-4.9.3-5.el8.x86_64.rpm
--rw-r--r-- 1 root root   68164 Dec 22 02:26 /w/dist/traceroute-2.1.0-9.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root 120940 Dec 22 04:20 /w/dist/libpcap-1.9.1-9.ky10.x86_64.rpm
 --- 冒烟测试摘要 ---
-  ok   fping -v                     fping: Version 5.6 
-  ok   mtr --version                mtr 0.92 
-  ok   traceroute --version         Modern traceroute for Linux, version 2.1.0 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
-  ok   tcpdump --version            tcpdump: error while loading shared libraries: libnl-route-3.so.200: cannot open shared object file: No such file or directory 
-  ok   iperf3 --version             iperf 3.5 (cJSON 1.5.2) Linux 4ce3b187f057 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 
-  ok   nmap --version               nmap: error while loading shared libraries: libnl-route-3.so.200: cannot open shared object file: No such file or directory 
-  ok   ncat --version               ncat: error while loading shared libraries: libnl-route-3.so.200: cannot open shared object file: No such file or directory 
-  ok   nping --version              nping: error while loading shared libraries: libnl-route-3.so.200: cannot open shared object file: No such file or directory 
-  ok   snmpwalk -V                  NET-SNMP version: 5.8 
-  ok   snmpget -V                   NET-SNMP version: 5.8 
-  ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) NO TCL scripting support compiled in 
+  MISS fping -v                     未安装
+  MISS mtr --version                未安装
+  MISS traceroute --version         未安装
+  MISS tcpdump --version            未安装
+  MISS iperf3 --version             未安装
+  MISS nmap --version               未安装
+  MISS ncat --version               未安装
+  MISS nping --version              未安装
+  MISS snmpwalk -V                  未安装
+  MISS snmpget -V                   未安装
+  MISS hping3 --version             未安装

@@ -32,6 +32,11 @@ export CFLAGS="-O2 -g -D_GNU_SOURCE -I$(pwd)/_compat -I/opt/nettools/libpcap/inc
 export LDFLAGS="-L/opt/nettools/libpcap/lib"
 # hping3 自带的 configure 是二十年前的手写脚本，现代 shell 下常报错，失败也不影响 Makefile 构建
 ./configure --prefix=/usr/local >/dev/null 2>&1 || true
+# hping3 的可选 Tcl 脚本支持会强链 -ltcl；本项目不带 Tcl 依赖，这里摘掉
+for f in Makefile Makefile.inc Make.inc config.h; do
+  [ -f "$f" ] && sed -i -e 's/[[:space:]]-ltcl\b//g' -e 's/^\(USE_TCL[[:space:]]*=\).*/\1/' "$f"
+done
+grep -rn 'ltcl' . --include='Makefile*' 2>/dev/null | head -5 || true
 make %{?_smp_mflags} || make %{?_smp_mflags} CFLAGS="-O2 -D_GNU_SOURCE -I$(pwd)/_compat -I/opt/nettools/libpcap/include"
 
 %install

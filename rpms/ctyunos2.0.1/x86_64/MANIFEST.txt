@@ -6,7 +6,7 @@ download tcpdump  来自平台 yum 源
 download iperf3  来自平台 yum 源
 download hping3  来自平台 yum 源
 download nmap  来自平台 yum 源
-missing  nmap-ncat  源内无此包
+download nmap-ncat  来自公开 EL8 兼容兜底源（原生源缺包）
 download net-snmp-libs  来自平台 yum 源
 download libpcap  来自平台 yum 源
 download ncurses-libs  来自平台 yum 源
@@ -88,6 +88,7 @@ rpm      net-snmp-5.9-10.ctl2.x86_64.rpm  net-snmp 5.9-10.ctl2 x86_64 | 依赖: 
 rpm      net-snmp-help-5.9-10.ctl2.noarch.rpm  net-snmp-help 5.9-10.ctl2 noarch | 依赖: info
 rpm      net-snmp-libs-5.9-10.ctl2.x86_64.rpm  net-snmp-libs 5.9-10.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      nmap-7.80-6.ctl2.x86_64.rpm  nmap 7.80-6.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      nmap-ncat-7.92-2.el8_10.x86_64.rpm  nmap-ncat 7.92-2.el8_10 x86_64 | 依赖: /bin/sh
 rpm      pango-1.44.7-1.ctl2.x86_64.rpm  pango 1.44.7-1.ctl2 x86_64 | 依赖: cairo
 rpm      pixman-0.40.0-2.ctl2.x86_64.rpm  pixman 0.40.0-2.ctl2 x86_64 | 依赖: ld-linux-x86-64.so.2()(64bit)
 rpm      qt5-srpm-macros-5.14.2-1.ctl2.noarch.rpm  qt5-srpm-macros 5.14.2-1.ctl2 noarch | 依赖: rpmlib(CompressedFileNames)

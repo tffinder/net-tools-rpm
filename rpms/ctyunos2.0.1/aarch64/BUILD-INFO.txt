@@ -1,64 +1,43 @@
 =========== oe20 / aarch64 构建结果 ===========
-download net-snmp-utils OK
+download net-snmp-utils OK fallback
 download fping OK
-download mtr MISSING
+download mtr OK fallback
 download traceroute OK
 download tcpdump OK
-download iperf3 OK
+download iperf3 OK fallback
 download hping3 OK
-download nmap OK
-download nmap-ncat MISSING
+download nmap OK fallback
+download nmap-ncat OK
 download net-snmp-libs OK
 download libpcap OK
 download ncurses-libs OK
 --- 产物 ---
--rw-r--r-- 1 root root   16632 Dec 22 04:31 /w/dist/crontabs-1.11-21.ctl2.noarch.rpm
--rw-r--r-- 1 root root   51380 Dec 22 04:31 /w/dist/ctyunos-rpm-config-30-13.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   21464 Dec 22 04:31 /w/dist/efi-srpm-macros-4-2.ctl2.noarch.rpm
--rw-r--r-- 1 root root   96876 Dec 22 04:31 /w/dist/fping-4.2-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root 1729716 Dec 22 04:31 /w/dist/groff-1.22.4-4.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   98044 Dec 22 04:31 /w/dist/hping3-0.0.20051105-39.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  100132 Dec 22 04:31 /w/dist/iperf3-3.18-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   18524 Dec 22 04:31 /w/dist/iperf3-help-3.18-2.ctl2.noarch.rpm
--rw-r--r-- 1 root root   53144 Dec 22 04:31 /w/dist/libICE-1.0.10-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   21712 Dec 22 04:31 /w/dist/libSM-1.2.3-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  744732 Dec 22 04:31 /w/dist/libX11-1.6.9-9.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   14124 Dec 22 04:31 /w/dist/libXau-1.0.9-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  154264 Dec 22 04:31 /w/dist/libXaw-1.0.13-13.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   35828 Dec 22 04:31 /w/dist/libXext-1.3.4-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   54616 Dec 22 04:31 /w/dist/libXmu-1.1.3-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   40080 Dec 22 04:31 /w/dist/libXpm-3.5.13-3.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  162728 Dec 22 04:31 /w/dist/libXt-1.2.0-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  117824 Dec 22 04:31 /w/dist/libpcap-1.9.1-9.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   50924 Dec 22 04:31 /w/dist/libpipeline-1.5.2-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  173112 Dec 22 04:31 /w/dist/libssh2-1.9.0-16.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  187808 Dec 22 04:31 /w/dist/libssh2-help-1.9.0-16.ctl2.noarch.rpm
--rw-r--r-- 1 root root  194704 Dec 22 04:31 /w/dist/libxcb-1.14-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   62520 Dec 22 04:31 /w/dist/lksctp-tools-1.0.18-1.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  136480 Dec 22 04:31 /w/dist/lm_sensors-3.6.0-4.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   26752 Dec 22 04:31 /w/dist/lm_sensors-help-3.6.0-4.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  129028 Dec 22 04:31 /w/dist/mariadb-connector-c-3.0.6-8.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  930056 Dec 22 04:31 /w/dist/ncurses-6.2-8.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  276852 Dec 22 04:31 /w/dist/ncurses-libs-6.2-8.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  799564 Dec 22 04:31 /w/dist/net-snmp-5.9-10.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  434032 Dec 22 04:31 /w/dist/net-snmp-help-5.9-10.ctl2.noarch.rpm
--rw-r--r-- 1 root root  616916 Dec 22 04:31 /w/dist/net-snmp-libs-5.9-10.ctl2.aarch64.rpm
--rw-r--r-- 1 root root 6067524 Dec 22 04:31 /w/dist/nmap-7.80-6.ctl2.aarch64.rpm
--rw-r--r-- 1 root root    8164 Dec 22 04:31 /w/dist/qt5-srpm-macros-5.14.2-1.ctl2.noarch.rpm
--rw-r--r-- 1 root root 1130640 Dec 22 04:31 /w/dist/tcl-8.6.10-4.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  397024 Dec 22 04:31 /w/dist/tcpdump-4.9.3-8.ctl2.aarch64.rpm
--rw-r--r-- 1 root root   43264 Dec 22 04:31 /w/dist/traceroute-2.1.2-2.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  139324 Dec 22 04:31 /w/dist/unzip-6.0-48.ctl2.aarch64.rpm
--rw-r--r-- 1 root root  226136 Dec 22 04:31 /w/dist/zip-3.0-26.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root   96876 Dec 22 04:44 /w/dist/fping-4.2-1.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root   98044 Dec 22 04:44 /w/dist/hping3-0.0.20051105-39.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root  100132 Dec 22 04:44 /w/dist/iperf3-3.18-2.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root   18524 Dec 22 04:44 /w/dist/iperf3-help-3.18-2.ctl2.noarch.rpm
+-rw-r--r-- 1 root root  117824 Dec 22 04:44 /w/dist/libpcap-1.9.1-9.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root   53012 Dec 22 04:44 /w/dist/libpipeline-1.5.0-2.el8.aarch64.rpm
+-rw-r--r-- 1 root root   99028 Dec 22 04:44 /w/dist/lksctp-tools-1.0.18-3.el8.aarch64.rpm
+-rw-r--r-- 1 root root   94836 Dec 22 04:44 /w/dist/mtr-0.92-3.el8.aarch64.rpm
+-rw-r--r-- 1 root root  276852 Dec 22 04:44 /w/dist/ncurses-libs-6.2-8.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root  820052 Dec 22 04:44 /w/dist/net-snmp-libs-5.8-33.el8_10.aarch64.rpm
+-rw-r--r-- 1 root root  616916 Dec 22 04:44 /w/dist/net-snmp-libs-5.9-10.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root  244364 Dec 22 04:44 /w/dist/net-snmp-utils-5.8-33.el8_10.aarch64.rpm
+-rw-r--r-- 1 root root 6152208 Dec 22 04:44 /w/dist/nmap-7.92-2.el8_10.aarch64.rpm
+-rw-r--r-- 1 root root  235268 Dec 22 04:44 /w/dist/nmap-ncat-7.92-2.el8_10.aarch64.rpm
+-rw-r--r-- 1 root root 1130640 Dec 22 04:44 /w/dist/tcl-8.6.10-4.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root  397024 Dec 22 04:44 /w/dist/tcpdump-4.9.3-8.ctl2.aarch64.rpm
+-rw-r--r-- 1 root root   43264 Dec 22 04:44 /w/dist/traceroute-2.1.2-2.ctl2.aarch64.rpm
 --- 冒烟测试摘要 ---
   ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
-  MISS mtr --version                未安装
+  ok   mtr --version                mtr 0.92 
   ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
   ok   tcpdump --version            tcpdump version 4.9.3 libpcap version 1.9.1 (with TPACKET_V3) 
-  ok   iperf3 --version             iperf 3.18 (cJSON 1.7.15) Linux 99bc2f61cebd 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 
-  ok   nmap --version               Nmap version 7.80 ( https://nmap.org ) Platform: aarch64-ctyunos-linux-gnu 
-  ok   ncat --version               Ncat: Version 7.80 ( https://nmap.org/ncat ) 
-  ok   nping --version               Nping version 0.7.80 ( https://nmap.org/nping ) 
-  ok   snmpwalk -V                  NET-SNMP version: 5.9 
-  ok   snmpget -V                   NET-SNMP version: 5.9 
+  ok   iperf3 --version             iperf 3.18 (cJSON 1.7.15) Linux 7e33895c56ec 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 
+  ok   nmap --version               Nmap version 7.92 ( https://nmap.org ) Platform: aarch64-redhat-linux-gnu 
+  ok   ncat --version               Ncat: Version 7.92 ( https://nmap.org/ncat ) 
+  ok   nping --version               Nping version 0.7.92 ( https://nmap.org/nping ) 
+  ok   snmpwalk -V                  NET-SNMP version: 5.8 
+  ok   snmpget -V                   NET-SNMP version: 5.8 
   ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 

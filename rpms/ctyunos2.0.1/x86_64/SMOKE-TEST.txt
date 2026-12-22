@@ -4,7 +4,7 @@
   ok   mtr --version                mtr 0.93 
   ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
   ok   tcpdump --version            tcpdump version 4.9.3 libpcap version 1.9.1 (with TPACKET_V3) 
-  ok   iperf3 --version             iperf 3.18 (cJSON 1.7.15) Linux 7b7ca22c6446 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 
+  ok   iperf3 --version             iperf 3.18 (cJSON 1.7.15) Linux 36d2b6a9954b 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 
   ok   nmap --version               Nmap version 7.80 ( https://nmap.org ) Platform: x86_64-ctyunos-linux-gnu 
   ok   ncat --version               Ncat: Version 7.80 ( https://nmap.org/ncat ) 
   ok   nping --version               Nping version 0.7.80 ( https://nmap.org/nping ) 

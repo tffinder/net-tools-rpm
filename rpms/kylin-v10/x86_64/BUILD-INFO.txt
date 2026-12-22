@@ -1,55 +1,38 @@
 =========== el8 / x86_64 构建结果 ===========
 download net-snmp-utils OK
 download fping OK
-download mtr MISSING
+download mtr OK fallback
 download traceroute OK
 download tcpdump OK
 download iperf3 OK
 download hping3 OK
 download nmap OK
-download nmap-ncat MISSING
+download nmap-ncat OK fallback
 download net-snmp-libs OK
 download libpcap OK
-download ncurses-libs OK
+download ncurses-libs OK fallback
 --- 产物 ---
--rw-r--r-- 1 root root   16416 Dec 22 04:35 /w/dist/crontabs-1.11-21.ky10.noarch.rpm
--rw-r--r-- 1 root root  101048 Dec 22 04:35 /w/dist/dwz-0.13-1.ky10.x86_64.rpm
--rw-r--r-- 1 root root   21336 Dec 22 04:35 /w/dist/efi-srpm-macros-4-4.p01.ky10.noarch.rpm
--rw-r--r-- 1 root root   43560 Dec 22 04:35 /w/dist/fping-4.2-2.el8.x86_64.rpm
--rw-r--r-- 1 root root  107092 Dec 22 04:35 /w/dist/hping3-0.0.20051105-33.el8.x86_64.rpm
--rw-r--r-- 1 root root  113328 Dec 22 04:35 /w/dist/iperf3-3.22-1.ky10.x86_64.rpm
--rw-r--r-- 1 root root   19588 Dec 22 04:35 /w/dist/iperf3-help-3.22-1.ky10.noarch.rpm
--rw-r--r-- 1 root root   51844 Dec 22 04:35 /w/dist/kylin-rpm-config-30-18.p07.ky10.x86_64.rpm
--rw-r--r-- 1 root root   20284 Dec 22 04:35 /w/dist/libkysec-3.3.6-33.se.30.ky10.x86_64.rpm
--rw-r--r-- 1 root root   22364 Dec 22 04:35 /w/dist/libkysec-core-1.0.1-16.se.13.ky10.x86_64.rpm
--rw-r--r-- 1 root root  120940 Dec 22 04:35 /w/dist/libpcap-1.9.1-9.ky10.x86_64.rpm
--rw-r--r-- 1 root root   51336 Dec 22 04:35 /w/dist/libpipeline-1.5.2-1.ky10.x86_64.rpm
--rw-r--r-- 1 root root  135004 Dec 22 04:35 /w/dist/libssh2-1.10.0-1.el8.x86_64.rpm
--rw-r--r-- 1 root root   62020 Dec 22 04:35 /w/dist/lksctp-tools-1.0.18-1.ky10.x86_64.rpm
--rw-r--r-- 1 root root  143832 Dec 22 04:35 /w/dist/lm_sensors-3.6.0-4.ky10.x86_64.rpm
--rw-r--r-- 1 root root   30020 Dec 22 04:35 /w/dist/lm_sensors-help-3.6.0-4.ky10.x86_64.rpm
--rw-r--r-- 1 root root  130204 Dec 22 04:35 /w/dist/mariadb-connector-c-3.0.6-10.ky10.x86_64.rpm
--rw-r--r-- 1 root root  944296 Dec 22 04:35 /w/dist/ncurses-6.2-9.ky10.x86_64.rpm
--rw-r--r-- 1 root root  290152 Dec 22 04:35 /w/dist/ncurses-libs-6.2-9.ky10.x86_64.rpm
--rw-r--r-- 1 root root  832916 Dec 22 04:35 /w/dist/net-snmp-5.9-4.p07.ky10.x86_64.rpm
--rw-r--r-- 1 root root  433028 Dec 22 04:35 /w/dist/net-snmp-help-5.9-4.p07.ky10.noarch.rpm
--rw-r--r-- 1 root root  627876 Dec 22 04:35 /w/dist/net-snmp-libs-5.9-4.p07.ky10.x86_64.rpm
--rw-r--r-- 1 root root 6146064 Dec 22 04:35 /w/dist/nmap-7.92-1.p01.ky10.x86_64.rpm
--rw-r--r-- 1 root root    7968 Dec 22 04:35 /w/dist/qt5-srpm-macros-5.14.2-1.ky10.noarch.rpm
--rw-r--r-- 1 root root 1149900 Dec 22 04:35 /w/dist/tcl-8.6.10-4.ky10.x86_64.rpm
--rw-r--r-- 1 root root  396860 Dec 22 04:35 /w/dist/tcpdump-4.9.3-6.ky10.x86_64.rpm
--rw-r--r-- 1 root root   43332 Dec 22 04:35 /w/dist/traceroute-2.1.2-2.ky10.x86_64.rpm
--rw-r--r-- 1 root root  137244 Dec 22 04:35 /w/dist/unzip-6.0-47.ky10.x86_64.rpm
--rw-r--r-- 1 root root  228024 Dec 22 04:35 /w/dist/zip-3.0-26.p01.ky10.x86_64.rpm
+-rw-r--r-- 1 root root   43560 Dec 22 04:51 /w/dist/fping-4.2-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root  562892 Dec 22 04:51 /w/dist/gdk-pixbuf2-2.40.0-10.ky10.x86_64.rpm
+-rw-r--r-- 1 root root  107092 Dec 22 04:51 /w/dist/hping3-0.0.20051105-33.el8.x86_64.rpm
+-rw-r--r-- 1 root root   20284 Dec 22 04:51 /w/dist/libkysec-3.3.6-33.se.30.ky10.x86_64.rpm
+-rw-r--r-- 1 root root  120940 Dec 22 04:51 /w/dist/libpcap-1.9.1-9.ky10.x86_64.rpm
+-rw-r--r-- 1 root root   51336 Dec 22 04:51 /w/dist/libpipeline-1.5.2-1.ky10.x86_64.rpm
+-rw-r--r-- 1 root root  135004 Dec 22 04:51 /w/dist/libssh2-1.10.0-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root  290152 Dec 22 04:51 /w/dist/ncurses-libs-6.2-9.ky10.x86_64.rpm
+-rw-r--r-- 1 root root  627876 Dec 22 04:51 /w/dist/net-snmp-libs-5.9-4.p07.ky10.x86_64.rpm
+-rw-r--r-- 1 root root  247404 Dec 22 04:51 /w/dist/nmap-ncat-7.92-2.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root 1149900 Dec 22 04:51 /w/dist/tcl-8.6.10-4.ky10.x86_64.rpm
+-rw-r--r-- 1 root root   43332 Dec 22 04:51 /w/dist/traceroute-2.1.2-2.ky10.x86_64.rpm
 --- 冒烟测试摘要 ---
   ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
   MISS mtr --version                未安装
   ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
-  ok   tcpdump --version            tcpdump version 4.9.3 libpcap version 1.9.1 (with TPACKET_V3) 
-  ok   iperf3 --version             iperf 3.22 (cJSON 1.7.15) Linux b44fa411286b 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 
-  ok   nmap --version               Nmap version 7.92 ( https://nmap.org ) Platform: x86_64-koji-linux-gnu 
+  MISS tcpdump --version            未安装
+  MISS iperf3 --version             未安装
+  MISS nmap --version               未安装
   ok   ncat --version               Ncat: Version 7.92 ( https://nmap.org/ncat ) 
-  ok   nping --version               Nping version 0.7.92 ( https://nmap.org/nping ) 
-  ok   snmpwalk -V                  NET-SNMP version: 5.9 
-  ok   snmpget -V                   NET-SNMP version: 5.9 
+  MISS nping --version              未安装
+  MISS snmpwalk -V                  未安装
+  MISS snmpget -V                   未安装
   ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 

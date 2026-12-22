@@ -1,41 +1,24 @@
 download net-snmp-utils  来自平台 yum 源
 download fping  来自平台 yum 源
-missing  mtr  源内无此包
+download mtr  来自公开 EL8 兼容兜底源（原生源缺包）
 download traceroute  来自平台 yum 源
 download tcpdump  来自平台 yum 源
 download iperf3  来自平台 yum 源
 download hping3  来自平台 yum 源
 download nmap  来自平台 yum 源
-missing  nmap-ncat  源内无此包
+download nmap-ncat  来自公开 EL8 兼容兜底源（原生源缺包）
 download net-snmp-libs  来自平台 yum 源
 download libpcap  来自平台 yum 源
-download ncurses-libs  来自平台 yum 源
-rpm      crontabs-1.11-21.ky10.noarch.rpm  crontabs 1.11-21.ky10 noarch | 依赖: /bin/bash
-rpm      dwz-0.13-1.ky10.x86_64.rpm  dwz 0.13-1.ky10 x86_64 | 依赖: /bin/sh
-rpm      efi-srpm-macros-4-4.p01.ky10.noarch.rpm  efi-srpm-macros 4-4.p01.ky10 noarch | 依赖: rpm
+download ncurses-libs  来自公开 EL8 兼容兜底源（原生源缺包）
 rpm      fping-4.2-2.el8.x86_64.rpm  fping 4.2-2.el8 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      gdk-pixbuf2-2.40.0-10.ky10.x86_64.rpm  gdk-pixbuf2 2.40.0-10.ky10 x86_64 | 依赖: /bin/sh
 rpm      hping3-0.0.20051105-33.el8.x86_64.rpm  hping3 0.0.20051105-33.el8 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      iperf3-3.22-1.ky10.x86_64.rpm  iperf3 3.22-1.ky10 x86_64 | 依赖: iperf3-help
-rpm      iperf3-help-3.22-1.ky10.noarch.rpm  iperf3-help 3.22-1.ky10 noarch | 依赖: info
-rpm      kylin-rpm-config-30-18.p07.ky10.x86_64.rpm  kylin-rpm-config 30-18.p07.ky10 x86_64 | 依赖: /bin/bash
 rpm      libkysec-3.3.6-33.se.30.ky10.x86_64.rpm  libkysec 3.3.6-33.se.30.ky10 x86_64 | 依赖: /bin/sh
-rpm      libkysec-core-1.0.1-16.se.13.ky10.x86_64.rpm  libkysec-core 1.0.1-16.se.13.ky10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libpcap-1.9.1-9.ky10.x86_64.rpm  libpcap 1.9.1-9.ky10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libpipeline-1.5.2-1.ky10.x86_64.rpm  libpipeline 1.5.2-1.ky10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libssh2-1.10.0-1.el8.x86_64.rpm  libssh2 1.10.0-1.el8 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      lksctp-tools-1.0.18-1.ky10.x86_64.rpm  lksctp-tools 1.0.18-1.ky10 x86_64 | 依赖: /bin/sh
-rpm      lm_sensors-3.6.0-4.ky10.x86_64.rpm  lm_sensors 3.6.0-4.ky10 x86_64 | 依赖: /bin/bash
-rpm      lm_sensors-help-3.6.0-4.ky10.x86_64.rpm  lm_sensors-help 3.6.0-4.ky10 x86_64 | 依赖: rpmlib(CompressedFileNames)
-rpm      mariadb-connector-c-3.0.6-10.ky10.x86_64.rpm  mariadb-connector-c 3.0.6-10.ky10 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      ncurses-6.2-9.ky10.x86_64.rpm  ncurses 6.2-9.ky10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      ncurses-libs-6.2-9.ky10.x86_64.rpm  ncurses-libs 6.2-9.ky10 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      net-snmp-5.9-4.p07.ky10.x86_64.rpm  net-snmp 5.9-4.p07.ky10 x86_64 | 依赖: /bin/sh
-rpm      net-snmp-help-5.9-4.p07.ky10.noarch.rpm  net-snmp-help 5.9-4.p07.ky10 noarch | 依赖: info
 rpm      net-snmp-libs-5.9-4.p07.ky10.x86_64.rpm  net-snmp-libs 5.9-4.p07.ky10 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      nmap-7.92-1.p01.ky10.x86_64.rpm  nmap 7.92-1.p01.ky10 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      qt5-srpm-macros-5.14.2-1.ky10.noarch.rpm  qt5-srpm-macros 5.14.2-1.ky10 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      nmap-ncat-7.92-2.el8_10.x86_64.rpm  nmap-ncat 7.92-2.el8_10 x86_64 | 依赖: /bin/sh
 rpm      tcl-8.6.10-4.ky10.x86_64.rpm  tcl 8.6.10-4.ky10 x86_64 | 依赖: /bin/sh
-rpm      tcpdump-4.9.3-6.ky10.x86_64.rpm  tcpdump 4.9.3-6.ky10 x86_64 | 依赖: /bin/sh
 rpm      traceroute-2.1.2-2.ky10.x86_64.rpm  traceroute 2.1.2-2.ky10 x86_64 | 依赖: /bin/sh
-rpm      unzip-6.0-47.ky10.x86_64.rpm  unzip 6.0-47.ky10 x86_64 | 依赖: /bin/sh
-rpm      zip-3.0-26.p01.ky10.x86_64.rpm  zip 3.0-26.p01.ky10 x86_64 | 依赖: libbz2.so.1()(64bit)

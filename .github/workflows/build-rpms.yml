@@ -13,6 +13,8 @@ on:
       deps:
         description: 'none=只抓工具包；direct=附带直接依赖(推荐)；full=完整依赖闭包'
         required: false
+        type: choice
+        options: [none, direct, full]
         default: 'direct'
   push:
     branches: [ main ]
@@ -51,13 +53,18 @@ jobs:
           ]}
           JSON
           python3 - <<'PY' > /tmp/out.json
-          import json, os
+          import json, os, sys
           allm = json.load(open('/tmp/all.json'))['include']
           sel = (os.environ.get('TARGETS') or 'all').strip()
           if sel in ('', 'all'):
               keep = allm
           else:
               labels = [x.strip() for x in sel.split(',') if x.strip()]
+              known = {m['label'] for m in allm}
+              unknown = sorted(set(labels) - known)
+              if unknown:
+                  print('::error::未知 target label: ' + ', '.join(unknown), file=sys.stderr)
+                  sys.exit(1)
               keep = [m for m in allm if m['label'] in labels]
           print(json.dumps({'include': keep}))
           PY
@@ -149,6 +156,23 @@ jobs:
           echo '--- 结果摘要 ---'
           cat dist/BUILD-INFO.txt 2>/dev/null || true
 
+      - name: 输出失败诊断
+        if: failure()
+        run: |
+          set +e
+          echo '### RPM build diagnostics' >> "$GITHUB_STEP_SUMMARY"
+          for f in dist/BUILD-INFO.txt dist/MANIFEST.txt dist/SMOKE-TEST.txt; do
+            if [ -s "$f" ]; then
+              echo "--- $f ---"
+              cat "$f"
+              { echo "#### $f"; echo '```text'; cat "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          if [ -s dist/build.log ]; then
+            echo '--- key build log lines ---'
+            grep -E 'FAIL|MISSING|error:|No match|No package|not found' dist/build.log | tail -n 100 || true
+          fi
+
       - name: 上传产物
         if: always()
         uses: actions/upload-artifact@v4
@@ -168,7 +192,7 @@ jobs:
   publish:
     name: 归档到 rpms/
     needs: build
-    # 只有六个矩阵目标都通过必需包与冒烟检查后才替换已发布目录。
+    # 只有本次选中的矩阵目标都通过必需包与冒烟检查后才替换其已发布目录。
     if: always() && github.ref == 'refs/heads/main' && needs.build.result == 'success'
     runs-on: ubuntu-24.04
     permissions:
@@ -195,14 +219,23 @@ jobs:
               centos7/x86_64|centos7/aarch64|ctyunos2.0.1/x86_64|ctyunos2.0.1/aarch64|kylin-v10/x86_64|kylin-v10/aarch64) ;;
               *) echo "未知产物目标: $platform/$arch"; exit 1 ;;
             esac
+            rpms=("$d"/*.rpm)
+            if [ "${#rpms[@]}" -eq 0 ]; then
+              echo "::error::目标 $platform/$arch 没有 RPM，拒绝清理旧目录"; exit 1
+            fi
+            for meta in BUILD-INFO.txt DEPENDENCIES.txt SMOKE-TEST.txt MANIFEST.txt; do
+              if [ ! -s "$d/$meta" ]; then
+                echo "::error::目标 $platform/$arch 缺少 $meta，拒绝清理旧目录"; exit 1
+              fi
+            done
             # 每次发布都清掉旧包，防止之前的源码包或旧架构文件残留。
             rm -rf "rpms/${platform}/${arch}"
             mkdir -p "rpms/${platform}/${arch}"
-            cp -f "$d"/*.rpm "rpms/${platform}/${arch}/" 2>/dev/null || true
-            cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt" 2>/dev/null || true
-            cp -f "$d/DEPENDENCIES.txt" "rpms/${platform}/${arch}/DEPENDENCIES.txt" 2>/dev/null || true
-            cp -f "$d/SMOKE-TEST.txt" "rpms/${platform}/${arch}/SMOKE-TEST.txt" 2>/dev/null || true
-            cp -f "$d/MANIFEST.txt" "rpms/${platform}/${arch}/MANIFEST.txt" 2>/dev/null || true
+            cp -f "${rpms[@]}" "rpms/${platform}/${arch}/"
+            cp -f "$d/BUILD-INFO.txt" "rpms/${platform}/${arch}/BUILD-INFO.txt"
+            cp -f "$d/DEPENDENCIES.txt" "rpms/${platform}/${arch}/DEPENDENCIES.txt"
+            cp -f "$d/SMOKE-TEST.txt" "rpms/${platform}/${arch}/SMOKE-TEST.txt"
+            cp -f "$d/MANIFEST.txt" "rpms/${platform}/${arch}/MANIFEST.txt"
             echo "归档 $platform/$arch: $(ls "$d"/*.rpm 2>/dev/null | wc -l) 个 RPM"
           done
 

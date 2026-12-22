@@ -15,12 +15,13 @@ if [ "$MODE" != "download" ]; then
   echo "本仓库当前只支持 MODE=download；不会执行源码编译。" >&2
   exit 2
 fi
-SOURCES=/w/SOURCES
-TOP=/w/rpmbuild
-STAGE=/w/build
+case "$DEPS" in
+  none|direct|full) ;;
+  *) echo "DEPS 必须是 none、direct 或 full（收到：$DEPS）" >&2; exit 2 ;;
+esac
 DL=/w/dl
 
-mkdir -p "$OUT" "$SOURCES" "$TOP"/{BUILD,BUILDROOT,RPMS,SRPMS} "$STAGE" "$DL"
+mkdir -p "$OUT" "$DL"
 STATUS="$OUT/SUMMARY.txt"
 MANIFEST="$OUT/MANIFEST.txt"
 LOG="$OUT/build.log"
@@ -53,15 +54,18 @@ setup_dl_tools() {
 }
 
 # 判断目标 RPM 是否已下载；依赖包数量变化不等于目标包成功。
-has_package() {
-  local wanted="$1" f name
-  for f in "$DL"/*.rpm; do
+has_package_in_dir() {
+  local dir="$1" wanted="$2" f namearch
+  for f in "$dir"/*.rpm; do
     [ -f "$f" ] || continue
-    name="$(rpm -qp --qf '%{NAME}' "$f" 2>/dev/null)" || continue
-    [ "$name" = "$wanted" ] && return 0
+    namearch="$(rpm -qp --qf '%{NAME} %{ARCH}' "$f" 2>/dev/null)" || continue
+    if [ "$namearch" = "$wanted $ARCH" ] || [ "$namearch" = "$wanted noarch" ]; then
+      return 0
+    fi
   done
   return 1
 }
+has_package() { has_package_in_dir "$DL" "$1"; }
 
 # 单个包名尝试下载到 $DL；成功必须找到同名 RPM。
 dl_one() {
@@ -138,233 +142,23 @@ collect_from_repo() {
   fi
 
   # 落盘到 OUT
-  local n=0
+  local n=0 copy_fail=0
   for f in "$DL"/*.rpm; do
     [ -f "$f" ] || continue
-    cp -f "$f" "$OUT/" && n=$((n+1))
+    if cp -f "$f" "$OUT/"; then
+      n=$((n+1))
+    else
+      log "FAIL 复制 RPM 到 OUT: $(basename "$f")"
+      note "copy $(basename "$f") FAILED"
+      copy_fail=1
+    fi
     mani "rpm      $(basename "$f")  $(rpm -qp --qf '%{NAME} %{VERSION}-%{RELEASE} %{ARCH} | 依赖: %{REQUIRENAME}' "$f" 2>/dev/null | head -c 400)"
   done
   log "  从源下载得到 $n 个 RPM"
+  return "$copy_fail"
 }
 
 # ============================================================ 二、下载产物整理与安装冒烟测试
-srcdir_of() { tar -tf "$SOURCES/$1" 2>/dev/null | head -1 | cut -d/ -f1; }
-
-rpm_build() {
-  local name="$1" spec="$2" ver="$3" file="$4" extra="${5:-}" srcdir plog
-  srcdir="$(srcdir_of "$file")"
-  if [ -z "$srcdir" ]; then
-    log "FAIL $name: 无法识别源码目录（$file 解包失败）"
-    note "build $name FAILED unpack"; mani "built $name FAILED unpack"
-    return 1
-  fi
-  log "==> 源码编译 $name $ver   (srcdir=$srcdir)"
-  log "    源码: $SRC_URL"
-  mkdir -p "$OUT/logs"
-  plog="$OUT/logs/$name.log"
-  local defs=(--define "srcver $ver" --define "srcfile $file" --define "srcdir $srcdir")
-  [ -n "$extra" ] && defs+=(--define "srcdate $extra")
-  if rpmbuild -bb "/w/specs/$spec" "${defs[@]}" \
-      --define "_topdir $TOP" --define "_sourcedir $SOURCES" \
-      --define "_builddir $TOP/BUILD" --define "_rpmdir $TOP/RPMS" \
-      --define "_specdir /w/specs" --define "_srcrpmdir $TOP/SRPMS" \
-      --define "_unpackaged_files_terminate_build 0" \
-      --define "debug_package %{nil}" \
-      --nodeps >"$plog" 2>&1; then
-    log "    OK  $name $ver"
-    note "build $name $ver OK  ($file)"
-    mani "built   $name $ver  由源码 rpmbuild 生成（源内无此包）"
-    cat "$plog" >> "$LOG"
-    return 0
-  fi
-  log "    FAIL $name $ver"
-  {
-    echo "----- $name 失败：日志行数 $(wc -l < "$plog" | tr -d ' ') -----"
-    echo "----- $name 失败：关键错误行 -----"
-    grep -n -i -E 'error|错误|cannot|No such|not found|not available|No package|undefined reference|unrecognized|Failed|failed' "$plog" | head -30
-    echo "----- $name 失败：日志开头 80 行 -----"
-    head -n 80 "$plog"
-    echo "----- $name 失败：输出尾部 150 行 -----"
-    tail -n 150 "$plog"
-  } | sed 's/^/    | /' | tee -a "$LOG"
-  note "build $name $ver FAILED build"; mani "built   $name $ver FAILED"
-  return 1
-}
-
-resolve_src() {
-  SRC_FILE="$1"; shift
-  local u
-  rm -f "$SOURCES/$SRC_FILE"
-  for u in "$@"; do
-    if curl -fsSL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 900 \
-         -o "$SOURCES/$SRC_FILE.part" "$u" 2>>"$LOG"; then
-      mv "$SOURCES/$SRC_FILE.part" "$SOURCES/$SRC_FILE"; SRC_URL="$u"; return 0
-    fi
-    rm -f "$SOURCES/$SRC_FILE.part"
-  done
-  SRC_URL=""; return 1
-}
-
-build_libpcap() {
-  local v ok=0 d plog="$OUT/logs/libpcap.log"
-  mkdir -p "$OUT/logs"
-  for v in 1.10.5 1.10.4 1.10.3; do
-    if resolve_src "libpcap-$v.tar.gz" \
-        "https://www.tcpdump.org/release/libpcap-$v.tar.gz" \
-        "https://github.com/the-tcpdump-group/libpcap/archive/refs/tags/libpcap-$v.tar.gz"; then
-      ok=1; break
-    fi
-  done
-  [ "$ok" = 1 ] || { log "FAIL libpcap: 下载失败"; note "libpcap - FAILED download"; return 1; }
-  rm -rf "$STAGE/libpcap"; mkdir -p "$STAGE/libpcap"
-  tar -xf "$SOURCES/$SRC_FILE" -C "$STAGE/libpcap" >"$plog" 2>&1
-  d="$(ls -d "$STAGE"/libpcap/*/ | head -1)"
-  {
-    echo "### configure"
-    ( cd "$d" && ( ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static --without-libnl \
-        || ./configure --prefix=/opt/nettools/libpcap --disable-shared --enable-static ) ) 2>&1
-    echo "### make"
-    ( cd "$d" && make -j"$(nproc)" ) 2>&1
-    echo "### make install"
-    ( cd "$d" && make install ) 2>&1
-  } >"$plog" 2>&1
-  if [ -f /opt/nettools/libpcap/lib/libpcap.a ]; then
-    log "    内置 libpcap $v 已安装到 /opt/nettools/libpcap"
-    note "libpcap $v (build-only, static) OK"
-    cat "$plog" >> "$LOG"
-  else
-    log "FAIL 内置 libpcap 构建失败"
-    {
-      echo "----- libpcap 失败：关键错误行 -----"
-      grep -n -i -E 'error|错误|cannot|No such|not found|not available|undefined reference|unrecognized|Failed|failed' "$plog" | head -30
-      echo "----- libpcap 失败：输出尾部 150 行 -----"
-      tail -n 150 "$plog"
-    } | sed 's/^/    | /' | tee -a "$LOG"
-    note "libpcap $v FAILED build"; return 1
-  fi
-}
-
-pkg_fping() {
-  local v ok=0
-  for v in 5.6 5.5 5.4; do
-    resolve_src "fping-$v.tar.gz" \
-      "https://github.com/schweikert/fping/releases/download/v$v/fping-$v.tar.gz" \
-      "https://github.com/schweikert/fping/archive/refs/tags/v$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build fping FAILED download"; return 1; }
-  rpm_build fping fping.spec "$v" "$SRC_FILE"
-}
-pkg_mtr() {
-  local v ok=0
-  for v in 0.96 0.95 0.94; do
-    resolve_src "mtr-$v.tar.gz" \
-      "https://github.com/traviscross/mtr/releases/download/v$v/mtr-$v.tar.gz" \
-      "https://github.com/traviscross/mtr/archive/refs/tags/v$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build mtr FAILED download"; return 1; }
-  rpm_build mtr mtr.spec "$v" "$SRC_FILE"
-}
-pkg_netsnmp() {
-  local cands v ok=0
-  if [ "$FAMILY" = "el7" ]; then cands="5.7.2 5.9.4"; else cands="5.9.4 5.9.3 5.8"; fi
-  for v in $cands; do
-    resolve_src "net-snmp-$v.tar.gz" \
-      "https://downloads.sourceforge.net/project/net-snmp/net-snmp/$v/net-snmp-$v.tar.gz" \
-      "https://sourceforge.net/projects/net-snmp/files/net-snmp/$v/net-snmp-$v.tar.gz/download" \
-      "https://github.com/net-snmp/net-snmp/archive/refs/tags/v$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build net-snmp-clients FAILED download"; return 1; }
-  rpm_build net-snmp-clients net-snmp-clients.spec "$v" "$SRC_FILE"
-}
-pkg_traceroute() {
-  local v ok=0
-  for v in 2.1.6 2.1.5 2.1.4; do
-    resolve_src "traceroute-$v.tar.gz" \
-      "https://sourceforge.net/projects/traceroute/files/traceroute/traceroute-$v/traceroute-$v.tar.gz/download" \
-      "https://downloads.sourceforge.net/project/traceroute/traceroute/traceroute-$v/traceroute-$v.tar.gz" \
-      "https://sourceforge.net/projects/traceroute/files/traceroute/$v/traceroute-$v.tar.gz/download" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build traceroute FAILED download"; return 1; }
-  rpm_build traceroute traceroute.spec "$v" "$SRC_FILE"
-}
-pkg_tcpdump() {
-  local v ok=0
-  for v in 4.99.6 4.99.5 4.99.4; do
-    resolve_src "tcpdump-$v.tar.gz" \
-      "https://www.tcpdump.org/release/tcpdump-$v.tar.gz" \
-      "https://github.com/the-tcpdump-group/tcpdump/archive/refs/tags/tcpdump-$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build tcpdump FAILED download"; return 1; }
-  rpm_build tcpdump tcpdump.spec "$v" "$SRC_FILE"
-}
-pkg_iperf3() {
-  local v ok=0
-  for v in 3.22.2 3.17.1 3.16; do
-    resolve_src "iperf-$v.tar.gz" \
-      "https://downloads.es.net/pub/iperf/iperf-$v.tar.gz" \
-      "https://github.com/esnet/iperf/archive/refs/tags/$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build iperf3 FAILED download"; return 1; }
-  rpm_build iperf3 iperf3.spec "$v" "$SRC_FILE"
-}
-pkg_hping3() {
-  local ok=0
-  for u in "https://www.hping.org/hping3-20051105.tar.gz" \
-           "http://www.hping.org/hping3-20051105.tar.gz" \
-           "https://github.com/antirez/hping/archive/refs/heads/master.tar.gz"; do
-    resolve_src "hping3-20051105.tar.gz" "$u" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build hping3 FAILED download"; return 1; }
-  rpm_build hping3 hping3.spec "3.0.0" "$SRC_FILE" "20051105"
-}
-pkg_nmap() {
-  local v ok=0
-  for v in 7.98 7.97 7.96 7.95 7.94 7.93; do
-    resolve_src "nmap-$v.tar.bz2" \
-      "https://nmap.org/dist/nmap-$v.tar.bz2" \
-      "https://nmap.org/dist/nmap-$v.tgz" && { ok=1; break; }
-    resolve_src "nmap-$v.tar.gz" \
-      "https://github.com/nmap/nmap/archive/refs/tags/nmap-$v.tar.gz" && { ok=1; break; }
-  done
-  [ "$ok" = 1 ] || { note "build nmap FAILED download"; return 1; }
-  rpm_build nmap nmap.spec "$v" "$SRC_FILE"
-}
-
-# 源里没下到的工具 -> 源码编译（同名工具的任一包缺失即补）
-build_missing() {
-  local need_tools=() t
-  for t in fping mtr traceroute tcpdump iperf3 hping3 nmap; do
-    grep -q "^download $t OK" "$STATUS" || need_tools+=("$t")
-  done
-  if grep -q "^download net-snmp-utils OK" "$STATUS"; then :; else need_tools+=("net-snmp"); fi
-  # nmap-ncat 缺失时也补 nmap 源码构建
-  grep -q "^download nmap-ncat OK" "$STATUS" || { case " ${need_tools[*]-} " in *" nmap "*) : ;; *) need_tools+=("nmap");; esac; }
-
-  if [ "${#need_tools[@]}" -eq 0 ]; then
-    log "所有工具都已在源内命中，无需编译"
-    return 0
-  fi
-  log "== 阶段二：以下工具源内没有，改从源码编译: ${need_tools[*]} =="
-  log "  安装编译工具链（只在需要编译时安装）"
-  bash /w/scripts/toolchain.sh >>"$LOG" 2>&1 || log "  WARN 工具链安装不完整"
-  case " ${need_tools[*]-} " in
-    *" tcpdump "*|*" hping3 "*|*" nmap "*) build_libpcap || true ;;
-  esac
-  local x
-  for x in "${need_tools[@]}"; do
-    case "$x" in
-      fping) pkg_fping || true ;;
-      mtr) pkg_mtr || true ;;
-      net-snmp) pkg_netsnmp || true ;;
-      traceroute) pkg_traceroute || true ;;
-      tcpdump) pkg_tcpdump || true ;;
-      iperf3) pkg_iperf3 || true ;;
-      hping3) pkg_hping3 || true ;;
-      nmap) pkg_nmap || true ;;
-    esac
-  done
-}
-
 # ============================================================ 主流程
 log "==================== 开始 ===================="
 log "family=$FAMILY arch=$ARCH MODE=$MODE DEPS=$DEPS 发行版=$( . /etc/os-release 2>/dev/null; echo "${PRETTY_NAME:-unknown}" )"
@@ -383,7 +177,10 @@ if [ "$DEPS" = "full" ] && [ -f /etc/yum.repos.d/nettools-oe.repo ]; then
 fi
 
 setup_dl_tools
-collect_from_repo
+if ! collect_from_repo; then
+  log "FAIL 产物整理或 RPM 复制失败"
+  note "collect FAILED"
+fi
 
 log "产物列表:"
 ls -lh "$OUT"/*.rpm 2>/dev/null | tee -a "$LOG" || log "（没有任何 RPM 产出）"
@@ -404,7 +201,9 @@ log "冒烟测试：把产出的 RPM 安装到当前容器并执行各命令"
 {
   echo ""
   echo "=== 冒烟测试（$FAMILY/$ARCH，安装后再执行） ==="
-  if ls "$OUT"/*.rpm >/dev/null 2>&1; then
+  if [ "$DEPS" = "none" ]; then
+    echo "SKIP deps=none：仅确认工具 RPM 下载；跳过依赖安装和命令运行检查。"
+  elif ls "$OUT"/*.rpm >/dev/null 2>&1; then
     if ! rpm -ivh --replacepkgs "$OUT"/*.rpm >/dev/null 2>&1; then
       echo "  MISS RPM 安装预检失败（依赖未满足或包冲突）"
     fi
@@ -445,17 +244,19 @@ log "==================== 结束 ===================="
 
 missing=0
 for p in net-snmp-utils fping mtr traceroute tcpdump iperf3 hping3 nmap; do
-  if ! grep -q "^download $p OK" "$STATUS"; then
+  if ! grep -q "^download $p OK" "$STATUS" || ! has_package_in_dir "$OUT" "$p"; then
     log "FAIL 必需工具包未下载: $p"
     missing=1
   fi
 done
-if ! grep -q '^download nmap-ncat OK' "$STATUS" && ! grep -q '^download nmap-ncat PROVIDED_BY_NMAP$' "$STATUS"; then
+if ! has_package_in_dir "$OUT" nmap-ncat && { ! grep -q '^download nmap-ncat PROVIDED_BY_NMAP$' "$STATUS" || ! grep -q '^download nmap OK' "$STATUS"; }; then
   log "FAIL ncat 未下载且未确认由 nmap 提供"
   missing=1
 fi
 
 if [ "$missing" -ne 0 ] || grep -q FAILED "$STATUS" || grep -q MISSING "$STATUS" || grep -q '^  MISS ' "$OUT/SMOKE-TEST.txt"; then
+  echo "RPM validation failed: required RPM absent, dependency install failed, or a command smoke test failed." >&2
+  grep -E '^(download .* (MISSING|FAILED)|copy .* FAILED|collect FAILED|  MISS )' "$STATUS" "$OUT/SMOKE-TEST.txt" >&2 || true
   exit 1
 fi
 exit 0

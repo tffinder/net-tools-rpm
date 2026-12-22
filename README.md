@@ -103,7 +103,7 @@ gh workflow run build-rpms.yml -f targets=ctyunos201-x86_64 -f deps=direct
 | `targets` | `all` / 逗号分隔的 label | 只构建指定目标 |
 | `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 下载未安装依赖 / 下载完整闭包（含构建容器中已安装的依赖；再剔除基础系统核心包） |
 
-流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download` 下载现成 RPM 与依赖 → 导出依赖、来源清单和冒烟测试 → workflow 仅在全部目标必需包与检查通过后提交进 `rpms/`。构建容器的冒烟测试不是目标机实机兼容性证明；对 EL8 兜底包，部署前应在对应 CTYunOS/麒麟版本上做安装验证。源内不存在的必需包会让构建失败，不会源码编译，也不会以空结果覆盖已发布目录。
+流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download` 下载现成 RPM 与依赖 → 导出依赖、来源清单和冒烟测试 → workflow 仅在本次选择的所有目标必需包与检查通过后提交对应目录。构建容器的冒烟测试不是目标机实机兼容性证明；对 EL8 兜底包，部署前应在对应 CTYunOS/麒麟版本上做安装验证。源内不存在的必需包会让构建失败，不会源码编译，也不会以空结果覆盖已发布目录。
 
 要加新工具：把包名加进 `scripts/build.sh` 的 `TOOL_PKGS`，并确认目标发行版公开源中存在对应架构 RPM。
 

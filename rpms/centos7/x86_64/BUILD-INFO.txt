@@ -12,29 +12,28 @@ download net-snmp-libs OK
 download libpcap OK
 download ncurses-libs OK
 --- 产物 ---
--rw-r--r-- 1 root root   47088 Dec 22 04:43 /w/dist/fping-3.10-4.el7.x86_64.rpm
--rw-r--r-- 1 root root   98252 Dec 22 04:43 /w/dist/hping3-0.0.20051105-24.el7.x86_64.rpm
--rw-r--r-- 1 root root   81984 Dec 22 04:43 /w/dist/iperf3-3.1.7-3.el7_9.i686.rpm
--rw-r--r-- 1 root root   81284 Dec 22 04:43 /w/dist/iperf3-3.1.7-3.el7_9.x86_64.rpm
--rw-r--r-- 1 root root  141400 Dec 22 04:43 /w/dist/libpcap-1.5.3-13.el7_9.i686.rpm
--rw-r--r-- 1 root root  142216 Dec 22 04:43 /w/dist/libpcap-1.5.3-13.el7_9.x86_64.rpm
--rw-r--r-- 1 root root   72304 Dec 22 04:43 /w/dist/mtr-0.85-7.el7.x86_64.rpm
--rw-r--r-- 1 root root  323976 Dec 22 04:43 /w/dist/ncurses-libs-5.9-14.20130511.el7_4.i686.rpm
--rw-r--r-- 1 root root  323192 Dec 22 04:43 /w/dist/ncurses-libs-5.9-14.20130511.el7_4.x86_64.rpm
--rw-r--r-- 1 root root  757848 Dec 22 04:43 /w/dist/net-snmp-libs-5.7.2-49.el7_9.4.i686.rpm
--rw-r--r-- 1 root root  770000 Dec 22 04:43 /w/dist/net-snmp-libs-5.7.2-49.el7_9.4.x86_64.rpm
--rw-r--r-- 1 root root  205576 Dec 22 04:43 /w/dist/net-snmp-utils-5.7.2-49.el7_9.4.x86_64.rpm
--rw-r--r-- 1 root root 4141424 Dec 22 04:43 /w/dist/nmap-6.40-19.el7.x86_64.rpm
--rw-r--r-- 1 root root  211392 Dec 22 04:43 /w/dist/nmap-ncat-6.40-19.el7.x86_64.rpm
--rw-r--r-- 1 root root 1980564 Dec 22 04:43 /w/dist/tcl-8.5.13-8.el7.x86_64.rpm
--rw-r--r-- 1 root root  431688 Dec 22 04:43 /w/dist/tcpdump-4.9.2-4.el7_7.1.x86_64.rpm
--rw-r--r-- 1 root root   59968 Dec 22 04:43 /w/dist/traceroute-2.0.22-2.el7.x86_64.rpm
+-rw-r--r-- 1 root root   47088 Dec 22 07:21 /w/dist/fping-3.10-4.el7.x86_64.rpm
+-rw-r--r-- 1 root root   98252 Dec 22 07:21 /w/dist/hping3-0.0.20051105-24.el7.x86_64.rpm
+-rw-r--r-- 1 root root   81284 Dec 22 07:21 /w/dist/iperf3-3.1.7-3.el7_9.x86_64.rpm
+-rw-r--r-- 1 root root  142216 Dec 22 07:21 /w/dist/libpcap-1.5.3-13.el7_9.x86_64.rpm
+-rw-r--r-- 1 root root   72304 Dec 22 07:21 /w/dist/mtr-0.85-7.el7.x86_64.rpm
+-rw-r--r-- 1 root root  323192 Dec 22 07:21 /w/dist/ncurses-libs-5.9-14.20130511.el7_4.x86_64.rpm
+-rw-r--r-- 1 root root  770000 Dec 22 07:21 /w/dist/net-snmp-libs-5.7.2-49.el7_9.4.x86_64.rpm
+-rw-r--r-- 1 root root  205576 Dec 22 07:21 /w/dist/net-snmp-utils-5.7.2-49.el7_9.4.x86_64.rpm
+-rw-r--r-- 1 root root 4141424 Dec 22 07:21 /w/dist/nmap-6.40-19.el7.x86_64.rpm
+-rw-r--r-- 1 root root  211392 Dec 22 07:21 /w/dist/nmap-ncat-6.40-19.el7.x86_64.rpm
+-rw-r--r-- 1 root root  131028 Dec 22 07:21 /w/dist/nspr-4.35.0-1.el7_9.x86_64.rpm
+-rw-r--r-- 1 root root  328772 Dec 22 07:21 /w/dist/nss-softokn-freebl-3.90.0-6.el7_9.x86_64.rpm
+-rw-r--r-- 1 root root   82096 Dec 22 07:21 /w/dist/nss-util-3.90.0-1.el7_9.x86_64.rpm
+-rw-r--r-- 1 root root 1980564 Dec 22 07:21 /w/dist/tcl-8.5.13-8.el7.x86_64.rpm
+-rw-r--r-- 1 root root  431688 Dec 22 07:21 /w/dist/tcpdump-4.9.2-4.el7_7.1.x86_64.rpm
+-rw-r--r-- 1 root root   59968 Dec 22 07:21 /w/dist/traceroute-2.0.22-2.el7.x86_64.rpm
 --- 冒烟测试摘要 ---
   ok   fping -v                     fping: Version 3.10 fping: comments to david@schweikert.ch 
   ok   mtr --version                mtr 0.85 
   ok   traceroute --version         Modern traceroute for Linux, version 2.0.22 Copyright (c) 2008  Dmitry Butskoy,   License: GPL v2 or any later 
   ok   tcpdump --version            tcpdump version 4.9.2 libpcap version 1.5.3 
-  ok   iperf3 --version             iperf 3.1.7 Linux 8a30f3547197 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 
+  ok   iperf3 --version             iperf 3.1.7 Linux c30cc22a63c8 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 
   ok   nmap --version                Nmap version 6.40 ( http://nmap.org ) 
   ok   ncat --version               Ncat: Version 7.50 ( https://nmap.org/ncat ) 
   ok   nping --version               Nping version 0.6.40 ( http://nmap.org/nping ) 

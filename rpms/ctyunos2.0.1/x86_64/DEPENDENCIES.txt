@@ -184,6 +184,66 @@
     libpthread.so.0(GLIBC_2.3.2)(64bit)
     libz.so.1()(64bit)
     libz.so.1(ZLIB_1.2.0)(64bit)
+### dbus-1.12.16-22.ctl2.x86_64.rpm
+    dbus-daemon = 1:1.12.16-22.ctl2
+### dbus-common-1.12.16-22.ctl2.noarch.rpm
+    config(dbus-common) = 1:1.12.16-22.ctl2
+    systemd
+### dbus-daemon-1.12.16-22.ctl2.x86_64.rpm
+    dbus-common = 1:1.12.16-22.ctl2
+    dbus-libs = 1:1.12.16-22.ctl2
+    dbus-tools = 1:1.12.16-22.ctl2
+    libaudit.so.1()(64bit)
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.2)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.9)(64bit)
+    libcap-ng.so.0()(64bit)
+    libdbus-1.so.3()(64bit)
+    libdbus-1.so.3(LIBDBUS_1_3)(64bit)
+    libdbus-1.so.3(LIBDBUS_PRIVATE_1.12.16)(64bit)
+    libexpat.so.1()(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    libselinux
+    libselinux.so.1()(64bit)
+    libselinux.so.1(LIBSELINUX_1.0)(64bit)
+    libsystemd.so.0()(64bit)
+    libsystemd.so.0(LIBSYSTEMD_209)(64bit)
+    rtld(GNU_HASH)
+    shadow
+    systemd
+### dbus-libs-1.12.16-22.ctl2.x86_64.rpm
+    /sbin/ldconfig
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.10)(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.17)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    libpthread.so.0(GLIBC_2.3.2)(64bit)
+    libpthread.so.0(GLIBC_2.3.3)(64bit)
+    libsystemd.so.0()(64bit)
+    libsystemd.so.0(LIBSYSTEMD_209)(64bit)
+    rtld(GNU_HASH)
+### dbus-tools-1.12.16-22.ctl2.x86_64.rpm
+    dbus-libs = 1:1.12.16-22.ctl2
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.8)(64bit)
+    libdbus-1.so.3()(64bit)
+    libdbus-1.so.3(LIBDBUS_1_3)(64bit)
+    libdbus-1.so.3(LIBDBUS_PRIVATE_1.12.16)(64bit)
+    rtld(GNU_HASH)
 ### dconf-0.34.0-3.ctl2.x86_64.rpm
     config(dconf) = 0.34.0-3.ctl2
     dbus
@@ -204,6 +264,27 @@
     rtld(GNU_HASH)
 ### efi-srpm-macros-4-2.ctl2.noarch.rpm
     rpm
+### file-5.39-10.ctl2.x86_64.rpm
+    config(file) = 5.39-10.ctl2
+    file-libs = 5.39-10.ctl2
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libmagic.so.1()(64bit)
+    libz.so.1()(64bit)
+    rtld(GNU_HASH)
+### file-libs-5.39-10.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.15)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.8)(64bit)
+    libz.so.1()(64bit)
+    rtld(GNU_HASH)
 ### fontconfig-2.13.92-1.ctl2.x86_64.rpm
     config(fontconfig) = 2.13.92-1.ctl2
     coreutils
@@ -568,6 +649,16 @@
     libm.so.6(GLIBC_2.2.5)(64bit)
     libpthread.so.0()(64bit)
     libpthread.so.0(GLIBC_2.2.5)(64bit)
+    rtld(GNU_HASH)
+### less-590-6.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.11)(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libtinfo.so.6()(64bit)
     rtld(GNU_HASH)
 ### libICE-1.0.10-2.ctl2.x86_64.rpm
     libc.so.6()(64bit)
@@ -1008,53 +1099,31 @@
     libsctp.so.1(VERS_1)(64bit)
     libsctp.so.1(VERS_3)(64bit)
     rtld(GNU_HASH)
-### lm_sensors-3.6.0-4.ctl2.x86_64.rpm
+### man-db-2.8.7-6.ctl2.x86_64.rpm
     /bin/bash
-    /usr/bin/perl
-    config(lm_sensors) = 3.6.0-4.ctl2
-    kmod
+    config(man-db) = 2.8.7-6.ctl2
+    coreutils
+    crontabs
+    grep
+    groff
+    gzip
+    less
     libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.11)(64bit)
     libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.17)(64bit)
     libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.27)(64bit)
     libc.so.6(GLIBC_2.3)(64bit)
     libc.so.6(GLIBC_2.3.4)(64bit)
     libc.so.6(GLIBC_2.4)(64bit)
-    libm.so.6()(64bit)
-    libm.so.6(GLIBC_2.2.5)(64bit)
-    libsensors.so.5()(64bit)
-    perl(:VERSION) >= 5.4.0
-    perl(Fcntl)
-    perl(File::Basename)
-    perl(constant)
-    perl(strict)
-    perl(vars)
-    rtld(GNU_HASH)
-    systemd-units
-### lm_sensors-help-3.6.0-4.ctl2.x86_64.rpm
-### mariadb-connector-c-3.0.6-8.ctl2.x86_64.rpm
-    libc.so.6()(64bit)
-    libc.so.6(GLIBC_2.14)(64bit)
-    libc.so.6(GLIBC_2.2.5)(64bit)
-    libc.so.6(GLIBC_2.3)(64bit)
-    libc.so.6(GLIBC_2.3.4)(64bit)
-    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.6)(64bit)
     libc.so.6(GLIBC_2.7)(64bit)
-    libcom_err.so.2()(64bit)
-    libcrypto.so.1.1()(64bit)
-    libcrypto.so.1.1(OPENSSL_1_1_0)(64bit)
-    libcurl.so.4()(64bit)
-    libdl.so.2()(64bit)
-    libdl.so.2(GLIBC_2.2.5)(64bit)
-    libgssapi_krb5.so.2()(64bit)
-    libgssapi_krb5.so.2(gssapi_krb5_2_MIT)(64bit)
-    libk5crypto.so.3()(64bit)
-    libkrb5.so.3()(64bit)
-    libm.so.6()(64bit)
-    libpthread.so.0()(64bit)
-    libpthread.so.0(GLIBC_2.2.5)(64bit)
-    libssl.so.1.1()(64bit)
-    libssl.so.1.1(OPENSSL_1_1_0)(64bit)
-    libssl.so.1.1(OPENSSL_1_1_1)(64bit)
+    libc.so.6(GLIBC_2.8)(64bit)
+    libgdbm.so.6()(64bit)
+    libman-2.8.7.so()(64bit)
+    libmandb-2.8.7.so()(64bit)
+    libpipeline.so.1()(64bit)
     libz.so.1()(64bit)
     rtld(GNU_HASH)
 ### mtr-0.93-1.ctl2.x86_64.rpm
@@ -1104,51 +1173,24 @@
     libtinfo.so.6()(64bit)
     ncurses-base = 6.2-8.ctl2
     rtld(GNU_HASH)
-### net-snmp-5.9-10.ctl2.x86_64.rpm
-    /usr/bin/perl
-    config(net-snmp) = 1:5.9-10.ctl2
+### net-snmp-libs-5.8-33.el8_10.x86_64.rpm
     libc.so.6()(64bit)
     libc.so.6(GLIBC_2.14)(64bit)
     libc.so.6(GLIBC_2.15)(64bit)
+    libc.so.6(GLIBC_2.17)(64bit)
     libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.28)(64bit)
     libc.so.6(GLIBC_2.3)(64bit)
     libc.so.6(GLIBC_2.3.4)(64bit)
     libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.7)(64bit)
     libc.so.6(GLIBC_2.8)(64bit)
-    libcrypt.so.1()(64bit)
     libcrypto.so.1.1()(64bit)
     libcrypto.so.1.1(OPENSSL_1_1_0)(64bit)
-    libdl.so.2()(64bit)
-    libdl.so.2(GLIBC_2.2.5)(64bit)
     libm.so.6()(64bit)
-    libm.so.6(GLIBC_2.2.5)(64bit)
-    libmariadb.so.3()(64bit)
-    libmariadb.so.3(libmysqlclient_18)(64bit)
-    libnetsnmp.so.40()(64bit)
-    libnetsnmpagent.so.40()(64bit)
-    libnetsnmpmibs.so.40()(64bit)
-    libnetsnmptrapd.so.40()(64bit)
-    libpcre.so.1()(64bit)
-    libperl.so.5.28()(64bit)
-    libpthread.so.0()(64bit)
-    libpthread.so.0(GLIBC_2.2.5)(64bit)
-    libsensors.so.5()(64bit)
     libssl.so.1.1()(64bit)
-    libutil.so.1()(64bit)
-    libz.so.1()(64bit)
-    net-snmp-help
-    net-snmp-libs = 1:5.9-10.ctl2
-    perl(:MODULE_COMPAT_5.28.3)
-    perl(Data::Dumper)
-    perl(File::Copy)
-    perl(Getopt::Std)
-    perl(IO::File)
-    perl(Term::ReadLine)
+    libssl.so.1.1(OPENSSL_1_1_0)(64bit)
     rtld(GNU_HASH)
-    systemd
-### net-snmp-help-5.9-10.ctl2.noarch.rpm
-    info
-    man
 ### net-snmp-libs-5.9-10.ctl2.x86_64.rpm
     libc.so.6()(64bit)
     libc.so.6(GLIBC_2.14)(64bit)
@@ -1166,6 +1208,21 @@
     libm.so.6()(64bit)
     libssl.so.1.1()(64bit)
     libssl.so.1.1(OPENSSL_1_1_0)(64bit)
+    rtld(GNU_HASH)
+### net-snmp-utils-5.8-33.el8_10.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libcrypto.so.1.1()(64bit)
+    libcrypto.so.1.1(OPENSSL_1_1_0)(64bit)
+    libm.so.6()(64bit)
+    libm.so.6(GLIBC_2.2.5)(64bit)
+    libnetsnmp.so.35()(64bit)
+    libssl.so.1.1()(64bit)
+    net-snmp-libs(x86-64) = 1:5.8-33.el8_10
     rtld(GNU_HASH)
 ### nmap-7.80-6.ctl2.x86_64.rpm
     libc.so.6()(64bit)
@@ -1261,6 +1318,1623 @@
     libthai.so.0(LIBTHAI_0.1)(64bit)
     libthai.so.0(LIBTHAI_0.1.25)(64bit)
     rtld(GNU_HASH)
+### perl-5.28.3-17.ctl2.x86_64.rpm
+    /usr/bin/perl
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.28)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.2)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libcrypt.so.1()(64bit)
+    libdl.so.2()(64bit)
+    libgdbm.so.6()(64bit)
+    libgdbm_compat.so.4()(64bit)
+    libm.so.6()(64bit)
+    libm.so.6(GLIBC_2.2.5)(64bit)
+    libm.so.6(GLIBC_2.23)(64bit)
+    libperl.so.5.28()(64bit)
+    libpthread.so.0()(64bit)
+    libutil.so.1()(64bit)
+    perl(:MODULE_COMPAT_5.28.0)
+    perl(:VERSION) >= 5.0.0
+    perl(:VERSION) >= 5.10.1
+    perl(:VERSION) >= 5.2.0
+    perl(:VERSION) >= 5.24.0
+    perl(:VERSION) >= 5.3.0
+    perl(:VERSION) >= 5.4.0
+    perl(:VERSION) >= 5.5.0
+    perl(:VERSION) >= 5.6.0
+    perl(:VERSION) >= 5.7.0
+    perl(:VERSION) >= 5.7.3
+    perl(:VERSION) >= 5.8.0
+    perl(:VERSION) >= 5.8.1
+    perl(:VERSION) >= 5.9.1
+    perl(:VERSION) >= 5.9.4
+    perl(B)
+    perl(B::Concise)
+    perl(B::Op_private)
+    perl(B::Terse)
+    perl(Carp)
+    perl(Class::Struct)
+    perl(Config)
+    perl(Cwd)
+    perl(Errno)
+    perl(Exporter) >= 5.57
+    perl(ExtUtils::Constant::Base)
+    perl(ExtUtils::Constant::Utils)
+    perl(ExtUtils::Constant::XS)
+    perl(ExtUtils::Embed) >= 1.31
+    perl(ExtUtils::MakeMaker)
+    perl(Fcntl)
+    perl(File::Basename)
+    perl(File::Path)
+    perl(File::Spec)
+    perl(File::Spec::Functions)
+    perl(File::Spec::Unix)
+    perl(File::stat)
+    perl(FileHandle)
+    perl(Getopt::Long)
+    perl(Getopt::Std)
+    perl(I18N::LangTags)
+    perl(IO)
+    perl(IO::File)
+    perl(IO::Handle)
+    perl(IO::Seekable)
+    perl(IO::Socket)
+    perl(IO::Socket::INET)
+    perl(IO::Socket::UNIX)
+    perl(IPC::Open3)
+    perl(Locale::Maketext)
+    perl(Math::Complex) >= 1.59
+    perl(NDBM_File)
+    perl(Opcode) >= 1.01
+    perl(POSIX)
+    perl(Pod::Html)
+    perl(Pod::Simple::Search)
+    perl(Pod::Simple::SimpleTree)
+    perl(Pod::Simple::XHTML)
+    perl(SDBM_File)
+    perl(Scalar::Util) >= 1.10
+    perl(SelectSaver)
+    perl(Socket) >= 1.3
+    perl(Storable)
+    perl(Symbol)
+    perl(Text::Tabs)
+    perl(Text::Wrap)
+    perl(Tie::Handle)
+    perl(Tie::Hash)
+    perl(Tie::StdHandle)
+    perl(Time::HiRes)
+    perl(Time::Local)
+    perl(Time::Seconds)
+    perl(Time::tm)
+    perl(Unicode::Normalize)
+    perl(XSLoader)
+    perl(_charnames)
+    perl(base)
+    perl(bytes)
+    perl(charnames)
+    perl(constant)
+    perl(feature)
+    perl(if)
+    perl(integer)
+    perl(locale)
+    perl(overload)
+    perl(parent)
+    perl(re)
+    perl(strict)
+    perl(subs)
+    perl(threads)
+    perl(threads::shared)
+    perl(unicore::Name)
+    perl(utf8)
+    perl(vars)
+    perl(warnings)
+    perl(warnings::register)
+    perl-Archive-Tar
+    perl-B-Debug
+    perl-CPAN-Meta
+    perl-CPAN-Meta-Requirements
+    perl-CPAN-Meta-YAML
+    perl-Carp
+    perl-Compress-Raw-Bzip2
+    perl-Compress-Raw-Zlib
+    perl-Config-Perl-V
+    perl-Data-Dumper
+    perl-Devel-PPPort
+    perl-Digest
+    perl-Digest-MD5
+    perl-Digest-SHA
+    perl-Encode
+    perl-Env
+    perl-Exporter
+    perl-ExtUtils-Command
+    perl-ExtUtils-Install
+    perl-ExtUtils-MakeMaker
+    perl-ExtUtils-Manifest
+    perl-ExtUtils-ParseXS
+    perl-File-Fetch
+    perl-File-Path
+    perl-File-Temp
+    perl-Filter
+    perl-Filter-Simple
+    perl-Getopt-Long
+    perl-HTTP-Tiny
+    perl-IO-Compress
+    perl-IO-Socket-IP
+    perl-IPC-Cmd
+    perl-IPC-SysV
+    perl-JSON-PP
+    perl-Locale-Codes
+    perl-Locale-Maketext
+    perl-MIME-Base64
+    perl-Math-BigInt
+    perl-Math-BigInt-FastCalc
+    perl-Math-BigRat
+    perl-Module-CoreList
+    perl-Module-CoreList-tools
+    perl-Module-Load
+    perl-Module-Load-Conditional
+    perl-Module-Metadata
+    perl-Params-Check
+    perl-Perl-OSType
+    perl-PerlIO-via-QuotedPrint
+    perl-Pod-Checker
+    perl-Pod-Escapes
+    perl-Pod-Parser
+    perl-Pod-Perldoc
+    perl-Pod-Simple
+    perl-Pod-Usage
+    perl-Scalar-List-Utils
+    perl-Socket
+    perl-Storable
+    perl-Sys-Syslog
+    perl-Term-ANSIColor
+    perl-Term-Cap
+    perl-Test-Harness
+    perl-Test-Simple
+    perl-Text-Balanced
+    perl-Text-ParseWords
+    perl-Text-Tabs+Wrap
+    perl-Thread-Queue
+    perl-Time-HiRes
+    perl-Time-Local
+    perl-Unicode-Collate
+    perl-Unicode-Normalize
+    perl-autodie
+    perl-bignum
+    perl-constant
+    perl-encoding
+    perl-experimental
+    perl-libnet
+    perl-libs = 4:5.28.3-17.ctl2
+    perl-parent
+    perl-perlfaq
+    perl-podlators
+    perl-threads
+    perl-threads-shared
+    perl-version
+    rtld(GNU_HASH)
+    system-rpm-config
+### perl-Algorithm-Diff-1.1903-14.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(integer)
+    perl(strict)
+    perl(vars)
+### perl-Archive-Tar-2.38-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Archive::Tar)
+    perl(Archive::Tar::Constant)
+    perl(Archive::Tar::File)
+    perl(Carp)
+    perl(Config)
+    perl(Cwd)
+    perl(Data::Dumper)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Find)
+    perl(File::Path)
+    perl(File::Spec)
+    perl(File::Spec::Unix)
+    perl(Getopt::Long)
+    perl(Getopt::Std)
+    perl(IO::Compress::Bzip2) >= 2.015
+    perl(IO::File)
+    perl(IO::Handle)
+    perl(IO::Uncompress::Bunzip2) >= 2.015
+    perl(IO::Zlib)
+    perl(IO::Zlib) >= 1.01
+    perl(Pod::Usage)
+    perl(Text::Diff)
+    perl(constant)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-B-Debug-1.26-4.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(B)
+    perl(Config)
+    perl(strict)
+### perl-CPAN-Meta-2.150010-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(:VERSION) >= 5.8.1
+    perl(CPAN::Meta::Converter) >= 2.141170
+    perl(CPAN::Meta::Feature)
+    perl(CPAN::Meta::Prereqs)
+    perl(CPAN::Meta::Requirements) >= 2.121
+    perl(CPAN::Meta::Validator)
+    perl(CPAN::Meta::YAML) >= 0.011
+    perl(Carp)
+    perl(Encode)
+    perl(Exporter)
+    perl(JSON::PP) >= 2.27300
+    perl(Parse::CPAN::Meta) >= 1.4400
+    perl(Parse::CPAN::Meta) >= 1.4414
+    perl(Scalar::Util)
+    perl(strict)
+    perl(version) >= 0.88
+    perl(warnings)
+### perl-CPAN-Meta-Requirements-2.140-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(B)
+    perl(Carp)
+    perl(strict)
+    perl(version) >= 0.88
+    perl(warnings)
+### perl-CPAN-Meta-YAML-0.018-420.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.1
+    perl(B)
+    perl(Carp)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(Scalar::Util)
+    perl(strict)
+    perl(warnings)
+### perl-Carp-1.50-418.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(strict)
+    perl(warnings)
+### perl-Compress-Raw-Bzip2-2.095-1.ctl2.x86_64.rpm
+    libbz2.so.1()(64bit)
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(bytes)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Compress-Raw-Zlib-2.095-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    libz.so.1()(64bit)
+    libz.so.1(ZLIB_1.2.0.2)(64bit)
+    libz.so.1(ZLIB_1.2.0.8)(64bit)
+    libz.so.1(ZLIB_1.2.2)(64bit)
+    libz.so.1(ZLIB_1.2.2.3)(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(bytes)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Config-Perl-V-0.31-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Config)
+    perl(Exporter)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-Data-Dumper-2.173-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(B::Deparse)
+    perl(Carp)
+    perl(Exporter)
+    perl(Scalar::Util)
+    perl(XSLoader)
+    perl(bytes)
+    perl(constant)
+    rtld(GNU_HASH)
+### perl-Devel-PPPort-3.58-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.11)(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(strict)
+    perl(vars)
+    rtld(GNU_HASH)
+### perl-Digest-1.17-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Digest)
+    perl(Exporter)
+    perl(MIME::Base64)
+    perl(strict)
+    perl(vars)
+### perl-Digest-MD5-2.55-419.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Digest::base)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(strict)
+    perl(vars)
+    rtld(GNU_HASH)
+### perl-Digest-SHA-6.02-7.ctl2.x86_64.rpm
+    /usr/bin/perl
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.3.0
+    perl(Carp)
+    perl(Digest::SHA)
+    perl(Digest::base)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(Getopt::Long)
+    perl(XSLoader)
+    perl(integer)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Encode-3.06-3.ctl2.x86_64.rpm
+    /usr/bin/perl
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(:VERSION) >= 5.8.1
+    perl(Carp)
+    perl(Encode)
+    perl(Encode::Alias)
+    perl(Encode::CJKConstants)
+    perl(Encode::CN::HZ)
+    perl(Encode::Config)
+    perl(Encode::Encoding)
+    perl(Encode::Guess)
+    perl(Encode::JP::JIS7)
+    perl(Encode::KR::2022_KR)
+    perl(Encode::MIME::Header)
+    perl(Encode::MIME::Name)
+    perl(Encode::Unicode)
+    perl(Exporter) >= 5.57
+    perl(File::Basename)
+    perl(Getopt::Long)
+    perl(Getopt::Std)
+    perl(MIME::Base64)
+    perl(Storable)
+    perl(XSLoader)
+    perl(bytes)
+    perl(constant)
+    perl(overload)
+    perl(parent)
+    perl(re)
+    perl(strict)
+    perl(utf8)
+    perl(vars)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Encode-Locale-1.05-12.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Encode)
+    perl(Encode) >= 2
+    perl(Encode::Alias)
+    perl(Exporter)
+    perl(I18N::Langinfo)
+    perl(base)
+    perl(strict)
+    perl(warnings)
+### perl-Encode-devel-3.06-3.ctl2.x86_64.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Config)
+    perl(Encode)
+    perl(File::Find)
+    perl(Filter::Util::Call)
+    perl(Getopt::Std)
+    perl(constant)
+    perl(strict)
+    perl(utf8)
+    perl(vars)
+    perl(warnings)
+    perl-Encode(x86-64) = 4:3.06-3.ctl2
+### perl-Env-1.04-397.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Config)
+    perl(Tie::Array)
+### perl-Exporter-5.74-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp) >= 1.05
+    perl(Exporter)
+    perl(strict)
+    perl(warnings)
+### perl-ExtUtils-Command-7.46-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.30
+    perl(Carp)
+    perl(Exporter)
+    perl(File::Copy)
+    perl(File::Find)
+    perl(File::Path)
+    perl(strict)
+    perl(vars)
+### perl-ExtUtils-Install-2.16-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.30
+    perl(AutoSplit)
+    perl(Carp)
+    perl(Config)
+    perl(Cwd)
+    perl(Data::Dumper)
+    perl(Exporter)
+    perl(ExtUtils::MakeMaker)
+    perl(ExtUtils::Packlist)
+    perl(File::Basename)
+    perl(File::Compare)
+    perl(File::Copy)
+    perl(File::Find)
+    perl(File::Path)
+    perl(File::Spec)
+    perl(strict)
+    perl(vars)
+### perl-ExtUtils-MakeMaker-7.46-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(:VERSION) >= 5.6.1
+    perl(B)
+    perl(Carp)
+    perl(Config)
+    perl(Cwd)
+    perl(Data::Dumper)
+    perl(DynaLoader)
+    perl(Encode)
+    perl(Encode::Alias)
+    perl(Exporter)
+    perl(ExtUtils::Command) >= 1.19
+    perl(ExtUtils::Install) >= 1.54
+    perl(ExtUtils::Installed)
+    perl(ExtUtils::Liblist)
+    perl(ExtUtils::Liblist::Kid)
+    perl(ExtUtils::MM)
+    perl(ExtUtils::MM_Any)
+    perl(ExtUtils::MM_Unix)
+    perl(ExtUtils::MM_Win32)
+    perl(ExtUtils::MY)
+    perl(ExtUtils::MakeMaker)
+    perl(ExtUtils::MakeMaker::Config)
+    perl(ExtUtils::MakeMaker::version)
+    perl(ExtUtils::MakeMaker::version::regex)
+    perl(ExtUtils::Manifest) >= 1.70
+    perl(ExtUtils::Packlist)
+    perl(File::Basename)
+    perl(File::Find)
+    perl(File::Path)
+    perl(File::Spec) >= 0.8
+    perl(Getopt::Long)
+    perl(IO::File)
+    perl(POSIX)
+    perl(Pod::Man)
+    perl(Test::Harness)
+    perl(base)
+    perl(constant)
+    perl(lib)
+    perl(overload)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+    perl-ExtUtils-ParseXS
+### perl-ExtUtils-Manifest-1.72-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Copy)
+    perl(File::Find)
+    perl(File::Path)
+    perl(File::Spec) >= 0.8
+    perl(strict)
+    perl(warnings)
+### perl-ExtUtils-ParseXS-3.35-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(:VERSION) >= 5.6.1
+    perl(Config)
+    perl(Cwd)
+    perl(Exporter) >= 5.57
+    perl(ExtUtils::ParseXS)
+    perl(ExtUtils::ParseXS::Constants)
+    perl(ExtUtils::ParseXS::CountLines)
+    perl(ExtUtils::ParseXS::Eval)
+    perl(ExtUtils::ParseXS::Utilities)
+    perl(ExtUtils::Typemaps)
+    perl(ExtUtils::Typemaps::InputMap)
+    perl(ExtUtils::Typemaps::OutputMap)
+    perl(ExtUtils::Typemaps::Type)
+    perl(File::Basename)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(Symbol)
+    perl(re)
+    perl(strict)
+    perl(warnings)
+### perl-File-Fetch-0.56-4.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Cwd)
+    perl(File::Basename)
+    perl(File::Copy)
+    perl(File::Path)
+    perl(File::Spec) >= 0.82
+    perl(File::Spec::Unix)
+    perl(File::Temp)
+    perl(FileHandle)
+    perl(IPC::Cmd) >= 0.42
+    perl(Locale::Maketext::Simple)
+    perl(Module::Load::Conditional) >= 0.66
+    perl(Params::Check) >= 0.07
+    perl(constant)
+    perl(strict)
+    perl(vars)
+### perl-File-HomeDir-1.004-4.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.3
+    perl(Carp)
+    perl(Config)
+    perl(Cwd) >= 3.12
+    perl(Exporter)
+    perl(File::HomeDir::Darwin)
+    perl(File::HomeDir::Driver)
+    perl(File::HomeDir::Unix)
+    perl(File::Path) >= 2.01
+    perl(File::Spec) >= 3.12
+    perl(File::Temp) >= 0.19
+    perl(File::Which) >= 0.05
+    perl(base)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-File-Path-2.17-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Carp)
+    perl(Cwd)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Spec)
+    perl(strict)
+    perl(vars)
+### perl-File-Temp-0.230.900-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Cwd)
+    perl(Errno)
+    perl(Exporter) >= 5.57
+    perl(Fcntl) >= 1.03
+    perl(File::Path) >= 2.06
+    perl(File::Spec) >= 0.8
+    perl(IO::Handle)
+    perl(IO::Seekable)
+    perl(POSIX)
+    perl(Scalar::Util)
+    perl(constant)
+    perl(overload)
+    perl(parent) >= 0.221
+    perl(strict)
+### perl-File-Which-1.23-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Exporter)
+    perl(File::Spec) >= 0.60
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+### perl-Filter-1.60-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.28)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.0)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(Filter::Util::Exec)
+    perl(XSLoader)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Filter-Simple-0.94-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Filter::Util::Call)
+    perl(Text::Balanced) >= 1.97
+    perl(vars)
+    perl(warnings)
+### perl-Getopt-Long-2.51-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.4.0
+    perl(Exporter)
+    perl(Pod::Usage) >= 1.14
+    perl(Text::ParseWords)
+    perl(constant)
+    perl(overload)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-HTTP-Tiny-0.076-5.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Errno)
+    perl(Fcntl)
+    perl(IO::Socket)
+    perl(MIME::Base64)
+    perl(Socket)
+    perl(Time::Local)
+    perl(bytes)
+    perl(strict)
+    perl(warnings)
+### perl-IO-Compress-2.095-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Compress::Raw::Bzip2) >= 2.095
+    perl(Compress::Raw::Zlib) >= 2.095
+    perl(Config)
+    perl(Encode)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(File::Glob)
+    perl(File::GlobMapper)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(IO::Compress::Adapter::Bzip2) >= 2.095
+    perl(IO::Compress::Adapter::Deflate) >= 2.095
+    perl(IO::Compress::Adapter::Identity) >= 2.095
+    perl(IO::Compress::Base) >= 2.095
+    perl(IO::Compress::Base::Common) >= 2.095
+    perl(IO::Compress::Gzip) >= 2.095
+    perl(IO::Compress::Gzip::Constants) >= 2.095
+    perl(IO::Compress::RawDeflate) >= 2.095
+    perl(IO::Compress::Zip)
+    perl(IO::Compress::Zip::Constants) >= 2.095
+    perl(IO::Compress::Zlib::Constants) >= 2.095
+    perl(IO::Compress::Zlib::Extra) >= 2.095
+    perl(IO::File)
+    perl(IO::Handle)
+    perl(IO::Uncompress::Adapter::Bunzip2) >= 2.095
+    perl(IO::Uncompress::Adapter::Identity) >= 2.095
+    perl(IO::Uncompress::Adapter::Inflate) >= 2.095
+    perl(IO::Uncompress::Base) >= 2.095
+    perl(IO::Uncompress::Gunzip) >= 2.095
+    perl(IO::Uncompress::Inflate) >= 2.095
+    perl(IO::Uncompress::RawInflate) >= 2.095
+    perl(IO::Uncompress::Unzip) >= 2.095
+    perl(List::Util)
+    perl(POSIX)
+    perl(Scalar::Util)
+    perl(Symbol)
+    perl(bytes)
+    perl(constant)
+    perl(strict)
+    perl(utf8)
+    perl(warnings)
+### perl-IO-Socket-IP-0.39-420.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Errno)
+    perl(IO::Socket)
+    perl(IO::Socket::IP)
+    perl(POSIX)
+    perl(Socket) >= 1.97
+    perl(base)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+### perl-IPC-Cmd-1.04-4.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(ExtUtils::MakeMaker)
+    perl(File::Spec)
+    perl(FileHandle)
+    perl(IO::Handle)
+    perl(IO::Select)
+    perl(IPC::Open3)
+    perl(Locale::Maketext::Simple)
+    perl(Module::Load::Conditional)
+    perl(Module::Load::Conditional) >= 0.66
+    perl(POSIX)
+    perl(Params::Check)
+    perl(Params::Check) >= 0.20
+    perl(Socket)
+    perl(Symbol)
+    perl(Text::ParseWords)
+    perl(Time::HiRes)
+    perl(constant)
+    perl(strict)
+    perl(vars)
+### perl-IPC-SysV-2.08-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Class::Struct)
+    perl(Config)
+    perl(DynaLoader)
+    perl(Exporter)
+    perl(IPC::SysV)
+    perl(XSLoader)
+    perl(strict)
+    perl(vars)
+    rtld(GNU_HASH)
+### perl-IPC-System-Simple-1.30-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(List::Util)
+    perl(POSIX)
+    perl(Scalar::Util)
+    perl(constant)
+    perl(re)
+    perl(strict)
+    perl(warnings)
+### perl-JSON-PP-4.05-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Carp)
+    perl(Data::Dumper)
+    perl(Encode)
+    perl(Exporter)
+    perl(Getopt::Long)
+    perl(JSON::PP)
+    perl(JSON::PP::Boolean)
+    perl(Math::BigFloat)
+    perl(Math::BigInt)
+    perl(Scalar::Util) >= 1.08
+    perl(bytes)
+    perl(constant)
+    perl(overload)
+    perl(strict)
+    perl(utf8)
+### perl-Locale-Codes-3.60-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.2.0
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Exporter)
+    perl(Locale::Codes)
+    perl(Locale::Codes::Constants)
+    perl(constant)
+    perl(if)
+    perl(strict)
+    perl(utf8)
+    perl(warnings)
+### perl-Locale-Maketext-1.29-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(I18N::LangTags)
+    perl(I18N::LangTags::Detect)
+    perl(Locale::Maketext)
+    perl(integer)
+    perl(strict)
+    perl(warnings)
+### perl-MIME-Base64-3.15-419.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Exporter)
+    perl(MIME::Base64)
+    perl(XSLoader)
+    perl(strict)
+    perl(vars)
+    rtld(GNU_HASH)
+### perl-Math-BigInt-1.9998.18-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.1
+    perl(Carp)
+    perl(Exporter)
+    perl(Math::BigInt)
+    perl(Math::BigInt::Lib)
+    perl(Math::Complex) >= 1.39
+    perl(constant)
+    perl(integer)
+    perl(overload)
+    perl(strict)
+    perl(warnings)
+### perl-Math-BigInt-FastCalc-0.5009-2.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Math::BigInt::Calc) >= 1.999801
+    perl(XSLoader)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Math-BigRat-0.2614-2.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Math::BigFloat) >= 1.999718
+    perl(Math::BigInt) >= 1.999718
+    perl(overload)
+    perl(strict)
+    perl(warnings)
+### perl-Module-CoreList-5.20200717-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Getopt::Long)
+    perl(List::Util)
+    perl(Module::CoreList)
+    perl(Pod::Usage)
+    perl(feature)
+    perl(strict)
+    perl(version)
+    perl(warnings)
+### perl-Module-Load-0.34-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(File::Spec)
+    perl(strict)
+    perl(warnings)
+### perl-Module-Load-Conditional-0.72-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(File::Spec)
+    perl(FileHandle)
+    perl(Locale::Maketext::Simple)
+    perl(Module::CoreList)
+    perl(Module::Load)
+    perl(Module::Metadata)
+    perl(Params::Check)
+    perl(constant)
+    perl(strict)
+    perl(vars)
+    perl(version)
+### perl-Module-Metadata-1.000037-1.ctl2.noarch.rpm
+    perl
+    perl(Carp)
+    perl(Fcntl)
+    perl(File::Find)
+    perl(File::Spec)
+    perl(strict)
+    perl(version) >= 0.87
+    perl(warnings)
+### perl-Mozilla-CA-20200520-1.ctl2.noarch.rpm
+    ca-certificates
+    perl
+    perl(File::Spec)
+    perl(strict)
+    perl-PathTools
+### perl-Params-Check-0.38-418.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(Locale::Maketext::Simple)
+    perl(strict)
+    perl(vars)
+### perl-PathTools-3.75-5.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Cwd)
+    perl(Errno)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Spec)
+    perl(File::Spec::Unix)
+    perl(Scalar::Util)
+    perl(constant)
+    perl(strict)
+    rtld(GNU_HASH)
+### perl-Perl-OSType-1.010-421.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Exporter)
+    perl(strict)
+    perl(warnings)
+### perl-PerlIO-via-QuotedPrint-0.08-397.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(MIME::QuotedPrint)
+    perl(strict)
+### perl-Pod-Checker-1.73-398.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(Getopt::Long)
+    perl(Pod::Checker)
+    perl(Pod::Simple) >= 3.28
+    perl(Pod::Simple::Methody)
+    perl(Pod::Usage)
+    perl(base)
+    perl(strict)
+    perl(warnings)
+### perl-Pod-Escapes-1.07-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Exporter)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-Pod-Parser-1.63-397.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Carp)
+    perl(Config)
+    perl(Cwd)
+    perl(Exporter)
+    perl(File::Find)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(Pod::InputObjects)
+    perl(Pod::Parser) >= 1.04
+    perl(Pod::Select)
+    perl(Pod::Usage)
+    perl(strict)
+    perl(vars)
+### perl-Pod-Perldoc-3.28-3.ctl2.noarch.rpm
+    /usr/bin/perl
+    groff-base
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.0.0
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Config)
+    perl(Encode)
+    perl(Fcntl)
+    perl(File::Basename)
+    perl(File::Spec::Functions)
+    perl(File::Temp)
+    perl(HTTP::Tiny)
+    perl(IO::Handle)
+    perl(IO::Select)
+    perl(IPC::Open3)
+    perl(Pod::Man) >= 2.18
+    perl(Pod::Perldoc)
+    perl(Pod::Perldoc::BaseTo)
+    perl(Pod::Perldoc::GetOptsOO)
+    perl(Pod::Simple::Checker)
+    perl(Pod::Simple::RTF)
+    perl(Pod::Simple::XMLOutStream)
+    perl(Pod::Text)
+    perl(Pod::Text::Color)
+    perl(Pod::Text::Termcap)
+    perl(Symbol)
+    perl(Text::ParseWords)
+    perl(parent)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-Pod-Simple-3.40-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.0.0
+    perl(:VERSION) >= 5.5.0
+    perl(:VERSION) >= 5.8.0
+    perl(Carp)
+    perl(Config)
+    perl(Cwd)
+    perl(Encode)
+    perl(File::Basename)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(Pod::Escapes) >= 1.04
+    perl(Pod::Simple)
+    perl(Pod::Simple::BlackBox)
+    perl(Pod::Simple::HTML)
+    perl(Pod::Simple::LinkSection)
+    perl(Pod::Simple::Methody)
+    perl(Pod::Simple::PullParser)
+    perl(Pod::Simple::PullParserEndToken)
+    perl(Pod::Simple::PullParserStartToken)
+    perl(Pod::Simple::PullParserTextToken)
+    perl(Pod::Simple::PullParserToken)
+    perl(Pod::Simple::Search)
+    perl(Symbol)
+    perl(Text::Wrap) >= 98.112902
+    perl(if)
+    perl(integer)
+    perl(overload)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+### perl-Pod-Usage-1.70-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(Pod::Text)
+    perl(Pod::Usage)
+    perl(strict)
+    perl(vars)
+    perl-Pod-Perldoc
+### perl-Scalar-List-Utils-1.55-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(List::Util)
+    perl(XSLoader)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Socket-2.030-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(strict)
+    perl(warnings::register)
+    rtld(GNU_HASH)
+### perl-Storable-3.15-2.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(IO::File)
+    perl(XSLoader)
+    rtld(GNU_HASH)
+### perl-Sys-Syslog-0.36-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(File::Basename)
+    perl(POSIX)
+    perl(Socket)
+    perl(XSLoader)
+    perl(constant)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+    perl(warnings::register)
+    rtld(GNU_HASH)
+### perl-Term-ANSIColor-5.01-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(Exporter)
+    perl(strict)
+    perl(warnings)
+### perl-Term-Cap-1.17-510.ctl2.noarch.rpm
+    ncurses
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(strict)
+    perl(vars)
+### perl-Test-Harness-3.42-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(App::Prove)
+    perl(App::Prove::State)
+    perl(App::Prove::State::Result)
+    perl(App::Prove::State::Result::Test)
+    perl(Benchmark)
+    perl(Carp)
+    perl(Config)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Find)
+    perl(File::Path)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(IO::Handle)
+    perl(IO::Select)
+    perl(POSIX)
+    perl(TAP::Base)
+    perl(TAP::Formatter::Base)
+    perl(TAP::Formatter::Console::Session)
+    perl(TAP::Formatter::File::Session)
+    perl(TAP::Formatter::Session)
+    perl(TAP::Harness)
+    perl(TAP::Harness::Env)
+    perl(TAP::Object)
+    perl(TAP::Parser::Aggregator)
+    perl(TAP::Parser::Grammar)
+    perl(TAP::Parser::Iterator)
+    perl(TAP::Parser::Iterator::Array)
+    perl(TAP::Parser::Iterator::Process)
+    perl(TAP::Parser::Iterator::Stream)
+    perl(TAP::Parser::IteratorFactory)
+    perl(TAP::Parser::Result)
+    perl(TAP::Parser::Result::Bailout)
+    perl(TAP::Parser::Result::Comment)
+    perl(TAP::Parser::Result::Plan)
+    perl(TAP::Parser::Result::Pragma)
+    perl(TAP::Parser::Result::Test)
+    perl(TAP::Parser::Result::Unknown)
+    perl(TAP::Parser::Result::Version)
+    perl(TAP::Parser::Result::YAML)
+    perl(TAP::Parser::ResultFactory)
+    perl(TAP::Parser::Scheduler::Job)
+    perl(TAP::Parser::Scheduler::Spinner)
+    perl(TAP::Parser::Source)
+    perl(TAP::Parser::SourceHandler)
+    perl(TAP::Parser::SourceHandler::Executable)
+    perl(TAP::Parser::SourceHandler::File)
+    perl(TAP::Parser::SourceHandler::Handle)
+    perl(TAP::Parser::SourceHandler::Perl)
+    perl(TAP::Parser::SourceHandler::RawTAP)
+    perl(TAP::Parser::YAMLish::Reader)
+    perl(TAP::Parser::YAMLish::Writer)
+    perl(Text::ParseWords)
+    perl(base)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+### perl-Test-Simple-1.302156-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Config)
+    perl(Data::Dumper)
+    perl(Exporter)
+    perl(File::Spec)
+    perl(File::Temp)
+    perl(IO::Handle)
+    perl(List::Util)
+    perl(POSIX)
+    perl(Scalar::Util)
+    perl(Storable)
+    perl(Symbol)
+    perl(Term::ANSIColor)
+    perl(Test2::API)
+    perl(Test2::API::Context)
+    perl(Test2::API::Instance)
+    perl(Test2::API::Stack)
+    perl(Test2::Event::Bail)
+    perl(Test2::Event::Diag)
+    perl(Test2::Event::Exception)
+    perl(Test2::Event::Note)
+    perl(Test2::Event::Ok)
+    perl(Test2::Event::Plan)
+    perl(Test2::Event::Skip)
+    perl(Test2::Event::Subtest)
+    perl(Test2::Event::Waiting)
+    perl(Test2::EventFacet::About)
+    perl(Test2::EventFacet::Amnesty)
+    perl(Test2::EventFacet::Assert)
+    perl(Test2::EventFacet::Control)
+    perl(Test2::EventFacet::Error)
+    perl(Test2::EventFacet::Hub)
+    perl(Test2::EventFacet::Info)
+    perl(Test2::EventFacet::Meta)
+    perl(Test2::EventFacet::Parent)
+    perl(Test2::EventFacet::Plan)
+    perl(Test2::EventFacet::Trace)
+    perl(Test2::Hub)
+    perl(Test2::Hub::Interceptor)
+    perl(Test2::Hub::Interceptor::Terminator)
+    perl(Test2::Hub::Subtest)
+    perl(Test2::Util)
+    perl(Test2::Util::ExternalMeta)
+    perl(Test2::Util::Facets2Legacy)
+    perl(Test2::Util::HashBase)
+    perl(Test2::Util::Trace)
+    perl(Test::Builder)
+    perl(Test::Builder::Formatter)
+    perl(Test::Builder::Module)
+    perl(Test::Builder::Tester)
+    perl(Test::Builder::TodoDiag)
+    perl(Test::More)
+    perl(Test::Tester::Capture)
+    perl(Test::Tester::CaptureRunner)
+    perl(Test::Tester::Delegate)
+    perl(base)
+    perl(strict)
+    perl(threads::shared)
+    perl(vars)
+    perl(warnings)
+### perl-Text-Balanced-2.03-420.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.5.0
+    perl(Carp)
+    perl(Exporter)
+    perl(SelfLoader)
+    perl(overload)
+    perl(strict)
+    perl(vars)
+### perl-Text-Diff-1.45-7.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Algorithm::Diff) >= 1.19
+    perl(Carp)
+    perl(Exporter)
+    perl(Text::Diff::Config)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+### perl-Text-ParseWords-3.30-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Exporter)
+    perl(strict)
+### perl-Text-Tabs+Wrap-2013.0523-419.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.10.0
+    perl(Exporter)
+    perl(Text::Tabs)
+    perl(re)
+    perl(strict)
+    perl(vars)
+    perl(warnings::register)
+### perl-Thread-Queue-3.13-3.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Scalar::Util) >= 1.10
+    perl(strict)
+    perl(threads::shared) >= 1.21
+    perl(warnings)
+### perl-Time-HiRes-1.9764-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.6)(64bit)
+    libperl.so.5.28()(64bit)
+    librt.so.1()(64bit)
+    librt.so.1(GLIBC_2.2.5)(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(strict)
+    rtld(GNU_HASH)
+### perl-Time-Local-1.300-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(Exporter)
+    perl(constant)
+    perl(parent)
+    perl(strict)
+### perl-Unicode-Collate-1.27-2.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(File::Spec)
+    perl(Unicode::Collate)
+    perl(Unicode::Normalize)
+    perl(XSLoader)
+    perl(base)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-Unicode-Normalize-1.26-419.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-autodie-2.32-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(B)
+    perl(Carp)
+    perl(Config)
+    perl(Exporter) >= 5.57
+    perl(Fatal)
+    perl(Fcntl)
+    perl(IPC::System::Simple) >= 0.12
+    perl(POSIX)
+    perl(Scalar::Util)
+    perl(Tie::RefHash)
+    perl(autodie::Scope::Guard)
+    perl(autodie::Scope::GuardStack)
+    perl(autodie::Util)
+    perl(autodie::exception)
+    perl(constant)
+    perl(overload)
+    perl(parent)
+    perl(strict)
+    perl(warnings)
+### perl-bignum-0.51-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.10.0
+    perl(Carp)
+    perl(Exporter)
+    perl(Math::BigFloat)
+    perl(Math::BigInt)
+    perl(Math::BigInt) >= 1.999812
+    perl(Math::BigRat) >= 0.12
+    perl(bigint)
+    perl(constant)
+    perl(overload)
+    perl(strict)
+    perl(warnings)
+### perl-constant-1.33-421.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(Carp)
+    perl(strict)
+    perl(warnings::register)
+### perl-devel-5.28.3-17.ctl2.x86_64.rpm
+    /usr/bin/perl
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    perl = 4:5.28.3-17.ctl2
+    perl(:MODULE_COMPAT_5.28.0)
+    perl(Config)
+    perl(Devel::PPPort)
+    perl(Exporter)
+    perl(ExtUtils::Constant)
+    perl(ExtUtils::Installed)
+    perl(ExtUtils::ParseXS)
+    perl(File::Compare)
+    perl(File::Path)
+    perl(File::Spec)
+    perl(Getopt::Long)
+    perl(SelfLoader)
+    perl(Text::Wrap)
+    perl(XSLoader)
+    perl(strict)
+    perl(vars)
+    perl(warnings)
+    rtld(GNU_HASH)
+    system-rpm-config
+    systemtap-sdt-devel
+### perl-experimental-0.022-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(Carp)
+    perl(feature)
+    perl(strict)
+    perl(version)
+    perl(warnings)
+### perl-libnet-3.11-420.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.1
+    perl(Carp)
+    perl(Digest::MD5)
+    perl(Errno)
+    perl(Exporter)
+    perl(Fcntl)
+    perl(File::Basename)
+    perl(FileHandle)
+    perl(IO::Select)
+    perl(IO::Socket)
+    perl(IO::Socket) >= 1.05
+    perl(IO::Socket::IP) >= 0.25
+    perl(Net::Cmd)
+    perl(Net::Config)
+    perl(Net::FTP::I)
+    perl(Net::FTP::dataconn)
+    perl(POSIX)
+    perl(Socket)
+    perl(Socket) >= 2.016
+    perl(Symbol)
+    perl(Time::Local)
+    perl(constant)
+    perl(strict)
+    perl(warnings)
+### perl-libs-5.28.3-17.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.10)(64bit)
+    libc.so.6(GLIBC_2.11)(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.28)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libc.so.6(GLIBC_2.6)(64bit)
+    libc.so.6(GLIBC_2.7)(64bit)
+    libc.so.6(GLIBC_2.9)(64bit)
+    libcrypt.so.1()(64bit)
+    libcrypt.so.1(XCRYPT_2.0)(64bit)
+    libdl.so.2()(64bit)
+    libdl.so.2(GLIBC_2.2.5)(64bit)
+    libm.so.6()(64bit)
+    libm.so.6(GLIBC_2.2.5)(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    libutil.so.1()(64bit)
+    perl(Carp)
+    perl(Exporter)
+    perl(XSLoader)
+    perl(integer)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-parent-0.238-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(strict)
+### perl-perlfaq-5.20200523-1.ctl2.noarch.rpm
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(strict)
+    perl(warnings)
+### perl-podlators-4.14-1.ctl2.noarch.rpm
+    /usr/bin/perl
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.6.0
+    perl(:VERSION) >= 5.8.0
+    perl(Carp)
+    perl(Encode)
+    perl(Exporter)
+    perl(File::Basename)
+    perl(File::Spec) >= 0.8
+    perl(Getopt::Long)
+    perl(POSIX)
+    perl(Pod::Man)
+    perl(Pod::Simple) >= 3.06
+    perl(Pod::Text)
+    perl(Pod::Usage)
+    perl(Term::ANSIColor)
+    perl(Term::Cap)
+    perl(strict)
+    perl(subs)
+    perl(vars)
+    perl(warnings)
+### perl-threads-2.21-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(Carp)
+    perl(Config)
+    perl(XSLoader)
+    perl(overload)
+    perl(strict)
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-threads-shared-1.59-3.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    libpthread.so.0(GLIBC_2.3.2)(64bit)
+    perl(:MODULE_COMPAT_5.28.3)
+    perl(:VERSION) >= 5.8.0
+    perl(Carp)
+    perl(Config)
+    perl(Scalar::Util)
+    perl(XSLoader)
+    perl(strict)
+    perl(threads) >= 1.73
+    perl(warnings)
+    rtld(GNU_HASH)
+### perl-version-0.99.27-1.ctl2.x86_64.rpm
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libperl.so.5.28()(64bit)
+    perl
+    perl(:VERSION) >= 5.10.0
+    perl(:VERSION) >= 5.6.2
+    perl(Carp)
+    perl(Config)
+    perl(POSIX)
+    perl(constant)
+    perl(if)
+    perl(overload)
+    perl(strict)
+    perl(version::regex)
+    perl(warnings::register)
+    rtld(GNU_HASH)
 ### pixman-0.40.0-2.ctl2.x86_64.rpm
     ld-linux-x86-64.so.2()(64bit)
     ld-linux-x86-64.so.2(GLIBC_2.3)(64bit)
@@ -1273,6 +2947,8 @@
     libm.so.6(GLIBC_2.2.5)(64bit)
     libpthread.so.0()(64bit)
     rtld(GNU_HASH)
+### python3-pyparsing-2.4.7-2.ctl2.noarch.rpm
+    python(abi) = 3.7
 ### qt5-srpm-macros-5.14.2-1.ctl2.noarch.rpm
 ### rest-0.8.1-7.ctl2.x86_64.rpm
     libc.so.6()(64bit)

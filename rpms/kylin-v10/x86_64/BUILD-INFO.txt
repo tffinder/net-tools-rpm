@@ -1,38 +1,180 @@
 =========== el8 / x86_64 构建结果 ===========
-download net-snmp-utils OK
-download fping OK
+download net-snmp-utils OK fallback
+download fping OK fallback
 download mtr OK fallback
-download traceroute OK
-download tcpdump OK
-download iperf3 OK
-download hping3 OK
-download nmap OK
+download traceroute OK fallback
+download tcpdump OK fallback
+download iperf3 OK fallback
+download hping3 OK fallback
+download nmap OK fallback
 download nmap-ncat OK fallback
 download net-snmp-libs OK
 download libpcap OK
-download ncurses-libs OK fallback
+download ncurses-libs OK
 --- 产物 ---
--rw-r--r-- 1 root root   43560 Dec 22 04:51 /w/dist/fping-4.2-2.el8.x86_64.rpm
--rw-r--r-- 1 root root  562892 Dec 22 04:51 /w/dist/gdk-pixbuf2-2.40.0-10.ky10.x86_64.rpm
--rw-r--r-- 1 root root  107092 Dec 22 04:51 /w/dist/hping3-0.0.20051105-33.el8.x86_64.rpm
--rw-r--r-- 1 root root   20284 Dec 22 04:51 /w/dist/libkysec-3.3.6-33.se.30.ky10.x86_64.rpm
--rw-r--r-- 1 root root  120940 Dec 22 04:51 /w/dist/libpcap-1.9.1-9.ky10.x86_64.rpm
--rw-r--r-- 1 root root   51336 Dec 22 04:51 /w/dist/libpipeline-1.5.2-1.ky10.x86_64.rpm
--rw-r--r-- 1 root root  135004 Dec 22 04:51 /w/dist/libssh2-1.10.0-1.el8.x86_64.rpm
--rw-r--r-- 1 root root  290152 Dec 22 04:51 /w/dist/ncurses-libs-6.2-9.ky10.x86_64.rpm
--rw-r--r-- 1 root root  627876 Dec 22 04:51 /w/dist/net-snmp-libs-5.9-4.p07.ky10.x86_64.rpm
--rw-r--r-- 1 root root  247404 Dec 22 04:51 /w/dist/nmap-ncat-7.92-2.el8_10.x86_64.rpm
--rw-r--r-- 1 root root 1149900 Dec 22 04:51 /w/dist/tcl-8.6.10-4.ky10.x86_64.rpm
--rw-r--r-- 1 root root   43332 Dec 22 04:51 /w/dist/traceroute-2.1.2-2.ky10.x86_64.rpm
+-rw-r--r-- 1 root root    87308 Dec 22 07:23 /w/dist/acl-2.4.0-1.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    27388 Dec 22 07:23 /w/dist/almalinux-release-8.10-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root   126804 Dec 22 07:23 /w/dist/audit-libs-3.1.2-1.el8_10.1.x86_64.rpm
+-rw-r--r-- 1 root root   329676 Dec 22 07:23 /w/dist/brotli-1.0.6-5.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    48244 Dec 22 07:23 /w/dist/bzip2-libs-1.0.6-28.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root  1074208 Dec 22 07:23 /w/dist/ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarch.rpm
+-rw-r--r-- 1 root root  2092468 Dec 22 07:23 /w/dist/coreutils-common-8.30-21.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   270980 Dec 22 07:23 /w/dist/cpio-2.12-11.el8.x86_64.rpm
+-rw-r--r-- 1 root root    95284 Dec 22 07:23 /w/dist/cracklib-2.9.6-15.el8.x86_64.rpm
+-rw-r--r-- 1 root root  4144624 Dec 22 07:23 /w/dist/cracklib-dicts-2.9.6-15.el8.x86_64.rpm
+-rw-r--r-- 1 root root    64716 Dec 22 07:23 /w/dist/crypto-policies-20230731-1.git3177e06.el8.noarch.rpm
+-rw-r--r-- 1 root root    85104 Dec 22 07:23 /w/dist/crypto-policies-scripts-20230731-1.git3177e06.el8.noarch.rpm
+-rw-r--r-- 1 root root   499680 Dec 22 07:23 /w/dist/cryptsetup-libs-2.3.7-7.el8.x86_64.rpm
+-rw-r--r-- 1 root root   363908 Dec 22 07:23 /w/dist/curl-7.61.1-34.el8_10.21.x86_64.rpm
+-rw-r--r-- 1 root root   125248 Dec 22 07:23 /w/dist/cyrus-sasl-lib-2.1.27-6.el8_5.x86_64.rpm
+-rw-r--r-- 1 root root    42548 Dec 22 07:23 /w/dist/dbus-1.12.8-29.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    47384 Dec 22 07:23 /w/dist/dbus-common-1.12.8-29.el8_10.noarch.rpm
+-rw-r--r-- 1 root root   245940 Dec 22 07:23 /w/dist/dbus-daemon-1.12.8-29.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   188624 Dec 22 07:23 /w/dist/dbus-libs-1.12.8-29.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    87364 Dec 22 07:23 /w/dist/dbus-tools-1.12.8-29.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   387352 Dec 22 07:23 /w/dist/device-mapper-1.02.181-15.el8_10.3.x86_64.rpm
+-rw-r--r-- 1 root root   420444 Dec 22 07:23 /w/dist/device-mapper-libs-1.02.181-15.el8_10.3.x86_64.rpm
+-rw-r--r-- 1 root root   369656 Dec 22 07:23 /w/dist/diffutils-3.6-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root    77364 Dec 22 07:23 /w/dist/elfutils-debuginfod-client-0.190-2.el8.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root    52908 Dec 22 07:23 /w/dist/elfutils-default-yama-scope-0.190-2.el8.alma.1.noarch.rpm
+-rw-r--r-- 1 root root   237188 Dec 22 07:23 /w/dist/elfutils-libelf-0.190-2.el8.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root   311320 Dec 22 07:23 /w/dist/elfutils-libs-0.190-2.el8.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root   139368 Dec 22 07:23 /w/dist/expat-2.5.0-12.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    78340 Dec 22 07:23 /w/dist/file-5.33-27.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   556176 Dec 22 07:23 /w/dist/file-libs-5.33-27.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   538892 Dec 22 07:23 /w/dist/findutils-4.6.0-24.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    43560 Dec 22 07:23 /w/dist/fping-4.2-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root  1189532 Dec 22 07:23 /w/dist/gawk-4.2.1-5.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   131704 Dec 22 07:23 /w/dist/gdbm-1.18-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root    60700 Dec 22 07:23 /w/dist/gdbm-libs-1.18-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root  1116552 Dec 22 07:23 /w/dist/gettext-0.19.8.1-17.el8.x86_64.rpm
+-rw-r--r-- 1 root root   319136 Dec 22 07:23 /w/dist/gettext-libs-0.19.8.1-17.el8.x86_64.rpm
+-rw-r--r-- 1 root root  2616176 Dec 22 07:23 /w/dist/glib2-2.56.4-179.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root 26780492 Dec 22 07:23 /w/dist/glibc-all-langpacks-2.28-251.el8_10.55.1.x86_64.rpm
+-rw-r--r-- 1 root root  1627144 Dec 22 07:23 /w/dist/glibc-gconv-extra-2.28-251.el8_10.55.1.x86_64.rpm
+-rw-r--r-- 1 root root   324640 Dec 22 07:23 /w/dist/gmp-6.1.2-11.el8.x86_64.rpm
+-rw-r--r-- 1 root root  1045732 Dec 22 07:23 /w/dist/gnutls-3.6.16-8.el8_10.6.x86_64.rpm
+-rw-r--r-- 1 root root   280148 Dec 22 07:23 /w/dist/grep-3.1-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root    50884 Dec 22 07:23 /w/dist/grubby-8.40-51.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   170268 Dec 22 07:23 /w/dist/gzip-1.9-15.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    29788 Dec 22 07:23 /w/dist/hardlink-1.3-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root   107092 Dec 22 07:23 /w/dist/hping3-0.0.20051105-33.el8.x86_64.rpm
+-rw-r--r-- 1 root root   202168 Dec 22 07:23 /w/dist/info-6.5-7.el8.x86_64.rpm
+-rw-r--r-- 1 root root   104272 Dec 22 07:23 /w/dist/iperf3-3.5-13.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    40564 Dec 22 07:23 /w/dist/json-c-0.13.1-3.el8.x86_64.rpm
+-rw-r--r-- 1 root root   397500 Dec 22 07:23 /w/dist/kbd-2.0.4-11.el8_10.1.x86_64.rpm
+-rw-r--r-- 1 root root   491944 Dec 22 07:23 /w/dist/kbd-legacy-2.0.4-11.el8_10.1.noarch.rpm
+-rw-r--r-- 1 root root  1538652 Dec 22 07:23 /w/dist/kbd-misc-2.0.4-11.el8_10.1.noarch.rpm
+-rw-r--r-- 1 root root    33692 Dec 22 07:23 /w/dist/keyutils-libs-1.5.10-9.el8.x86_64.rpm
+-rw-r--r-- 1 root root    69096 Dec 22 07:23 /w/dist/kmod-libs-25-20.el8.x86_64.rpm
+-rw-r--r-- 1 root root   122064 Dec 22 07:23 /w/dist/kpartx-0.8.4-44.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   869408 Dec 22 07:23 /w/dist/krb5-libs-1.18.2-34.el8_10.1.x86_64.rpm
+-rw-r--r-- 1 root root    38376 Dec 22 07:23 /w/dist/libacl-2.4.0-1.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   367872 Dec 22 07:23 /w/dist/libarchive-3.3.3-7.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    26896 Dec 22 07:23 /w/dist/libattr-2.6.0-1.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   226552 Dec 22 07:23 /w/dist/libblkid-2.32.1-50.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    75452 Dec 22 07:23 /w/dist/libcap-2.48-6.el8_10.1.x86_64.rpm
+-rw-r--r-- 1 root root    33148 Dec 22 07:23 /w/dist/libcap-ng-0.7.11-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    49672 Dec 22 07:23 /w/dist/libcom_err-1.45.6-7.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   114788 Dec 22 07:23 /w/dist/libcroco-0.6.12-4.el8_2.1.x86_64.rpm
+-rw-r--r-- 1 root root   316048 Dec 22 07:23 /w/dist/libcurl-7.61.1-34.el8_10.21.x86_64.rpm
+-rw-r--r-- 1 root root   768308 Dec 22 07:23 /w/dist/libdb-5.3.28-42.el8_4.x86_64.rpm
+-rw-r--r-- 1 root root   152140 Dec 22 07:23 /w/dist/libdb-utils-5.3.28-42.el8_4.x86_64.rpm
+-rw-r--r-- 1 root root   260224 Dec 22 07:23 /w/dist/libfdisk-2.32.1-50.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    37472 Dec 22 07:23 /w/dist/libffi-3.1-24.el8.x86_64.rpm
+-rw-r--r-- 1 root root    83772 Dec 22 07:23 /w/dist/libgcc-8.5.0-31.el8_10.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root   472944 Dec 22 07:23 /w/dist/libgcrypt-1.8.5-8.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   213108 Dec 22 07:23 /w/dist/libgomp-8.5.0-31.el8_10.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root   247304 Dec 22 07:23 /w/dist/libgpg-error-1.31-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root   412248 Dec 22 07:23 /w/dist/libibverbs-48.0-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    95580 Dec 22 07:23 /w/dist/libidn2-2.2.0-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    53520 Dec 22 07:23 /w/dist/libkcapi-1.4.0-3.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    32552 Dec 22 07:23 /w/dist/libkcapi-hmaccalc-1.4.0-3.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   243412 Dec 22 07:23 /w/dist/libmount-2.32.1-50.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    79284 Dec 22 07:23 /w/dist/libnghttp2-1.33.0-6.el8_10.3.x86_64.rpm
+-rw-r--r-- 1 root root   344352 Dec 22 07:23 /w/dist/libnl3-3.7.0-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    58888 Dec 22 07:23 /w/dist/libnsl2-1.2.0-2.20180605git4a062cf.el8.x86_64.rpm
+-rw-r--r-- 1 root root   172036 Dec 22 07:23 /w/dist/libpcap-1.9.1-7.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   120940 Dec 22 07:23 /w/dist/libpcap-1.9.1-9.ky10.x86_64.rpm
+-rw-r--r-- 1 root root    62420 Dec 22 07:23 /w/dist/libpsl-0.20.2-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root   108620 Dec 22 07:23 /w/dist/libpwquality-1.4.4-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root    71824 Dec 22 07:23 /w/dist/libseccomp-2.5.2-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    30760 Dec 22 07:23 /w/dist/libsigsegv-2.11-5.el8.x86_64.rpm
+-rw-r--r-- 1 root root   184232 Dec 22 07:23 /w/dist/libsmartcols-2.32.1-50.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   225592 Dec 22 07:23 /w/dist/libssh-0.9.6-17.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    20916 Dec 22 07:23 /w/dist/libssh-config-0.9.6-17.el8_10.noarch.rpm
+-rw-r--r-- 1 root root   485420 Dec 22 07:23 /w/dist/libstdc++-8.5.0-31.el8_10.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root    77508 Dec 22 07:23 /w/dist/libtasn1-4.13-6.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   115664 Dec 22 07:23 /w/dist/libtirpc-1.1.4-12.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   432204 Dec 22 07:23 /w/dist/libunistring-0.9.9-3.el8.x86_64.rpm
+-rw-r--r-- 1 root root    32252 Dec 22 07:23 /w/dist/libutempter-1.1.6-14.el8.x86_64.rpm
+-rw-r--r-- 1 root root   100940 Dec 22 07:23 /w/dist/libuuid-2.32.1-50.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    23512 Dec 22 07:23 /w/dist/libverto-0.3.2-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root    73404 Dec 22 07:23 /w/dist/libxcrypt-4.1.1-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root   118884 Dec 22 07:23 /w/dist/libxkbcommon-0.9.1-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root   715424 Dec 22 07:23 /w/dist/libxml2-2.9.7-21.el8_10.11.x86_64.rpm
+-rw-r--r-- 1 root root   271908 Dec 22 07:23 /w/dist/libzstd-1.4.4-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root   101660 Dec 22 07:23 /w/dist/lksctp-tools-1.0.18-3.el8.x86_64.rpm
+-rw-r--r-- 1 root root   119568 Dec 22 07:23 /w/dist/lua-libs-5.3.4-12.el8.x86_64.rpm
+-rw-r--r-- 1 root root    66736 Dec 22 07:23 /w/dist/lz4-libs-1.8.3-5.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    51724 Dec 22 07:23 /w/dist/memstrack-0.2.5-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root   226484 Dec 22 07:23 /w/dist/mpfr-3.1.6-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    97912 Dec 22 07:23 /w/dist/mtr-0.92-3.el8.x86_64.rpm
+-rw-r--r-- 1 root root   395360 Dec 22 07:23 /w/dist/ncurses-6.1-10.20180224.el8.x86_64.rpm
+-rw-r--r-- 1 root root    82168 Dec 22 07:23 /w/dist/ncurses-base-6.1-10.20180224.el8.noarch.rpm
+-rw-r--r-- 1 root root   340600 Dec 22 07:23 /w/dist/ncurses-libs-6.1-10.20180224.el8.x86_64.rpm
+-rw-r--r-- 1 root root   290152 Dec 22 07:23 /w/dist/ncurses-libs-6.2-9.ky10.x86_64.rpm
+-rw-r--r-- 1 root root   846936 Dec 22 07:23 /w/dist/net-snmp-libs-5.8-33.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   627876 Dec 22 07:23 /w/dist/net-snmp-libs-5.9-4.p07.ky10.x86_64.rpm
+-rw-r--r-- 1 root root   244984 Dec 22 07:23 /w/dist/net-snmp-utils-5.8-33.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   307172 Dec 22 07:23 /w/dist/nettle-3.4.1-7.el8.x86_64.rpm
+-rw-r--r-- 1 root root  6220132 Dec 22 07:23 /w/dist/nmap-7.92-2.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   247404 Dec 22 07:23 /w/dist/nmap-ncat-7.92-2.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   360896 Dec 22 07:23 /w/dist/openldap-2.4.46-21.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   728108 Dec 22 07:23 /w/dist/openssl-1.1.1k-19.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root  1543584 Dec 22 07:23 /w/dist/openssl-libs-1.1.1k-19.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    66628 Dec 22 07:23 /w/dist/openssl-pkcs11-0.4.10-3.el8.x86_64.rpm
+-rw-r--r-- 1 root root    52036 Dec 22 07:23 /w/dist/os-prober-1.74-11.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   333720 Dec 22 07:23 /w/dist/p11-kit-0.23.22-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root   140088 Dec 22 07:23 /w/dist/p11-kit-trust-0.23.22-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root   767096 Dec 22 07:23 /w/dist/pam-1.3.1-40.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   214544 Dec 22 07:23 /w/dist/pcre-8.42-6.el8.x86_64.rpm
+-rw-r--r-- 1 root root   251916 Dec 22 07:23 /w/dist/pcre2-10.32-4.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root    81220 Dec 22 07:23 /w/dist/pigz-2.4-4.el8.x86_64.rpm
+-rw-r--r-- 1 root root    91236 Dec 22 07:23 /w/dist/platform-python-3.6.8-82.el8_10.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root  1631088 Dec 22 07:23 /w/dist/platform-python-pip-9.0.3-24.el8.noarch.rpm
+-rw-r--r-- 1 root root   645300 Dec 22 07:23 /w/dist/platform-python-setuptools-39.2.0-9.el8_10.noarch.rpm
+-rw-r--r-- 1 root root    61728 Dec 22 07:23 /w/dist/popt-1.18-1.el8.x86_64.rpm
+-rw-r--r-- 1 root root    57336 Dec 22 07:23 /w/dist/publicsuffix-list-dafsa-20180723-1.el8.noarch.rpm
+-rw-r--r-- 1 root root  8231000 Dec 22 07:23 /w/dist/python3-libs-3.6.8-82.el8_10.alma.1.x86_64.rpm
+-rw-r--r-- 1 root root   884404 Dec 22 07:23 /w/dist/python3-pip-wheel-9.0.3-24.el8.noarch.rpm
+-rw-r--r-- 1 root root   292828 Dec 22 07:23 /w/dist/python3-setuptools-wheel-39.2.0-9.el8_10.noarch.rpm
+-rw-r--r-- 1 root root   203804 Dec 22 07:23 /w/dist/readline-7.0-10.el8.x86_64.rpm
+-rw-r--r-- 1 root root   304776 Dec 22 07:23 /w/dist/sed-4.5-5.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   335712 Dec 22 07:23 /w/dist/shared-mime-info-1.9-4.el8.x86_64.rpm
+-rw-r--r-- 1 root root   595536 Dec 22 07:23 /w/dist/sqlite-libs-3.26.0-29.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root  1201788 Dec 22 07:23 /w/dist/systemd-libs-239-82.el8_10.21.x86_64.rpm
+-rw-r--r-- 1 root root   531104 Dec 22 07:23 /w/dist/systemd-pam-239-82.el8_10.21.x86_64.rpm
+-rw-r--r-- 1 root root  1668100 Dec 22 07:23 /w/dist/systemd-udev-239-82.el8_10.21.x86_64.rpm
+-rw-r--r-- 1 root root  1163368 Dec 22 07:23 /w/dist/tcl-8.6.8-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root   462792 Dec 22 07:23 /w/dist/tcpdump-4.9.3-5.el8.x86_64.rpm
+-rw-r--r-- 1 root root    68164 Dec 22 07:23 /w/dist/traceroute-2.1.0-9.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   155132 Dec 22 07:23 /w/dist/trousers-0.3.15-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root   170564 Dec 22 07:23 /w/dist/trousers-lib-0.3.15-2.el8.x86_64.rpm
+-rw-r--r-- 1 root root    50080 Dec 22 07:23 /w/dist/which-2.21-21.el8_10.x86_64.rpm
+-rw-r--r-- 1 root root   800812 Dec 22 07:23 /w/dist/xkeyboard-config-2.28-1.el8.noarch.rpm
+-rw-r--r-- 1 root root   155768 Dec 22 07:23 /w/dist/xz-5.2.4-4.el8_6.x86_64.rpm
+-rw-r--r-- 1 root root    95020 Dec 22 07:23 /w/dist/xz-libs-5.2.4-4.el8_6.x86_64.rpm
+-rw-r--r-- 1 root root   104728 Dec 22 07:23 /w/dist/zlib-1.2.11-25.el8.x86_64.rpm
 --- 冒烟测试摘要 ---
   ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
-  MISS mtr --version                未安装
-  ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
-  MISS tcpdump --version            未安装
-  MISS iperf3 --version             未安装
-  MISS nmap --version               未安装
+  ok   mtr --version                mtr 0.92 
+  ok   traceroute --version         Modern traceroute for Linux, version 2.1.0 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
+  ok   tcpdump --version            tcpdump version 4.9.3 libpcap version 1.9.1 (with TPACKET_V3) 
+  ok   iperf3 --version             iperf 3.5 (cJSON 1.5.2) Linux 3746fb134958 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 
+  ok   nmap --version               Nmap version 7.92 ( https://nmap.org ) Platform: x86_64-redhat-linux-gnu 
   ok   ncat --version               Ncat: Version 7.92 ( https://nmap.org/ncat ) 
-  MISS nping --version              未安装
-  MISS snmpwalk -V                  未安装
-  MISS snmpget -V                   未安装
+  ok   nping --version               Nping version 0.7.92 ( https://nmap.org/nping ) 
+  ok   snmpwalk -V                  NET-SNMP version: 5.8 
+  ok   snmpget -V                   NET-SNMP version: 5.8 
   ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 

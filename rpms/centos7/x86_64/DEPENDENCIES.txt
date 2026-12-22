@@ -21,22 +21,6 @@
     libpthread.so.0(GLIBC_2.2.5)(64bit)
     libtcl8.5.so()(64bit)
     rtld(GNU_HASH)
-### iperf3-3.1.7-3.el7_9.i686.rpm
-    libc.so.6
-    libc.so.6(GLIBC_2.0)
-    libc.so.6(GLIBC_2.1)
-    libc.so.6(GLIBC_2.1.3)
-    libc.so.6(GLIBC_2.11)
-    libc.so.6(GLIBC_2.15)
-    libc.so.6(GLIBC_2.3)
-    libc.so.6(GLIBC_2.3.4)
-    libc.so.6(GLIBC_2.4)
-    libc.so.6(GLIBC_2.7)
-    libiperf.so.0
-    libm.so.6
-    libm.so.6(GLIBC_2.0)
-    libm.so.6(GLIBC_2.1)
-    rtld(GNU_HASH)
 ### iperf3-3.1.7-3.el7_9.x86_64.rpm
     libc.so.6()(64bit)
     libc.so.6(GLIBC_2.11)(64bit)
@@ -50,19 +34,6 @@
     libiperf.so.0()(64bit)
     libm.so.6()(64bit)
     libm.so.6(GLIBC_2.2.5)(64bit)
-    rtld(GNU_HASH)
-### libpcap-1.5.3-13.el7_9.i686.rpm
-    /sbin/ldconfig
-    libc.so.6
-    libc.so.6(GLIBC_2.0)
-    libc.so.6(GLIBC_2.1)
-    libc.so.6(GLIBC_2.1.3)
-    libc.so.6(GLIBC_2.11)
-    libc.so.6(GLIBC_2.2)
-    libc.so.6(GLIBC_2.3)
-    libc.so.6(GLIBC_2.3.4)
-    libc.so.6(GLIBC_2.4)
-    libc.so.6(GLIBC_2.7)
     rtld(GNU_HASH)
 ### libpcap-1.5.3-13.el7_9.x86_64.rpm
     /sbin/ldconfig
@@ -89,37 +60,6 @@
     libresolv.so.2()(64bit)
     libresolv.so.2(GLIBC_2.2.5)(64bit)
     libtinfo.so.5()(64bit)
-    rtld(GNU_HASH)
-### ncurses-libs-5.9-14.20130511.el7_4.i686.rpm
-    /sbin/ldconfig
-    libc.so.6
-    libc.so.6(GLIBC_2.0)
-    libc.so.6(GLIBC_2.1)
-    libc.so.6(GLIBC_2.1.3)
-    libc.so.6(GLIBC_2.15)
-    libc.so.6(GLIBC_2.2)
-    libc.so.6(GLIBC_2.3)
-    libc.so.6(GLIBC_2.3.4)
-    libc.so.6(GLIBC_2.4)
-    libdl.so.2
-    libdl.so.2(GLIBC_2.0)
-    libdl.so.2(GLIBC_2.1)
-    libform.so.5
-    libformw.so.5
-    libgcc_s.so.1
-    libgcc_s.so.1(GCC_3.0)
-    libm.so.6
-    libmenu.so.5
-    libmenuw.so.5
-    libncurses.so.5
-    libncursesw.so.5
-    libpanel.so.5
-    libpanelw.so.5
-    libstdc++.so.6
-    libstdc++.so.6(CXXABI_1.3)
-    libstdc++.so.6(GLIBCXX_3.4)
-    libtinfo.so.5
-    ncurses-base = 5.9-14.20130511.el7_4
     rtld(GNU_HASH)
 ### ncurses-libs-5.9-14.20130511.el7_4.x86_64.rpm
     /sbin/ldconfig
@@ -148,25 +88,6 @@
     libstdc++.so.6(GLIBCXX_3.4)(64bit)
     libtinfo.so.5()(64bit)
     ncurses-base = 5.9-14.20130511.el7_4
-    rtld(GNU_HASH)
-### net-snmp-libs-5.7.2-49.el7_9.4.i686.rpm
-    /sbin/ldconfig
-    libc.so.6
-    libc.so.6(GLIBC_2.0)
-    libc.so.6(GLIBC_2.1)
-    libc.so.6(GLIBC_2.1.3)
-    libc.so.6(GLIBC_2.15)
-    libc.so.6(GLIBC_2.17)
-    libc.so.6(GLIBC_2.2)
-    libc.so.6(GLIBC_2.3)
-    libc.so.6(GLIBC_2.3.4)
-    libc.so.6(GLIBC_2.4)
-    libc.so.6(GLIBC_2.7)
-    libc.so.6(GLIBC_2.8)
-    libcrypto.so.10
-    libcrypto.so.10(libcrypto.so.10)
-    libssl.so.10
-    libssl.so.10(libssl.so.10)
     rtld(GNU_HASH)
 ### net-snmp-libs-5.7.2-49.el7_9.4.x86_64.rpm
     /sbin/ldconfig
@@ -253,6 +174,55 @@
     libpcap.so.1()(64bit)
     libssl.so.10()(64bit)
     libssl.so.10(libssl.so.10)(64bit)
+    rtld(GNU_HASH)
+### nspr-4.35.0-1.el7_9.x86_64.rpm
+    /sbin/ldconfig
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.15)(64bit)
+    libc.so.6(GLIBC_2.17)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libdl.so.2()(64bit)
+    libdl.so.2(GLIBC_2.2.5)(64bit)
+    libnspr4.so()(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    libpthread.so.0(GLIBC_2.3.2)(64bit)
+    librt.so.1()(64bit)
+    librt.so.1(GLIBC_2.2.5)(64bit)
+    rtld(GNU_HASH)
+### nss-softokn-freebl-3.90.0-6.el7_9.x86_64.rpm
+    /bin/bash
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.17)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libdl.so.2()(64bit)
+    libdl.so.2(GLIBC_2.2.5)(64bit)
+    nspr >= 4.35.0
+    nss-util >= 3.90.0-1
+    rtld(GNU_HASH)
+### nss-util-3.90.0-1.el7_9.x86_64.rpm
+    /sbin/ldconfig
+    libc.so.6()(64bit)
+    libc.so.6(GLIBC_2.14)(64bit)
+    libc.so.6(GLIBC_2.2.5)(64bit)
+    libc.so.6(GLIBC_2.3)(64bit)
+    libc.so.6(GLIBC_2.3.4)(64bit)
+    libc.so.6(GLIBC_2.4)(64bit)
+    libdl.so.2()(64bit)
+    libnspr4.so()(64bit)
+    libplc4.so()(64bit)
+    libplds4.so()(64bit)
+    libpthread.so.0()(64bit)
+    libpthread.so.0(GLIBC_2.2.5)(64bit)
+    nspr >= 4.35.0-1
     rtld(GNU_HASH)
 ### tcl-8.5.13-8.el7.x86_64.rpm
     /sbin/ldconfig

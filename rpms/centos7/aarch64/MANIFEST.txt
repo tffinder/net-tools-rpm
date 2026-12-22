@@ -1,15 +1,15 @@
-download net-snmp-utils  来自平台 yum 源
-download fping  来自平台 yum 源
-download mtr  来自平台 yum 源
-download traceroute  来自平台 yum 源
-download tcpdump  来自平台 yum 源
-download iperf3  来自平台 yum 源
-download hping3  来自平台 yum 源
-download nmap  来自平台 yum 源
-download nmap-ncat  来自平台 yum 源
-download net-snmp-libs  来自平台 yum 源
-download libpcap  来自平台 yum 源
-download ncurses-libs  来自平台 yum 源
+download net-snmp-utils  来自已启用的目标公开源/EPEL 仓库集合
+download fping  来自已启用的目标公开源/EPEL 仓库集合
+download mtr  来自已启用的目标公开源/EPEL 仓库集合
+download traceroute  来自已启用的目标公开源/EPEL 仓库集合
+download tcpdump  来自已启用的目标公开源/EPEL 仓库集合
+download iperf3  来自已启用的目标公开源/EPEL 仓库集合
+download hping3  来自已启用的目标公开源/EPEL 仓库集合
+download nmap  来自已启用的目标公开源/EPEL 仓库集合
+download nmap-ncat  来自已启用的目标公开源/EPEL 仓库集合
+download net-snmp-libs  来自已启用的目标公开源/EPEL 仓库集合
+download libpcap  来自已启用的目标公开源/EPEL 仓库集合
+download ncurses-libs  来自已启用的目标公开源/EPEL 仓库集合
 rpm      fping-3.10-4.el7.aarch64.rpm  fping 3.10-4.el7 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      hping3-0.0.20051105-24.el7.aarch64.rpm  hping3 0.0.20051105-24.el7 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      iperf3-3.1.7-3.el7_9.aarch64.rpm  iperf3 3.1.7-3.el7_9 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)

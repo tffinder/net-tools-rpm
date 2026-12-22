@@ -1,15 +1,15 @@
-download net-snmp-utils  来自平台 yum 源
-download fping  来自平台 yum 源
-download mtr  来自平台 yum 源
-download traceroute  来自平台 yum 源
-download tcpdump  来自平台 yum 源
-download iperf3  来自平台 yum 源
-download hping3  来自平台 yum 源
-download nmap  来自平台 yum 源
+download net-snmp-utils  来自公开 EL8 兼容兜底源（原生源缺包）
+download fping  来自已启用的目标公开源/EPEL 仓库集合
+download mtr  来自已启用的目标公开源/EPEL 仓库集合
+download traceroute  来自已启用的目标公开源/EPEL 仓库集合
+download tcpdump  来自已启用的目标公开源/EPEL 仓库集合
+download iperf3  来自已启用的目标公开源/EPEL 仓库集合
+download hping3  来自已启用的目标公开源/EPEL 仓库集合
+download nmap  来自已启用的目标公开源/EPEL 仓库集合
 download nmap-ncat  来自公开 EL8 兼容兜底源（原生源缺包）
-download net-snmp-libs  来自平台 yum 源
-download libpcap  来自平台 yum 源
-download ncurses-libs  来自平台 yum 源
+download net-snmp-libs  来自已启用的目标公开源/EPEL 仓库集合
+download libpcap  来自已启用的目标公开源/EPEL 仓库集合
+download ncurses-libs  来自已启用的目标公开源/EPEL 仓库集合
 rpm      NetworkManager-libnm-1.26.2-19.ctl2.x86_64.rpm  NetworkManager-libnm 1.26.2-19.ctl2 x86_64 | 依赖: ld-linux-x86-64.so.2()(64bit)
 rpm      abattis-cantarell-fonts-0.201-2.ctl2.noarch.rpm  abattis-cantarell-fonts 0.201-2.ctl2 noarch | 依赖: config(abattis-cantarell-fonts)
 rpm      adwaita-icon-theme-3.37.2-2.ctl2.noarch.rpm  adwaita-icon-theme 3.37.2-2.ctl2 noarch | 依赖: /bin/sh
@@ -21,8 +21,15 @@ rpm      cairo-1.16.0-4.ctl2.x86_64.rpm  cairo 1.16.0-4.ctl2 x86_64 | 依赖: li
 rpm      colord-libs-1.4.4-4.ctl2.x86_64.rpm  colord-libs 1.4.4-4.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      ctyunos-rpm-config-30-13.ctl2.x86_64.rpm  ctyunos-rpm-config 30-13.ctl2 x86_64 | 依赖: /bin/sh
 rpm      cups-libs-2.2.13-25.ctl2.x86_64.rpm  cups-libs 2.2.13-25.ctl2 x86_64 | 依赖: /sbin/ldconfig
+rpm      dbus-1.12.16-22.ctl2.x86_64.rpm  dbus 1.12.16-22.ctl2 x86_64 | 依赖: dbus-daemon
+rpm      dbus-common-1.12.16-22.ctl2.noarch.rpm  dbus-common 1.12.16-22.ctl2 noarch | 依赖: config(dbus-common)
+rpm      dbus-daemon-1.12.16-22.ctl2.x86_64.rpm  dbus-daemon 1.12.16-22.ctl2 x86_64 | 依赖: /bin/sh
+rpm      dbus-libs-1.12.16-22.ctl2.x86_64.rpm  dbus-libs 1.12.16-22.ctl2 x86_64 | 依赖: /sbin/ldconfig
+rpm      dbus-tools-1.12.16-22.ctl2.x86_64.rpm  dbus-tools 1.12.16-22.ctl2 x86_64 | 依赖: dbus-libs
 rpm      dconf-0.34.0-3.ctl2.x86_64.rpm  dconf 0.34.0-3.ctl2 x86_64 | 依赖: /bin/sh
 rpm      efi-srpm-macros-4-2.ctl2.noarch.rpm  efi-srpm-macros 4-2.ctl2 noarch | 依赖: rpm
+rpm      file-5.39-10.ctl2.x86_64.rpm  file 5.39-10.ctl2 x86_64 | 依赖: config(file)
+rpm      file-libs-5.39-10.ctl2.x86_64.rpm  file-libs 5.39-10.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      fontconfig-2.13.92-1.ctl2.x86_64.rpm  fontconfig 2.13.92-1.ctl2 x86_64 | 依赖: /bin/sh
 rpm      fonts-filesystem-2.0.2-4.ctl2.noarch.rpm  fonts-filesystem 2.0.2-4.ctl2 noarch | 依赖: rpmlib(CompressedFileNames)
 rpm      fping-4.2-1.ctl2.x86_64.rpm  fping 4.2-1.ctl2 x86_64 | 依赖: /bin/sh
@@ -43,6 +50,7 @@ rpm      iperf3-help-3.18-2.ctl2.noarch.rpm  iperf3-help 3.18-2.ctl2 noarch | �
 rpm      jbigkit-libs-2.1-17.ctl2.x86_64.rpm  jbigkit-libs 2.1-17.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      json-glib-1.4.4-2.ctl2.x86_64.rpm  json-glib 1.4.4-2.ctl2 x86_64 | 依赖: glib2
 rpm      lcms2-2.11-1.ctl2.x86_64.rpm  lcms2 2.11-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      less-590-6.ctl2.x86_64.rpm  less 590-6.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libICE-1.0.10-2.ctl2.x86_64.rpm  libICE 1.0.10-2.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      libSM-1.2.3-2.ctl2.x86_64.rpm  libSM 1.2.3-2.ctl2 x86_64 | 依赖: libICE.so.6()(64bit)
 rpm      libX11-1.6.9-9.ctl2.x86_64.rpm  libX11 1.6.9-9.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
@@ -79,18 +87,109 @@ rpm      libusbx-1.0.23-1.ctl2.x86_64.rpm  libusbx 1.0.23-1.ctl2 x86_64 | 依赖
 rpm      libxcb-1.14-1.ctl2.x86_64.rpm  libxcb 1.14-1.ctl2 x86_64 | 依赖: libXau.so.6()(64bit)
 rpm      libxkbcommon-0.8.4-3.ctl2.x86_64.rpm  libxkbcommon 0.8.4-3.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      lksctp-tools-1.0.18-1.ctl2.x86_64.rpm  lksctp-tools 1.0.18-1.ctl2 x86_64 | 依赖: /bin/sh
-rpm      lm_sensors-3.6.0-4.ctl2.x86_64.rpm  lm_sensors 3.6.0-4.ctl2 x86_64 | 依赖: /bin/bash
-rpm      lm_sensors-help-3.6.0-4.ctl2.x86_64.rpm  lm_sensors-help 3.6.0-4.ctl2 x86_64 | 依赖: rpmlib(CompressedFileNames)
-rpm      mariadb-connector-c-3.0.6-8.ctl2.x86_64.rpm  mariadb-connector-c 3.0.6-8.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      man-db-2.8.7-6.ctl2.x86_64.rpm  man-db 2.8.7-6.ctl2 x86_64 | 依赖: /bin/bash
 rpm      mtr-0.93-1.ctl2.x86_64.rpm  mtr 0.93-1.ctl2 x86_64 | 依赖: /bin/sh
 rpm      ncurses-libs-6.2-8.ctl2.x86_64.rpm  ncurses-libs 6.2-8.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
-rpm      net-snmp-5.9-10.ctl2.x86_64.rpm  net-snmp 5.9-10.ctl2 x86_64 | 依赖: /bin/sh
-rpm      net-snmp-help-5.9-10.ctl2.noarch.rpm  net-snmp-help 5.9-10.ctl2 noarch | 依赖: info
+rpm      net-snmp-libs-5.8-33.el8_10.x86_64.rpm  net-snmp-libs 5.8-33.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      net-snmp-libs-5.9-10.ctl2.x86_64.rpm  net-snmp-libs 5.9-10.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      net-snmp-utils-5.8-33.el8_10.x86_64.rpm  net-snmp-utils 5.8-33.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      nmap-7.80-6.ctl2.x86_64.rpm  nmap 7.80-6.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      nmap-ncat-7.92-2.el8_10.x86_64.rpm  nmap-ncat 7.92-2.el8_10 x86_64 | 依赖: /bin/sh
 rpm      pango-1.44.7-1.ctl2.x86_64.rpm  pango 1.44.7-1.ctl2 x86_64 | 依赖: cairo
+rpm      perl-5.28.3-17.ctl2.x86_64.rpm  perl 5.28.3-17.ctl2 x86_64 | 依赖: /usr/bin/perl
+rpm      perl-Algorithm-Diff-1.1903-14.ctl2.noarch.rpm  perl-Algorithm-Diff 1.1903-14.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Archive-Tar-2.38-1.ctl2.noarch.rpm  perl-Archive-Tar 2.38-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-B-Debug-1.26-4.ctl2.noarch.rpm  perl-B-Debug 1.26-4.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-CPAN-Meta-2.150010-419.ctl2.noarch.rpm  perl-CPAN-Meta 2.150010-419.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-CPAN-Meta-Requirements-2.140-419.ctl2.noarch.rpm  perl-CPAN-Meta-Requirements 2.140-419.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-CPAN-Meta-YAML-0.018-420.ctl2.noarch.rpm  perl-CPAN-Meta-YAML 0.018-420.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Carp-1.50-418.ctl2.noarch.rpm  perl-Carp 1.50-418.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Compress-Raw-Bzip2-2.095-1.ctl2.x86_64.rpm  perl-Compress-Raw-Bzip2 2.095-1.ctl2 x86_64 | 依赖: libbz2.so.1()(64bit)
+rpm      perl-Compress-Raw-Zlib-2.095-1.ctl2.x86_64.rpm  perl-Compress-Raw-Zlib 2.095-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-Config-Perl-V-0.31-1.ctl2.noarch.rpm  perl-Config-Perl-V 0.31-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Data-Dumper-2.173-1.ctl2.x86_64.rpm  perl-Data-Dumper 2.173-1.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Devel-PPPort-3.58-1.ctl2.x86_64.rpm  perl-Devel-PPPort 3.58-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-Digest-1.17-419.ctl2.noarch.rpm  perl-Digest 1.17-419.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Digest-MD5-2.55-419.ctl2.x86_64.rpm  perl-Digest-MD5 2.55-419.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-Digest-SHA-6.02-7.ctl2.x86_64.rpm  perl-Digest-SHA 6.02-7.ctl2 x86_64 | 依赖: /usr/bin/perl
+rpm      perl-Encode-3.06-3.ctl2.x86_64.rpm  perl-Encode 3.06-3.ctl2 x86_64 | 依赖: /usr/bin/perl
+rpm      perl-Encode-Locale-1.05-12.ctl2.noarch.rpm  perl-Encode-Locale 1.05-12.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Encode-devel-3.06-3.ctl2.x86_64.rpm  perl-Encode-devel 3.06-3.ctl2 x86_64 | 依赖: /usr/bin/perl
+rpm      perl-Env-1.04-397.ctl2.noarch.rpm  perl-Env 1.04-397.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Exporter-5.74-1.ctl2.noarch.rpm  perl-Exporter 5.74-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-ExtUtils-Command-7.46-1.ctl2.noarch.rpm  perl-ExtUtils-Command 7.46-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-ExtUtils-Install-2.16-1.ctl2.noarch.rpm  perl-ExtUtils-Install 2.16-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-ExtUtils-MakeMaker-7.46-1.ctl2.noarch.rpm  perl-ExtUtils-MakeMaker 7.46-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-ExtUtils-Manifest-1.72-1.ctl2.noarch.rpm  perl-ExtUtils-Manifest 1.72-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-ExtUtils-ParseXS-3.35-1.ctl2.noarch.rpm  perl-ExtUtils-ParseXS 3.35-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-File-Fetch-0.56-4.ctl2.noarch.rpm  perl-File-Fetch 0.56-4.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-File-HomeDir-1.004-4.ctl2.noarch.rpm  perl-File-HomeDir 1.004-4.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-File-Path-2.17-1.ctl2.noarch.rpm  perl-File-Path 2.17-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-File-Temp-0.230.900-1.ctl2.noarch.rpm  perl-File-Temp 0.230.900-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-File-Which-1.23-1.ctl2.noarch.rpm  perl-File-Which 1.23-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Filter-1.60-1.ctl2.x86_64.rpm  perl-Filter 1.60-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-Filter-Simple-0.94-1.ctl2.noarch.rpm  perl-Filter-Simple 0.94-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Getopt-Long-2.51-1.ctl2.noarch.rpm  perl-Getopt-Long 2.51-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-HTTP-Tiny-0.076-5.ctl2.noarch.rpm  perl-HTTP-Tiny 0.076-5.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-IO-Compress-2.095-1.ctl2.noarch.rpm  perl-IO-Compress 2.095-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-IO-Socket-IP-0.39-420.ctl2.noarch.rpm  perl-IO-Socket-IP 0.39-420.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-IPC-Cmd-1.04-4.ctl2.noarch.rpm  perl-IPC-Cmd 1.04-4.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-IPC-SysV-2.08-1.ctl2.x86_64.rpm  perl-IPC-SysV 2.08-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-IPC-System-Simple-1.30-1.ctl2.noarch.rpm  perl-IPC-System-Simple 1.30-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-JSON-PP-4.05-1.ctl2.noarch.rpm  perl-JSON-PP 4.05-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Locale-Codes-3.60-1.ctl2.noarch.rpm  perl-Locale-Codes 3.60-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Locale-Maketext-1.29-1.ctl2.noarch.rpm  perl-Locale-Maketext 1.29-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-MIME-Base64-3.15-419.ctl2.x86_64.rpm  perl-MIME-Base64 3.15-419.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Math-BigInt-1.9998.18-1.ctl2.noarch.rpm  perl-Math-BigInt 1.9998.18-1.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Math-BigInt-FastCalc-0.5009-2.ctl2.x86_64.rpm  perl-Math-BigInt-FastCalc 0.5009-2.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Math-BigRat-0.2614-2.ctl2.noarch.rpm  perl-Math-BigRat 0.2614-2.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-Module-CoreList-5.20200717-1.ctl2.noarch.rpm  perl-Module-CoreList 5.20200717-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Module-Load-0.34-1.ctl2.noarch.rpm  perl-Module-Load 0.34-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Module-Load-Conditional-0.72-1.ctl2.noarch.rpm  perl-Module-Load-Conditional 0.72-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Module-Metadata-1.000037-1.ctl2.noarch.rpm  perl-Module-Metadata 1.000037-1.ctl2 noarch | 依赖: perl
+rpm      perl-Mozilla-CA-20200520-1.ctl2.noarch.rpm  perl-Mozilla-CA 20200520-1.ctl2 noarch | 依赖: ca-certificates
+rpm      perl-Params-Check-0.38-418.ctl2.noarch.rpm  perl-Params-Check 0.38-418.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-PathTools-3.75-5.ctl2.x86_64.rpm  perl-PathTools 3.75-5.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-Perl-OSType-1.010-421.ctl2.noarch.rpm  perl-Perl-OSType 1.010-421.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-PerlIO-via-QuotedPrint-0.08-397.ctl2.noarch.rpm  perl-PerlIO-via-QuotedPrint 0.08-397.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Pod-Checker-1.73-398.ctl2.noarch.rpm  perl-Pod-Checker 1.73-398.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Pod-Escapes-1.07-419.ctl2.noarch.rpm  perl-Pod-Escapes 1.07-419.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Pod-Parser-1.63-397.ctl2.noarch.rpm  perl-Pod-Parser 1.63-397.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Pod-Perldoc-3.28-3.ctl2.noarch.rpm  perl-Pod-Perldoc 3.28-3.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Pod-Simple-3.40-1.ctl2.noarch.rpm  perl-Pod-Simple 3.40-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Pod-Usage-1.70-1.ctl2.noarch.rpm  perl-Pod-Usage 1.70-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Scalar-List-Utils-1.55-1.ctl2.x86_64.rpm  perl-Scalar-List-Utils 1.55-1.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Socket-2.030-1.ctl2.x86_64.rpm  perl-Socket 2.030-1.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Storable-3.15-2.ctl2.x86_64.rpm  perl-Storable 3.15-2.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Sys-Syslog-0.36-1.ctl2.x86_64.rpm  perl-Sys-Syslog 0.36-1.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Term-ANSIColor-5.01-1.ctl2.noarch.rpm  perl-Term-ANSIColor 5.01-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Term-Cap-1.17-510.ctl2.noarch.rpm  perl-Term-Cap 1.17-510.ctl2 noarch | 依赖: ncurses
+rpm      perl-Test-Harness-3.42-1.ctl2.noarch.rpm  perl-Test-Harness 3.42-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-Test-Simple-1.302156-1.ctl2.noarch.rpm  perl-Test-Simple 1.302156-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Text-Balanced-2.03-420.ctl2.noarch.rpm  perl-Text-Balanced 2.03-420.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Text-Diff-1.45-7.ctl2.noarch.rpm  perl-Text-Diff 1.45-7.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Text-ParseWords-3.30-419.ctl2.noarch.rpm  perl-Text-ParseWords 3.30-419.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Text-Tabs+Wrap-2013.0523-419.ctl2.noarch.rpm  perl-Text-Tabs+Wrap 2013.0523-419.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Thread-Queue-3.13-3.ctl2.noarch.rpm  perl-Thread-Queue 3.13-3.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Time-HiRes-1.9764-1.ctl2.x86_64.rpm  perl-Time-HiRes 1.9764-1.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Time-Local-1.300-1.ctl2.noarch.rpm  perl-Time-Local 1.300-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-Unicode-Collate-1.27-2.ctl2.x86_64.rpm  perl-Unicode-Collate 1.27-2.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-Unicode-Normalize-1.26-419.ctl2.x86_64.rpm  perl-Unicode-Normalize 1.26-419.ctl2 x86_64 | 依赖: /bin/sh
+rpm      perl-autodie-2.32-1.ctl2.noarch.rpm  perl-autodie 2.32-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-bignum-0.51-1.ctl2.noarch.rpm  perl-bignum 0.51-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-constant-1.33-421.ctl2.noarch.rpm  perl-constant 1.33-421.ctl2 noarch | 依赖: /bin/sh
+rpm      perl-devel-5.28.3-17.ctl2.x86_64.rpm  perl-devel 5.28.3-17.ctl2 x86_64 | 依赖: /usr/bin/perl
+rpm      perl-experimental-0.022-1.ctl2.noarch.rpm  perl-experimental 0.022-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-libnet-3.11-420.ctl2.noarch.rpm  perl-libnet 3.11-420.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-libs-5.28.3-17.ctl2.x86_64.rpm  perl-libs 5.28.3-17.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-parent-0.238-1.ctl2.noarch.rpm  perl-parent 0.238-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-perlfaq-5.20200523-1.ctl2.noarch.rpm  perl-perlfaq 5.20200523-1.ctl2 noarch | 依赖: perl(:MODULE_COMPAT_5.28.3)
+rpm      perl-podlators-4.14-1.ctl2.noarch.rpm  perl-podlators 4.14-1.ctl2 noarch | 依赖: /usr/bin/perl
+rpm      perl-threads-2.21-1.ctl2.x86_64.rpm  perl-threads 2.21-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-threads-shared-1.59-3.ctl2.x86_64.rpm  perl-threads-shared 1.59-3.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      perl-version-0.99.27-1.ctl2.x86_64.rpm  perl-version 0.99.27-1.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      pixman-0.40.0-2.ctl2.x86_64.rpm  pixman 0.40.0-2.ctl2 x86_64 | 依赖: ld-linux-x86-64.so.2()(64bit)
+rpm      python3-pyparsing-2.4.7-2.ctl2.noarch.rpm  python3-pyparsing 2.4.7-2.ctl2 noarch | 依赖: python(abi)
 rpm      qt5-srpm-macros-5.14.2-1.ctl2.noarch.rpm  qt5-srpm-macros 5.14.2-1.ctl2 noarch | 依赖: rpmlib(CompressedFileNames)
 rpm      rest-0.8.1-7.ctl2.x86_64.rpm  rest 0.8.1-7.ctl2 x86_64 | 依赖: libc.so.6()(64bit)
 rpm      shared-mime-info-1.10-4.ctl2.x86_64.rpm  shared-mime-info 1.10-4.ctl2 x86_64 | 依赖: /bin/sh

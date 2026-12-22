@@ -1,29 +1,173 @@
 download net-snmp-utils  来自公开 EL8 兼容兜底源（原生源缺包）
-download fping  来自平台 yum 源
+download fping  来自已启用的目标公开源/EPEL 仓库集合
 download mtr  来自公开 EL8 兼容兜底源（原生源缺包）
-download traceroute  来自平台 yum 源
-download tcpdump  来自平台 yum 源
+download traceroute  来自已启用的目标公开源/EPEL 仓库集合
+download tcpdump  来自公开 EL8 兼容兜底源（原生源缺包）
 download iperf3  来自公开 EL8 兼容兜底源（原生源缺包）
-download hping3  来自平台 yum 源
+download hping3  来自已启用的目标公开源/EPEL 仓库集合
 download nmap  来自公开 EL8 兼容兜底源（原生源缺包）
-download nmap-ncat  来自平台 yum 源
-download net-snmp-libs  来自平台 yum 源
-download libpcap  来自平台 yum 源
-download ncurses-libs  来自平台 yum 源
+download nmap-ncat  来自公开 EL8 兼容兜底源（原生源缺包）
+download net-snmp-libs  来自已启用的目标公开源/EPEL 仓库集合
+download libpcap  来自已启用的目标公开源/EPEL 仓库集合
+download ncurses-libs  来自已启用的目标公开源/EPEL 仓库集合
+rpm      acl-2.4.0-1.el8_10.aarch64.rpm  acl 2.4.0-1.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      almalinux-release-8.10-1.el8.aarch64.rpm  almalinux-release 8.10-1.el8 aarch64 | 依赖: config(almalinux-release)
+rpm      audit-libs-3.1.2-1.el8_10.1.aarch64.rpm  audit-libs 3.1.2-1.el8_10.1 aarch64 | 依赖: config(audit-libs)
+rpm      brotli-1.0.6-5.el8_10.aarch64.rpm  brotli 1.0.6-5.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      bzip2-libs-1.0.6-28.el8_10.aarch64.rpm  bzip2-libs 1.0.6-28.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      ca-certificates-2026.2.92_v9.0.319-81.3.el8_10.noarch.rpm  ca-certificates 2026.2.92_v9.0.319-81.3.el8_10 noarch | 依赖: /bin/sh
+rpm      coreutils-common-8.30-21.el8_10.aarch64.rpm  coreutils-common 8.30-21.el8_10 aarch64 | 依赖: /bin/sh
+rpm      cpio-2.12-11.el8.aarch64.rpm  cpio 2.12-11.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      cracklib-2.9.6-15.el8.aarch64.rpm  cracklib 2.9.6-15.el8 aarch64 | 依赖: /bin/sh
+rpm      cracklib-dicts-2.9.6-15.el8.aarch64.rpm  cracklib-dicts 2.9.6-15.el8 aarch64 | 依赖: cracklib
+rpm      crypto-policies-20230731-1.git3177e06.el8.noarch.rpm  crypto-policies 20230731-1.git3177e06.el8 noarch | 依赖: config(crypto-policies)
+rpm      crypto-policies-scripts-20230731-1.git3177e06.el8.noarch.rpm  crypto-policies-scripts 20230731-1.git3177e06.el8 noarch | 依赖: /bin/bash
+rpm      cryptsetup-libs-2.3.7-7.el8.aarch64.rpm  cryptsetup-libs 2.3.7-7.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      ctyunos-gpg-keys-1.0-4.0.ctl2.aarch64.rpm  ctyunos-gpg-keys 1.0-4.0.ctl2 aarch64 | 依赖: rpmlib(CompressedFileNames)
+rpm      ctyunos-release-2.0.1-2.ctl2.aarch64.rpm  ctyunos-release 2.0.1-2.ctl2 aarch64 | 依赖: config(ctyunos-release)
+rpm      ctyunos-repos-1.0-4.0.ctl2.aarch64.rpm  ctyunos-repos 1.0-4.0.ctl2 aarch64 | 依赖: config(ctyunos-repos)
+rpm      curl-7.61.1-34.el8_10.21.aarch64.rpm  curl 7.61.1-34.el8_10.21 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      cyrus-sasl-lib-2.1.27-6.el8_5.aarch64.rpm  cyrus-sasl-lib 2.1.27-6.el8_5 aarch64 | 依赖: /sbin/ldconfig
+rpm      dbus-1.12.8-29.el8_10.aarch64.rpm  dbus 1.12.8-29.el8_10 aarch64 | 依赖: dbus-daemon
+rpm      dbus-common-1.12.8-29.el8_10.noarch.rpm  dbus-common 1.12.8-29.el8_10 noarch | 依赖: /usr/bin/systemctl
+rpm      dbus-daemon-1.12.8-29.el8_10.aarch64.rpm  dbus-daemon 1.12.8-29.el8_10 aarch64 | 依赖: /bin/sh
+rpm      dbus-libs-1.12.8-29.el8_10.aarch64.rpm  dbus-libs 1.12.8-29.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      dbus-tools-1.12.8-29.el8_10.aarch64.rpm  dbus-tools 1.12.8-29.el8_10 aarch64 | 依赖: dbus-libs(aarch-64)
+rpm      device-mapper-1.02.181-15.el8_10.3.aarch64.rpm  device-mapper 1.02.181-15.el8_10.3 aarch64 | 依赖: /bin/bash
+rpm      device-mapper-libs-1.02.181-15.el8_10.3.aarch64.rpm  device-mapper-libs 1.02.181-15.el8_10.3 aarch64 | 依赖: device-mapper
+rpm      diffutils-3.6-6.el8.aarch64.rpm  diffutils 3.6-6.el8 aarch64 | 依赖: /bin/sh
+rpm      elfutils-debuginfod-client-0.190-2.el8.alma.1.aarch64.rpm  elfutils-debuginfod-client 0.190-2.el8.alma.1 aarch64 | 依赖: elfutils-libelf(aarch-64)
+rpm      elfutils-default-yama-scope-0.190-2.el8.alma.1.noarch.rpm  elfutils-default-yama-scope 0.190-2.el8.alma.1 noarch | 依赖: /bin/sh
+rpm      elfutils-libelf-0.190-2.el8.alma.1.aarch64.rpm  elfutils-libelf 0.190-2.el8.alma.1 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      elfutils-libs-0.190-2.el8.alma.1.aarch64.rpm  elfutils-libs 0.190-2.el8.alma.1 aarch64 | 依赖: default-yama-scope
+rpm      expat-2.5.0-12.el8_10.aarch64.rpm  expat 2.5.0-12.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      file-5.33-27.el8_10.aarch64.rpm  file 5.33-27.el8_10 aarch64 | 依赖: config(file)
+rpm      file-libs-5.33-27.el8_10.aarch64.rpm  file-libs 5.33-27.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      findutils-4.6.0-24.el8_10.aarch64.rpm  findutils 4.6.0-24.el8_10 aarch64 | 依赖: /bin/sh
 rpm      fping-4.2-1.ctl2.aarch64.rpm  fping 4.2-1.ctl2 aarch64 | 依赖: /bin/sh
+rpm      gawk-4.2.1-5.el8_10.aarch64.rpm  gawk 4.2.1-5.el8_10 aarch64 | 依赖: filesystem
+rpm      gdbm-1.18-2.el8.aarch64.rpm  gdbm 1.18-2.el8 aarch64 | 依赖: gdbm-libs(aarch-64)
+rpm      gdbm-libs-1.18-2.el8.aarch64.rpm  gdbm-libs 1.18-2.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      gettext-0.19.8.1-17.el8.aarch64.rpm  gettext 0.19.8.1-17.el8 aarch64 | 依赖: /bin/sh
+rpm      gettext-libs-0.19.8.1-17.el8.aarch64.rpm  gettext-libs 0.19.8.1-17.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      glib2-2.56.4-179.el8_10.aarch64.rpm  glib2 2.56.4-179.el8_10 aarch64 | 依赖: /bin/sh
+rpm      glibc-all-langpacks-2.28-251.el8_10.55.1.aarch64.rpm  glibc-all-langpacks 2.28-251.el8_10.55.1 aarch64 | 依赖: glibc
+rpm      glibc-gconv-extra-2.28-251.el8_10.55.1.aarch64.rpm  glibc-gconv-extra 2.28-251.el8_10.55.1 aarch64 | 依赖: config(glibc-gconv-extra)
+rpm      gmp-6.1.2-11.el8.aarch64.rpm  gmp 6.1.2-11.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      gnutls-3.6.16-8.el8_10.6.aarch64.rpm  gnutls 3.6.16-8.el8_10.6 aarch64 | 依赖: crypto-policies
+rpm      grep-3.1-6.el8.aarch64.rpm  grep 3.1-6.el8 aarch64 | 依赖: /bin/sh
+rpm      grubby-8.40-51.el8_10.aarch64.rpm  grubby 8.40-51.el8_10 aarch64 | 依赖: /bin/bash
+rpm      gzip-1.9-15.el8_10.aarch64.rpm  gzip 1.9-15.el8_10 aarch64 | 依赖: /bin/sh
+rpm      hardlink-1.3-6.el8.aarch64.rpm  hardlink 1.3-6.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      hping3-0.0.20051105-39.ctl2.aarch64.rpm  hping3 0.0.20051105-39.ctl2.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
-rpm      iperf3-3.18-2.ctl2.aarch64.rpm  iperf3 3.18-2.ctl2 aarch64 | 依赖: iperf3-help
-rpm      iperf3-help-3.18-2.ctl2.noarch.rpm  iperf3-help 3.18-2.ctl2 noarch | 依赖: info
+rpm      info-6.5-7.el8.aarch64.rpm  info 6.5-7.el8 aarch64 | 依赖: /bin/sh
+rpm      iperf3-3.5-13.el8_10.aarch64.rpm  iperf3 3.5-13.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      json-c-0.13.1-3.el8.aarch64.rpm  json-c 0.13.1-3.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      kbd-2.0.4-11.el8_10.1.aarch64.rpm  kbd 2.0.4-11.el8_10.1 aarch64 | 依赖: /bin/sh
+rpm      kbd-legacy-2.0.4-11.el8_10.1.noarch.rpm  kbd-legacy 2.0.4-11.el8_10.1 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      kbd-misc-2.0.4-11.el8_10.1.noarch.rpm  kbd-misc 2.0.4-11.el8_10.1 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      keyutils-libs-1.5.10-9.el8.aarch64.rpm  keyutils-libs 1.5.10-9.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      kmod-libs-25-20.el8.aarch64.rpm  kmod-libs 25-20.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      kpartx-0.8.4-44.el8_10.aarch64.rpm  kpartx 0.8.4-44.el8_10 aarch64 | 依赖: /bin/sh
+rpm      krb5-libs-1.18.2-34.el8_10.1.aarch64.rpm  krb5-libs 1.18.2-34.el8_10.1 aarch64 | 依赖: /bin/sh
+rpm      libacl-2.4.0-1.el8_10.aarch64.rpm  libacl 2.4.0-1.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libarchive-3.3.3-7.el8_10.aarch64.rpm  libarchive 3.3.3-7.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libattr-2.6.0-1.el8_10.aarch64.rpm  libattr 2.6.0-1.el8_10 aarch64 | 依赖: config(libattr)
+rpm      libblkid-2.32.1-50.el8_10.aarch64.rpm  libblkid 2.32.1-50.el8_10 aarch64 | 依赖: /bin/sh
+rpm      libcap-2.48-6.el8_10.1.aarch64.rpm  libcap 2.48-6.el8_10.1 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libcap-ng-0.7.11-1.el8.aarch64.rpm  libcap-ng 0.7.11-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libcom_err-1.45.6-7.el8_10.aarch64.rpm  libcom_err 1.45.6-7.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libcroco-0.6.12-4.el8_2.1.aarch64.rpm  libcroco 0.6.12-4.el8_2.1 aarch64 | 依赖: /sbin/ldconfig
+rpm      libcurl-7.61.1-34.el8_10.21.aarch64.rpm  libcurl 7.61.1-34.el8_10.21 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libdb-5.3.28-42.el8_4.aarch64.rpm  libdb 5.3.28-42.el8_4 aarch64 | 依赖: /sbin/ldconfig
+rpm      libdb-utils-5.3.28-42.el8_4.aarch64.rpm  libdb-utils 5.3.28-42.el8_4 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libfdisk-2.32.1-50.el8_10.aarch64.rpm  libfdisk 2.32.1-50.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libffi-3.1-24.el8.aarch64.rpm  libffi 3.1-24.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libgcc-8.5.0-31.el8_10.alma.1.aarch64.rpm  libgcc 8.5.0-31.el8_10.alma.1 aarch64 | 依赖: rpmlib(BuiltinLuaScripts)
+rpm      libgcrypt-1.8.5-8.el8_10.aarch64.rpm  libgcrypt 1.8.5-8.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libgomp-8.5.0-31.el8_10.alma.1.aarch64.rpm  libgomp 8.5.0-31.el8_10.alma.1 aarch64 | 依赖: /bin/sh
+rpm      libgpg-error-1.31-1.el8.aarch64.rpm  libgpg-error 1.31-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libibverbs-48.0-1.el8.aarch64.rpm  libibverbs 48.0-1.el8 aarch64 | 依赖: config(libibverbs)
+rpm      libidn2-2.2.0-1.el8.aarch64.rpm  libidn2 2.2.0-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libkcapi-1.4.0-3.el8_10.aarch64.rpm  libkcapi 1.4.0-3.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libkcapi-hmaccalc-1.4.0-3.el8_10.aarch64.rpm  libkcapi-hmaccalc 1.4.0-3.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libmount-2.32.1-50.el8_10.aarch64.rpm  libmount 2.32.1-50.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libnghttp2-1.33.0-6.el8_10.3.aarch64.rpm  libnghttp2 1.33.0-6.el8_10.3 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libnl3-3.7.0-1.el8.aarch64.rpm  libnl3 3.7.0-1.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      libnsl2-1.2.0-2.20180605git4a062cf.el8.aarch64.rpm  libnsl2 1.2.0-2.20180605git4a062cf.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      libpcap-1.9.1-7.el8_10.aarch64.rpm  libpcap 1.9.1-7.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      libpcap-1.9.1-9.ctl2.aarch64.rpm  libpcap 1.9.1-9.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
-rpm      libpipeline-1.5.0-2.el8.aarch64.rpm  libpipeline 1.5.0-2.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      libpsl-0.20.2-6.el8.aarch64.rpm  libpsl 0.20.2-6.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libpwquality-1.4.4-6.el8.aarch64.rpm  libpwquality 1.4.4-6.el8 aarch64 | 依赖: config(libpwquality)
+rpm      libseccomp-2.5.2-1.el8.aarch64.rpm  libseccomp 2.5.2-1.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      libsigsegv-2.11-5.el8.aarch64.rpm  libsigsegv 2.11-5.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libsmartcols-2.32.1-50.el8_10.aarch64.rpm  libsmartcols 2.32.1-50.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libssh-0.9.6-17.el8_10.aarch64.rpm  libssh 0.9.6-17.el8_10 aarch64 | 依赖: crypto-policies
+rpm      libssh-config-0.9.6-17.el8_10.noarch.rpm  libssh-config 0.9.6-17.el8_10 noarch | 依赖: config(libssh-config)
+rpm      libstdc++-8.5.0-31.el8_10.alma.1.aarch64.rpm  libstdc++ 8.5.0-31.el8_10.alma.1 aarch64 | 依赖: /sbin/ldconfig
+rpm      libtasn1-4.13-6.el8_10.aarch64.rpm  libtasn1 4.13-6.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libtirpc-1.1.4-12.el8_10.aarch64.rpm  libtirpc 1.1.4-12.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libunistring-0.9.9-3.el8.aarch64.rpm  libunistring 0.9.9-3.el8 aarch64 | 依赖: info
+rpm      libutempter-1.1.6-14.el8.aarch64.rpm  libutempter 1.1.6-14.el8 aarch64 | 依赖: /bin/sh
+rpm      libuuid-2.32.1-50.el8_10.aarch64.rpm  libuuid 2.32.1-50.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      libverto-0.3.2-2.el8.aarch64.rpm  libverto 0.3.2-2.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libxcrypt-4.1.1-6.el8.aarch64.rpm  libxcrypt 4.1.1-6.el8 aarch64 | 依赖: glibc(aarch-64)
+rpm      libxkbcommon-0.9.1-1.el8.aarch64.rpm  libxkbcommon 0.9.1-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libxml2-2.9.7-21.el8_10.11.aarch64.rpm  libxml2 2.9.7-21.el8_10.11 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      libzstd-1.4.4-1.el8.aarch64.rpm  libzstd 1.4.4-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      lksctp-tools-1.0.18-3.el8.aarch64.rpm  lksctp-tools 1.0.18-3.el8 aarch64 | 依赖: /bin/sh
+rpm      lua-libs-5.3.4-12.el8.aarch64.rpm  lua-libs 5.3.4-12.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      lz4-libs-1.8.3-5.el8_10.aarch64.rpm  lz4-libs 1.8.3-5.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      memstrack-0.2.5-2.el8.aarch64.rpm  memstrack 0.2.5-2.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      mpfr-3.1.6-1.el8.aarch64.rpm  mpfr 3.1.6-1.el8 aarch64 | 依赖: /sbin/ldconfig
 rpm      mtr-0.92-3.el8.aarch64.rpm  mtr 0.92-3.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      ncurses-6.1-10.20180224.el8.aarch64.rpm  ncurses 6.1-10.20180224.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      ncurses-base-6.1-10.20180224.el8.noarch.rpm  ncurses-base 6.1-10.20180224.el8 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      ncurses-base-6.2-8.ctl2.noarch.rpm  ncurses-base 6.2-8.ctl2 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      ncurses-libs-6.1-10.20180224.el8.aarch64.rpm  ncurses-libs 6.1-10.20180224.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      ncurses-libs-6.2-8.ctl2.aarch64.rpm  ncurses-libs 6.2-8.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      net-snmp-libs-5.8-33.el8_10.aarch64.rpm  net-snmp-libs 5.8-33.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      net-snmp-libs-5.9-10.ctl2.aarch64.rpm  net-snmp-libs 5.9-10.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      net-snmp-utils-5.8-33.el8_10.aarch64.rpm  net-snmp-utils 5.8-33.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      nettle-3.4.1-7.el8.aarch64.rpm  nettle 3.4.1-7.el8 aarch64 | 依赖: /bin/sh
 rpm      nmap-7.92-2.el8_10.aarch64.rpm  nmap 7.92-2.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
 rpm      nmap-ncat-7.92-2.el8_10.aarch64.rpm  nmap-ncat 7.92-2.el8_10 aarch64 | 依赖: /bin/sh
+rpm      openldap-2.4.46-21.el8_10.aarch64.rpm  openldap 2.4.46-21.el8_10 aarch64 | 依赖: config(openldap)
+rpm      openssl-1.1.1k-19.el8_10.aarch64.rpm  openssl 1.1.1k-19.el8_10 aarch64 | 依赖: /bin/bash
+rpm      openssl-libs-1.1.1k-19.el8_10.aarch64.rpm  openssl-libs 1.1.1k-19.el8_10 aarch64 | 依赖: /sbin/ldconfig
+rpm      openssl-pkcs11-0.4.10-3.el8.aarch64.rpm  openssl-pkcs11 0.4.10-3.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      os-prober-1.74-11.el8_10.aarch64.rpm  os-prober 1.74-11.el8_10 aarch64 | 依赖: /bin/sed
+rpm      p11-kit-0.23.22-2.el8.aarch64.rpm  p11-kit 0.23.22-2.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      p11-kit-trust-0.23.22-2.el8.aarch64.rpm  p11-kit-trust 0.23.22-2.el8 aarch64 | 依赖: /bin/sh
+rpm      pam-1.3.1-40.el8_10.aarch64.rpm  pam 1.3.1-40.el8_10 aarch64 | 依赖: /bin/sh
+rpm      pcre-8.42-6.el8.aarch64.rpm  pcre 8.42-6.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      pcre2-10.32-4.el8_10.aarch64.rpm  pcre2 10.32-4.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      pcre2-10.35-9.ctl2.aarch64.rpm  pcre2 10.35-9.ctl2 aarch64 | 依赖: /sbin/ldconfig
+rpm      pigz-2.4-4.el8.aarch64.rpm  pigz 2.4-4.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      platform-python-3.6.8-82.el8_10.alma.1.aarch64.rpm  platform-python 3.6.8-82.el8_10.alma.1 aarch64 | 依赖: /bin/bash
+rpm      platform-python-pip-9.0.3-24.el8.noarch.rpm  platform-python-pip 9.0.3-24.el8 noarch | 依赖: ca-certificates
+rpm      platform-python-setuptools-39.2.0-9.el8_10.noarch.rpm  platform-python-setuptools 39.2.0-9.el8_10 noarch | 依赖: python(abi)
+rpm      popt-1.18-1.el8.aarch64.rpm  popt 1.18-1.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      publicsuffix-list-dafsa-20180723-1.el8.noarch.rpm  publicsuffix-list-dafsa 20180723-1.el8 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      python3-libs-3.6.8-82.el8_10.alma.1.aarch64.rpm  python3-libs 3.6.8-82.el8_10.alma.1 aarch64 | 依赖: /bin/sh
+rpm      python3-pip-wheel-9.0.3-24.el8.noarch.rpm  python3-pip-wheel 9.0.3-24.el8 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      python3-setuptools-wheel-39.2.0-9.el8_10.noarch.rpm  python3-setuptools-wheel 39.2.0-9.el8_10 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      readline-7.0-10.el8.aarch64.rpm  readline 7.0-10.el8 aarch64 | 依赖: /bin/sh
+rpm      readline-8.0-3.ctl2.aarch64.rpm  readline 8.0-3.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      sed-4.5-5.el8_10.aarch64.rpm  sed 4.5-5.el8_10 aarch64 | 依赖: /bin/sh
+rpm      shared-mime-info-1.9-4.el8.aarch64.rpm  shared-mime-info 1.9-4.el8 aarch64 | 依赖: /bin/sh
+rpm      sqlite-libs-3.26.0-29.el8_10.aarch64.rpm  sqlite-libs 3.26.0-29.el8_10 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      systemd-libs-239-82.el8_10.21.aarch64.rpm  systemd-libs 239-82.el8_10.21 aarch64 | 依赖: /bin/sh
+rpm      systemd-pam-239-82.el8_10.21.aarch64.rpm  systemd-pam 239-82.el8_10.21 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      systemd-udev-239-82.el8_10.21.aarch64.rpm  systemd-udev 239-82.el8_10.21 aarch64 | 依赖: /bin/bash
 rpm      tcl-8.6.10-4.ctl2.aarch64.rpm  tcl 8.6.10-4.ctl2 aarch64 | 依赖: /bin/sh
-rpm      tcpdump-4.9.3-8.ctl2.aarch64.rpm  tcpdump 4.9.3-8.ctl2 aarch64 | 依赖: /bin/sh
+rpm      tcpdump-4.9.3-5.el8.aarch64.rpm  tcpdump 4.9.3-5.el8 aarch64 | 依赖: /bin/sh
 rpm      traceroute-2.1.2-2.ctl2.aarch64.rpm  traceroute 2.1.2-2.ctl2 aarch64 | 依赖: /bin/sh
+rpm      trousers-0.3.15-2.el8.aarch64.rpm  trousers 0.3.15-2.el8 aarch64 | 依赖: /bin/sh
+rpm      trousers-lib-0.3.15-2.el8.aarch64.rpm  trousers-lib 0.3.15-2.el8 aarch64 | 依赖: /sbin/ldconfig
+rpm      which-2.21-21.el8_10.aarch64.rpm  which 2.21-21.el8_10 aarch64 | 依赖: coreutils
+rpm      xkeyboard-config-2.28-1.el8.noarch.rpm  xkeyboard-config 2.28-1.el8 noarch | 依赖: rpmlib(CompressedFileNames)
+rpm      xz-5.2.4-4.el8_6.aarch64.rpm  xz 5.2.4-4.el8_6 aarch64 | 依赖: /bin/sh
+rpm      xz-libs-5.2.4-4.el8_6.aarch64.rpm  xz-libs 5.2.4-4.el8_6 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      zlib-1.2.11-22.ctl2.aarch64.rpm  zlib 1.2.11-22.ctl2 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)
+rpm      zlib-1.2.11-25.el8.aarch64.rpm  zlib 1.2.11-25.el8 aarch64 | 依赖: ld-linux-aarch64.so.1()(64bit)

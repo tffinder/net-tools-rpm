@@ -1,36 +1,110 @@
 
 === 冒烟测试（el8/aarch64，安装后再执行） ===
+/w/scripts/build.sh: line 272: [: missing `]'
+Required tool RPM payload registration passed (--nodeps); dependency resolution is validated on the target system, not this compatibility container.
   ok   fping -v                     fping: Version 4.2 fping: comments to david@schweikert.ch 
-  MISS mtr --version                未安装
+  ok   mtr --version                mtr 0.93 
   ok   traceroute --version         Modern traceroute for Linux, version 2.1.2 Copyright (c) 2016  Dmitry Butskoy,   License: GPL v2 or any later 
   ok   tcpdump --version            tcpdump version 4.9.3 libpcap version 1.9.1 (with TPACKET_V3) 
-  MISS iperf3 --version             未安装
+  ok   iperf3 --version             iperf 3.22 (cJSON 1.7.15) Linux 8eeadd1e3f70 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 
   ok   nmap --version               Nmap version 7.92 ( https://nmap.org ) Platform: aarch64-koji-linux-gnu 
   ok   ncat --version               Ncat: Version 7.92 ( https://nmap.org/ncat ) 
   ok   nping --version               Nping version 0.7.92 ( https://nmap.org/nping ) 
-  MISS snmpwalk -V                  未安装
-  MISS snmpget -V                   未安装
+  ok   snmpwalk -V                  NET-SNMP version: 5.8 
+  ok   snmpget -V                   NET-SNMP version: 5.8 
   ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 
 --- 安装到容器里的文件清单 ---
 /bin/traceroute
 /bin/traceroute6
+/usr/bin/encode_keychange
+/usr/bin/iperf3
 /usr/bin/nc
 /usr/bin/ncat
 /usr/bin/nmap
 /usr/bin/nping
+/usr/bin/snmpbulkget
+/usr/bin/snmpbulkwalk
+/usr/bin/snmpdelta
+/usr/bin/snmpdf
+/usr/bin/snmpget
+/usr/bin/snmpgetnext
+/usr/bin/snmpinform
+/usr/bin/snmpnetstat
+/usr/bin/snmpping
+/usr/bin/snmpps
+/usr/bin/snmpset
+/usr/bin/snmpstatus
+/usr/bin/snmptable
+/usr/bin/snmptest
+/usr/bin/snmptls
+/usr/bin/snmptop
+/usr/bin/snmptranslate
+/usr/bin/snmptrap
+/usr/bin/snmpusm
+/usr/bin/snmpvacm
+/usr/bin/snmpwalk
 /usr/bin/tcptraceroute
+/usr/bin/xmtr
+/usr/bin/xmtr.bin
 /usr/lib/.build-id
 /usr/lib/.build-id
+/usr/lib/.build-id
+/usr/lib/.build-id/08
+/usr/lib/.build-id/08/1b1f6df75345e38f35810ad8141f0c9d82313b
+/usr/lib/.build-id/23
+/usr/lib/.build-id/23/dd0915d30ed78d8c426c00d4da7fb7c8fe329a
+/usr/lib/.build-id/28
+/usr/lib/.build-id/28/c18450265aa1ba5f96926f00a24215bb12cd83
+/usr/lib/.build-id/2d
+/usr/lib/.build-id/2d/49b54799bd700f7e54df4c59fcedd39e0f9eef
+/usr/lib/.build-id/3e
+/usr/lib/.build-id/3e/19a7b1c19af2a738e655061854afc7650a10fa
+/usr/lib/.build-id/65
+/usr/lib/.build-id/65/e78cdf6489c54b8851f027805f2ae9222b80d0
+/usr/lib/.build-id/70
+/usr/lib/.build-id/70/ca881329f7ba7910d04d80186f8be45237cb3b
+/usr/lib/.build-id/77
+/usr/lib/.build-id/77/c3fc15aef76c65dd246acbe3fd26b4c4f8c11d
+/usr/lib/.build-id/80
+/usr/lib/.build-id/80/eb31114055d9e10dcbb0c1d1d90565d154f60b
+/usr/lib/.build-id/93
+/usr/lib/.build-id/93/b90d7e800b912fc8c04d5ea88dc489f6db597d
 /usr/lib/.build-id/9a
 /usr/lib/.build-id/9a/a110605ced31a64874b98cdbe1a238a9b0aeec
 /usr/lib/.build-id/a2
 /usr/lib/.build-id/a2/3d06d3340e08ba16edc7b5d734d68b9044b50e
+/usr/lib/.build-id/a9
+/usr/lib/.build-id/a9/c5d493584dca83697f4719650249f1c36af47e
+/usr/lib/.build-id/b5
+/usr/lib/.build-id/b5/bec909a3c1b4887532f5f1a7425a3289c92c63
+/usr/lib/.build-id/bc
+/usr/lib/.build-id/bc/f97e5c6bb338b01149beaf2df9d7d63bf8294e
+/usr/lib/.build-id/bd
+/usr/lib/.build-id/bd/fe0d3a8ef9e90c574a23bc88e200a7f943d9d7
+/usr/lib/.build-id/c3
+/usr/lib/.build-id/c3/d97865bc1c0ae6a1fb758fbb2f5dcdbacc1614
+/usr/lib/.build-id/c5
+/usr/lib/.build-id/c5/91c5d4912181d4f0f582cab6932d81c1a7c850
+/usr/lib/.build-id/da
+/usr/lib/.build-id/da/6a99095f202be58d75680b2996e49bfc18161d
+/usr/lib/.build-id/f3
+/usr/lib/.build-id/f3/e5763fb75832f07757e8553e20db1516a2cfca
+/usr/lib/.build-id/fb
+/usr/lib/.build-id/fb/3b17caed818c4dd37edac14a4faa6592da085d
+/usr/lib/.build-id/fd
+/usr/lib/.build-id/fd/582de174a0a1dc8cddbc05105a621cbff9e269
+/usr/lib64/libiperf.so.0
+/usr/lib64/libiperf.so.0.0.0
 /usr/sbin/fping
 /usr/sbin/hping
 /usr/sbin/hping2
 /usr/sbin/hping3
+/usr/sbin/mtr
+/usr/sbin/mtr-packet
 /usr/sbin/tcpdump
 /usr/sbin/tcpslice
+/usr/share/applications/net-xmtr.desktop
+/usr/share/bash-completion/completions/mtr
 /usr/share/doc/fping
 /usr/share/doc/fping/CHANGELOG.md
 /usr/share/doc/hping3
@@ -46,6 +120,12 @@
 /usr/share/doc/hping3/README
 /usr/share/doc/hping3/SPOOFED_SCAN.txt
 /usr/share/doc/hping3/TODO
+/usr/share/doc/iperf3
+/usr/share/doc/iperf3/README.md
+/usr/share/doc/iperf3/RELNOTES.md
+/usr/share/doc/mtr
+/usr/share/doc/mtr/AUTHORS
+/usr/share/doc/mtr/FORMATS
 /usr/share/doc/nmap
 /usr/share/doc/nmap/AUTHORS
 /usr/share/doc/nmap/README
@@ -55,6 +135,11 @@
 /usr/share/doc/tcpdump/README.md
 /usr/share/licenses/fping
 /usr/share/licenses/fping/COPYING
+/usr/share/licenses/iperf3
+/usr/share/licenses/iperf3/LICENSE
+/usr/share/licenses/mtr
+/usr/share/licenses/mtr/BSDCOPYING
+/usr/share/licenses/mtr/COPYING
 /usr/share/licenses/tcpdump
 /usr/share/licenses/tcpdump/LICENSE
 /usr/share/licenses/traceroute
@@ -66,6 +151,30 @@
 /usr/share/man/hu/man1/nmap.1.gz
 /usr/share/man/it/man1/nmap.1.gz
 /usr/share/man/ja/man1/nmap.1.gz
+/usr/share/man/man1/encode_keychange.1.gz
+/usr/share/man/man1/snmpbulkget.1.gz
+/usr/share/man/man1/snmpbulkwalk.1.gz
+/usr/share/man/man1/snmpcmd.1.gz
+/usr/share/man/man1/snmpconf.1.gz
+/usr/share/man/man1/snmpdelta.1.gz
+/usr/share/man/man1/snmpdf.1.gz
+/usr/share/man/man1/snmpget.1.gz
+/usr/share/man/man1/snmpgetnext.1.gz
+/usr/share/man/man1/snmpinform.1.gz
+/usr/share/man/man1/snmpnetstat.1.gz
+/usr/share/man/man1/snmpps.1.gz
+/usr/share/man/man1/snmpset.1.gz
+/usr/share/man/man1/snmpstatus.1.gz
+/usr/share/man/man1/snmptable.1.gz
+/usr/share/man/man1/snmptest.1.gz
+/usr/share/man/man1/snmptop.1.gz
+/usr/share/man/man1/snmptranslate.1.gz
+/usr/share/man/man1/snmptrap.1.gz
+/usr/share/man/man1/snmpusm.1.gz
+/usr/share/man/man1/snmpvacm.1.gz
+/usr/share/man/man1/snmpwalk.1.gz
+/usr/share/man/man5/snmp.conf.5.gz
+/usr/share/man/man5/variables.5.gz
 /usr/share/man/man8/fping.8.gz
 /usr/share/man/man8/hping3.8.gz
 /usr/share/man/pl/man1/nmap.1.gz
@@ -881,9 +990,7 @@
 /usr/share/nmap/scripts/xmlrpc-methods.nse
 /usr/share/nmap/scripts/xmpp-brute.nse
 /usr/share/nmap/scripts/xmpp-info.nse
-package iperf3 is not installed
-package mtr is not installed
+/usr/share/pixmaps/mtr_icon.xpm
 package net-snmp-clients is not installed
-package net-snmp-utils is not installed
 package nmap-ncat is not installed
 package nmap-nping is not installed

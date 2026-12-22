@@ -1,0 +1,39 @@
+=========== el7 / aarch64 构建结果 ===========
+download net-snmp-utils OK
+download fping OK
+download mtr OK
+download traceroute OK
+download tcpdump OK
+download iperf3 OK
+download hping3 OK
+download nmap OK
+download nmap-ncat OK
+download net-snmp-libs OK
+download libpcap OK
+download ncurses-libs OK
+--- 产物 ---
+-rw-r--r-- 1 root root   46668 Dec 22 02:26 /w/dist/fping-3.10-4.el7.aarch64.rpm
+-rw-r--r-- 1 root root   96344 Dec 22 02:26 /w/dist/hping3-0.0.20051105-24.el7.aarch64.rpm
+-rw-r--r-- 1 root root   75448 Dec 22 02:26 /w/dist/iperf3-3.1.7-3.el7_9.aarch64.rpm
+-rw-r--r-- 1 root root  135860 Dec 22 02:26 /w/dist/libpcap-1.5.3-13.el7_9.aarch64.rpm
+-rw-r--r-- 1 root root   71740 Dec 22 02:26 /w/dist/mtr-0.85-7.el7.aarch64.rpm
+-rw-r--r-- 1 root root  299664 Dec 22 02:26 /w/dist/ncurses-libs-5.9-14.20130511.el7_4.aarch64.rpm
+-rw-r--r-- 1 root root  735608 Dec 22 02:26 /w/dist/net-snmp-libs-5.7.2-49.el7_9.4.aarch64.rpm
+-rw-r--r-- 1 root root  210448 Dec 22 02:26 /w/dist/net-snmp-utils-5.7.2-49.el7_9.4.aarch64.rpm
+-rw-r--r-- 1 root root 4101056 Dec 22 02:26 /w/dist/nmap-6.40-19.el7.aarch64.rpm
+-rw-r--r-- 1 root root  204336 Dec 22 02:26 /w/dist/nmap-ncat-6.40-19.el7.aarch64.rpm
+-rw-r--r-- 1 root root 1934100 Dec 22 02:26 /w/dist/tcl-8.5.13-8.el7.aarch64.rpm
+-rw-r--r-- 1 root root  421660 Dec 22 02:26 /w/dist/tcpdump-4.9.2-4.el7_7.1.aarch64.rpm
+-rw-r--r-- 1 root root   58860 Dec 22 02:26 /w/dist/traceroute-2.0.22-2.el7.aarch64.rpm
+--- 冒烟测试摘要 ---
+  ok   fping -v                     fping: Version 3.10 fping: comments to david@schweikert.ch 
+  ok   mtr --version                mtr 0.85 
+  ok   traceroute --version         Modern traceroute for Linux, version 2.0.22 Copyright (c) 2008  Dmitry Butskoy,   License: GPL v2 or any later 
+  ok   tcpdump --version            tcpdump version 4.9.2 libpcap version 1.5.3 
+  ok   iperf3 --version             iperf 3.1.7 Linux aa386b666294 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 
+  ok   nmap --version                Nmap version 6.40 ( http://nmap.org ) 
+  ok   ncat --version               Ncat: Version 7.50 ( https://nmap.org/ncat ) 
+  ok   nping --version               Nping version 0.6.40 ( http://nmap.org/nping ) 
+  ok   snmpwalk -V                  NET-SNMP version: 5.7.2 
+  ok   snmpget -V                   NET-SNMP version: 5.7.2 
+  ok   hping3 --version             hping version 3.0.0-alpha-1 ($Id: release.h,v 1.4 2004/04/09 23:38:56 antirez Exp $) This binary is TCL scripting capable 

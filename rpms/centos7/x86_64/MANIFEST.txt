@@ -1,0 +1,29 @@
+download net-snmp-utils  来自平台 yum 源
+download fping  来自平台 yum 源
+download mtr  来自平台 yum 源
+download traceroute  来自平台 yum 源
+download tcpdump  来自平台 yum 源
+download iperf3  来自平台 yum 源
+download hping3  来自平台 yum 源
+download nmap  来自平台 yum 源
+download nmap-ncat  来自平台 yum 源
+download net-snmp-libs  来自平台 yum 源
+download libpcap  来自平台 yum 源
+download ncurses-libs  来自平台 yum 源
+rpm      fping-3.10-4.el7.x86_64.rpm  fping 3.10-4.el7 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      hping3-0.0.20051105-24.el7.x86_64.rpm  hping3 0.0.20051105-24.el7 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      iperf3-3.1.7-3.el7_9.i686.rpm  iperf3 3.1.7-3.el7_9 i686 | 依赖: libc.so.6
+rpm      iperf3-3.1.7-3.el7_9.x86_64.rpm  iperf3 3.1.7-3.el7_9 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      libpcap-1.5.3-13.el7_9.i686.rpm  libpcap 1.5.3-13.el7_9 i686 | 依赖: /sbin/ldconfig
+rpm      libpcap-1.5.3-13.el7_9.x86_64.rpm  libpcap 1.5.3-13.el7_9 x86_64 | 依赖: /sbin/ldconfig
+rpm      mtr-0.85-7.el7.x86_64.rpm  mtr 0.85-7.el7 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      ncurses-libs-5.9-14.20130511.el7_4.i686.rpm  ncurses-libs 5.9-14.20130511.el7_4 i686 | 依赖: /sbin/ldconfig
+rpm      ncurses-libs-5.9-14.20130511.el7_4.x86_64.rpm  ncurses-libs 5.9-14.20130511.el7_4 x86_64 | 依赖: /sbin/ldconfig
+rpm      net-snmp-libs-5.7.2-49.el7_9.4.i686.rpm  net-snmp-libs 5.7.2-49.el7_9.4 i686 | 依赖: /sbin/ldconfig
+rpm      net-snmp-libs-5.7.2-49.el7_9.4.x86_64.rpm  net-snmp-libs 5.7.2-49.el7_9.4 x86_64 | 依赖: /sbin/ldconfig
+rpm      net-snmp-utils-5.7.2-49.el7_9.4.x86_64.rpm  net-snmp-utils 5.7.2-49.el7_9.4 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      nmap-6.40-19.el7.x86_64.rpm  nmap 6.40-19.el7 x86_64 | 依赖: /usr/bin/python
+rpm      nmap-ncat-6.40-19.el7.x86_64.rpm  nmap-ncat 6.40-19.el7 x86_64 | 依赖: /bin/sh
+rpm      tcl-8.5.13-8.el7.x86_64.rpm  tcl 8.5.13-8.el7 x86_64 | 依赖: /sbin/ldconfig
+rpm      tcpdump-4.9.2-4.el7_7.1.x86_64.rpm  tcpdump 4.9.2-4.el7_7.1 x86_64 | 依赖: /bin/sh
+rpm      traceroute-2.0.22-2.el7.x86_64.rpm  traceroute 2.0.22-2.el7 x86_64 | 依赖: /bin/sh

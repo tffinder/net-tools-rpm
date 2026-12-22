@@ -1,0 +1,31 @@
+download net-snmp-utils  来自平台 yum 源
+missing  fping  源内无此包
+download mtr  来自平台 yum 源
+download traceroute  来自平台 yum 源
+download tcpdump  来自平台 yum 源
+download iperf3  来自平台 yum 源
+missing  hping3  源内无此包
+download nmap  来自平台 yum 源
+download nmap-ncat  来自平台 yum 源
+download net-snmp-libs  来自平台 yum 源
+download libpcap  来自平台 yum 源
+download ncurses-libs  来自平台 yum 源
+rpm      iperf3-3.5-13.el8_10.i686.rpm  iperf3 3.5-13.el8_10 i686 | 依赖: /sbin/ldconfig
+rpm      iperf3-3.5-13.el8_10.x86_64.rpm  iperf3 3.5-13.el8_10 x86_64 | 依赖: /sbin/ldconfig
+rpm      libibverbs-48.0-1.el8.x86_64.rpm  libibverbs 48.0-1.el8 x86_64 | 依赖: config(libibverbs)
+rpm      libpcap-1.9.1-7.el8_10.i686.rpm  libpcap 1.9.1-7.el8_10 i686 | 依赖: libc.so.6
+rpm      libpcap-1.9.1-7.el8_10.x86_64.rpm  libpcap 1.9.1-7.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      lksctp-tools-1.0.18-3.el8.i686.rpm  lksctp-tools 1.0.18-3.el8 i686 | 依赖: /bin/sh
+rpm      lksctp-tools-1.0.18-3.el8.x86_64.rpm  lksctp-tools 1.0.18-3.el8 x86_64 | 依赖: /bin/sh
+rpm      mtr-0.92-3.el8.x86_64.rpm  mtr 0.92-3.el8 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      ncurses-libs-6.1-10.20180224.el8.i686.rpm  ncurses-libs 6.1-10.20180224.el8 i686 | 依赖: libc.so.6
+rpm      ncurses-libs-6.1-10.20180224.el8.x86_64.rpm  ncurses-libs 6.1-10.20180224.el8 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      net-snmp-libs-5.8-33.el8_10.i686.rpm  net-snmp-libs 5.8-33.el8_10 i686 | 依赖: libc.so.6
+rpm      net-snmp-libs-5.8-33.el8_10.x86_64.rpm  net-snmp-libs 5.8-33.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      net-snmp-utils-5.8-33.el8_10.x86_64.rpm  net-snmp-utils 5.8-33.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      nmap-7.92-2.el8_10.x86_64.rpm  nmap 7.92-2.el8_10 x86_64 | 依赖: libc.so.6()(64bit)
+rpm      nmap-ncat-7.92-2.el8_10.x86_64.rpm  nmap-ncat 7.92-2.el8_10 x86_64 | 依赖: /bin/sh
+rpm      tcpdump-4.9.3-5.el8.x86_64.rpm  tcpdump 4.9.3-5.el8 x86_64 | 依赖: /bin/sh
+rpm      traceroute-2.1.0-9.el8_10.x86_64.rpm  traceroute 2.1.0-9.el8_10 x86_64 | 依赖: /bin/sh
+built   fping 5.6  由源码 rpmbuild 生成（源内无此包）
+built   hping3 3.0.0  由源码 rpmbuild 生成（源内无此包）

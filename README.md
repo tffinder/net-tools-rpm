@@ -32,7 +32,7 @@ rpms/
 | `hping3` | `hping3` |
 | `nmap` / `nmap-ncat` | `nmap` / `ncat`（有的源里 ncat 属于 nmap 单独的包） |
 
-依赖（`net-snmp-libs`、`libpcap`、`ncurses-libs`、`libtcl` 等）会按 `-f deps=direct` 的依赖闭包一并取回，并自动剔除目标机本来就自带的基础包（glibc、systemd、bash、rpm 等）。
+默认会解析工具包的完整依赖闭包，包含构建容器中已经安装的运行库；只剔除目标系统必备的基础包（如glibc、systemd、bash、rpm）。RPM包的实际依赖见每个平台目录的 `DEPENDENCIES.txt`。构建容器与CTYunOS/麒麟目标机不完全相同，CI用 `--nodeps` 做包文件和命令冒烟测试；部署时优先用目标系统自己的 `yum localinstall` / `dnf install` 解析依赖。
 
 ---
 
@@ -51,16 +51,7 @@ rpms/
 
 ## 三、安装
 
-把对应平台的整个目录拷到目标机，然后：
-
-```bash
-cd /path/to/rpms/kylin-v10/aarch64
-rpm -ivh *.rpm                      # 一次性装齐（含依赖）
-# 或者只装需要的：
-rpm -ivh net-snmp-utils-*.rpm net-snmp-libs-*.rpm fping-*.rpm mtr-*.rpm
-```
-
-* 如果目标机已配好该系统自己的 yum/dnf 源，用 `yum install` / `dnf install` 装本目录里的包更省事：
+把对应平台的整个目录拷到目标机，进入目录后，按系统选择包管理器安装（需已配置该系统自己的公开yum/dnf源）：
 
 ```bash
 yum localinstall ./*.rpm            # CentOS 7
@@ -84,7 +75,7 @@ mtr -rwc 10 223.5.5.5
 
 * `tcpdump`、`hping3`、`nmap` 的原始套接字操作需要 root（或 `setcap cap_net_raw,cap_net_admin+eip $(which tcpdump)`）。
 * `mtr` 需要 root，或给 `mtr` 加 setcap。
-* 这些包是**各发行版官方仓库的原版包**，没有改动、没有重打包，升级/校验行为与官方一致。
+* RPM均是公开发行版仓库提供的原版包，不做源码编译或重打包；若使用AlmaLinux/EPEL兼容兜底，具体来源会写入 `MANIFEST.txt`，部署前请按目标发行版验证。
 
 ---
 
@@ -101,9 +92,9 @@ gh workflow run build-rpms.yml -f targets=ctyunos201-x86_64 -f deps=direct
 | 输入 | 取值 | 含义 |
 | --- | --- | --- |
 | `targets` | `all` / 逗号分隔的 label | 只构建指定目标 |
-| `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 下载未安装依赖 / 下载完整闭包（含构建容器中已安装的依赖；再剔除基础系统核心包） |
+| `deps` | `none` / `direct`（默认）/ `full` | 不带依赖 / 下载完整依赖闭包 / 下载完整依赖闭包（`direct` 与 `full` 当前行为相同） |
 
-流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download` 下载现成 RPM 与依赖 → 导出依赖、来源清单和冒烟测试 → workflow 仅在本次选择的所有目标必需包与检查通过后提交对应目录。构建容器的冒烟测试不是目标机实机兼容性证明；对 EL8 兜底包，部署前应在对应 CTYunOS/麒麟版本上做安装验证。源内不存在的必需包会让构建失败，不会源码编译，也不会以空结果覆盖已发布目录。
+流程：`scripts/repo-setup.sh` 配置各目标的公开 yum/dnf 源 → `scripts/build.sh` 用 `yumdownloader`/`dnf download --resolve --alldeps` 下载现成 RPM 与完整依赖闭包 → 导出依赖、来源清单和命令冒烟测试 → workflow 仅在本次选择的所有目标必需包与检查通过后提交对应目录。构建容器的冒烟测试不是目标机实机依赖解析/兼容性证明；特别是EL8兼容兜底包，部署前应先在对应CTYunOS/麒麟版本用 `yum localinstall` / `dnf localinstall` 验证。源内不存在的必需包会让构建失败，不会源码编译，也不会以空结果覆盖已发布目录。
 
 要加新工具：把包名加进 `scripts/build.sh` 的 `TOOL_PKGS`，并确认目标发行版公开源中存在对应架构 RPM。
 

@@ -39,11 +39,11 @@ jobs:
           cat > /tmp/all.json <<'JSON'
           {"include":[
             {"label":"centos7-x86_64","platform":"centos7","arch":"x86_64","runner":"ubuntu-24.04","family":"el7","images":"docker.io/library/centos:7,docker.io/centos:7,quay.io/centos/centos:7","oe_dl":false},
-            {"label":"centos7-aarch64","platform":"centos7","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el7","images":"docker.io/arm64v8/centos:7,docker.io/arm64v8/centos:7.9.2009","oe_dl":false},
+            {"label":"centos7-aarch64","platform":"centos7","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el7","images":"docker.io/arm64v8/centos:7,docker.io/library/centos:7,docker.io/arm64v8/centos:7.9.2009","oe_dl":false},
             {"label":"ctyunos201-x86_64","platform":"ctyunos2.0.1","arch":"x86_64","runner":"ubuntu-24.04","family":"oe20","images":"docker.io/openeuler/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts","oe_dl":true},
             {"label":"ctyunos201-aarch64","platform":"ctyunos2.0.1","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"oe20","images":"hub.oepkgs.net/oedeploy/openeuler/aarch64/openeuler:20.03-lts-sp4,docker.io/openeuler/openeuler:20.03-lts-sp4","oe_dl":true},
             {"label":"kylin-v10-x86_64","platform":"kylin-v10","arch":"x86_64","runner":"ubuntu-24.04","family":"el8","images":"docker.io/library/almalinux:8,docker.io/library/rockylinux:8,quay.io/rockylinux/rockylinux:8","oe_dl":false},
-            {"label":"kylin-v10-aarch64","platform":"kylin-v10","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el8","images":"docker.io/arm64v8/almalinux:8,docker.io/arm64v8/rockylinux:8","oe_dl":false}
+            {"label":"kylin-v10-aarch64","platform":"kylin-v10","arch":"aarch64","runner":"ubuntu-24.04-arm","family":"el8","images":"docker.io/arm64v8/almalinux:8,docker.io/library/almalinux:8,docker.io/arm64v8/rockylinux:8","oe_dl":false}
           ]}
           JSON
           python3 - <<'PY' > /tmp/out.json
@@ -99,7 +99,7 @@ jobs:
 
           # 2) openEuler 兜底：下载官方分架构 docker img tar 并 load（限时，避免长时间挂住）
           if [ -z "$IMG" ] && [ "${{ matrix.oe_dl }}" = "true" ]; then
-            for f in "openEuler-docker.${ARCH}.tar.xz" "openEuler-docker.${ARCH}.tar"; do
+            for f in "openEuler-docker.${ARCH}.tar.xz" "openEuler-docker.${ARCH}.tar.gz" "openEuler-docker.${ARCH}.tar"; do
               for v in 20.03-LTS-SP4 20.03-LTS-SP3; do
                 url="https://repo.openeuler.org/openEuler-${v}/docker_img/${ARCH}/${f}"
                 echo "尝试 $url"
@@ -112,6 +112,10 @@ jobs:
                 fi
               done
             done
+            if [ -z "$IMG" ]; then
+              echo "::warning::openEuler 镜像 tar 下载失败，列出目录索引以便核对文件名"
+              curl -fsSL --max-time 60 "https://repo.openeuler.org/openEuler-20.03-LTS-SP4/docker_img/${ARCH}/" | grep -oE 'href="[^"]+"' | head -30 || true
+            fi
           fi
 
           [ -n "$IMG" ] || { echo "::error::无法准备基础镜像"; exit 1; }
